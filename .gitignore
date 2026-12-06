@@ -53,3 +53,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Old build output and local test logs
+build_old*/
+dart_tool_old*/
+*_test_results.txt
+test-summary.txt
+single-test-out.txt
