@@ -59,3 +59,8 @@ When a store AAB is wanted later:
 4. Do not run `flutter build appbundle` into Play from this pack.
 
 CI tester APKs stay debug-signed when `key.properties` is absent.
+
+## License
+
+Copyright (c) 2026 Proximateprime. All rights reserved. This is proprietary software: you may
+not use, copy, modify or distribute it without written permission. See [LICENSE](LICENSE).
