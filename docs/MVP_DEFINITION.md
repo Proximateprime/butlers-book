@@ -28,7 +28,7 @@ Inventories: [`qa/PHASE1_INVENTORY.md`](qa/PHASE1_INVENTORY.md), [`qa/PACKAGE_IN
 | Fixed memory | On **Fixed**, confirmable root-cause / contributing / prevention chips. History shows `Prevent:` / `Also:`. **Root cause not sure** stores no invented cause. Pro / not-fixed / stopped skip those chips (handoff still exists). |
 | Confidence | Standing phrases on recommendation / summary only. **No `%`**. Hidden on early questions. |
 | Washer / DW | `washer-core` / `dishwasher-core` **0.2.3** PRIMARY trust bars. Drain-filter inspect polarity fixed. Not 40-mode encyclopedias. |
-| Members | People in a home share that home’s House Book. Homes isolate appliances. No rename, delete, or roles. |
+| Members | People in a home share that home’s House Book. Homes isolate appliances. Homes can be renamed and deleted (2026-12-07; the sample home keeps its name, the last home stays). No roles. |
 | Pattern hints | Dismissible `From your household history` at N=2 for vent / drain-filter / coils. Sample home must not hint. Not ranking. |
 | Readiness | **In your tools** / **Not in your tools** follow household **Tools**, not a copy at session start. |
 | Fridge | `fridge-core` **1.0.1** observational PRIMARY. Hard stop: no refrigerant / sealed system / compressor live DIY. Not in sample home. |

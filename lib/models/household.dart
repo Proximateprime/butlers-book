@@ -19,19 +19,22 @@ class Household {
   final DateTime createdAt;
   final String schemaVersion;
   final List<String> ownedToolIds;
+
   /// Bumped on every add/remove so restore can ignore a stale tools overlay.
   final int ownedToolsGeneration;
+
   /// People who share this house’s appliances, tools, and House Book.
   final List<HouseholdMember> members;
 
   Household copyWith({
+    String? name,
     List<String>? ownedToolIds,
     int? ownedToolsGeneration,
     List<HouseholdMember>? members,
   }) {
     return Household(
       id: id,
-      name: name,
+      name: name ?? this.name,
       ownerUserId: ownerUserId,
       createdAt: createdAt,
       schemaVersion: schemaVersion,

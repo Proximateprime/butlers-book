@@ -614,6 +614,55 @@ class AppDependencies {
     return household;
   }
 
+  /// Renames a home on this device. The sample home keeps its name, and no
+  /// other home may take it, because Reset sample data finds the sample by
+  /// name and would wipe whatever home carries it.
+  Household renameHousehold(String householdId, String name) {
+    final household = householdRepository.getById(householdId);
+    if (household == null) {
+      throw StateError('That household profile was not found.');
+    }
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      throw StateError('Enter a name.');
+    }
+    if (household.name == DemoSampleHome.householdName) {
+      throw StateError(UserFacingCopy.sampleHomeRenameBlocked);
+    }
+    if (trimmed.toLowerCase() == DemoSampleHome.householdName.toLowerCase()) {
+      throw StateError(UserFacingCopy.sampleHomeNameReserved);
+    }
+    final updated = householdRepository.save(household.copyWith(name: trimmed));
+    if (currentHousehold?.id == householdId) {
+      currentHousehold = updated;
+    }
+    _schedulePersist();
+    return updated;
+  }
+
+  /// Deletes a home and everything stored for it on this device: its
+  /// appliances, repair sessions and history, and maintenance reminders.
+  /// Other homes are untouched. The last home cannot be deleted; use the
+  /// House Book wipe in Settings for that.
+  void deleteHousehold(String householdId) {
+    final household = householdRepository.getById(householdId);
+    if (household == null) {
+      throw StateError('That household profile was not found.');
+    }
+    if (householdRepository.listAll().length <= 1) {
+      throw StateError(UserFacingCopy.lastHomeDeleteBlocked);
+    }
+    _purgeHouseholdContents(householdId);
+    householdRepository.delete(householdId);
+    if (currentHousehold?.id == householdId) {
+      currentHousehold = listHouseholds().first;
+      currentMemberId = null;
+      _syncCurrentMemberId();
+    }
+    _scrubDeadOpenSessionState();
+    _schedulePersist();
+  }
+
   Household? findSampleHousehold() {
     for (final household in householdRepository.listAll()) {
       if (household.name == DemoSampleHome.householdName) {
