@@ -2,7 +2,7 @@
 # Copy Flutter web output so legacy GitHub Pages (main /) serves the app
 # instead of the Jekyll README. Does not embed secrets.
 #
-# Expects: flutter build web --release --base-href "/The-modern-butler-s-book/"
+# Expects: flutter build web --release --base-href "/<repo-name>/"
 # Writes:  site/ (assets) and root index.html + .nojekyll (homepage trampoline).
 set -euo pipefail
 
@@ -22,15 +22,17 @@ cp -a "${WEB}/." "${ROOT}/site/"
 touch "${ROOT}/site/.nojekyll"
 touch "${ROOT}/.nojekyll"
 
-# Root URL stays /The-modern-butler-s-book/; scripts/assets live under /site/.
+# Root URL stays /<repo-name>/; scripts/assets live under /site/.
+# The base href is read from the build, so a repo rename needs no edit here.
 python3 - <<'PY'
 from pathlib import Path
 html = Path("site/index.html").read_text(encoding="utf-8")
-root = html.replace(
-    'href="/The-modern-butler-s-book/"',
-    'href="/The-modern-butler-s-book/site/"',
-    1,
-)
+import re
+m = re.search(r'<base href="(/[^"]*/)">', html)
+if not m:
+    raise SystemExit("refusing to write index.html: no <base href> in the Flutter build")
+base = m.group(1)
+root = html.replace(f'href="{base}"', f'href="{base}site/"', 1)
 if 'The Modern Butler' not in root and "The Modern Butler" not in html:
     raise SystemExit("refusing to write index.html without Flutter title")
 Path("index.html").write_text(root, encoding="utf-8")

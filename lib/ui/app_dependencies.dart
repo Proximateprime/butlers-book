@@ -27,8 +27,6 @@ import '../helpers/safety_stop.dart';
 import '../helpers/stale_session.dart';
 import '../helpers/user_facing_error.dart';
 import '../knowledge_factory/failure_mode_authoring_registry.dart';
-import '../knowledge_factory/dishwasher_mvp_v01.dart';
-import '../knowledge_factory/washer_mvp_v01.dart';
 import '../models/appliance.dart';
 import '../models/decision_context.dart';
 import '../models/evidence.dart';
