@@ -1,11 +1,11 @@
-/// App version from pubspec (`0.1.4+28`). Kept local so Settings needs no plugin.
-const kAppVersion = '0.1.4';
+/// App version from pubspec (`0.1.5+29`). Kept local so Settings needs no plugin.
+const kAppVersion = '0.1.5';
 
 /// Pubspec build number — compared to hosted `version.json`.
-const kAppBuildNumber = '28';
+const kAppBuildNumber = '29';
 
 /// Full pubspec version, including build number — what Settings/About show.
-const kAppVersionLabel = '0.1.4+28';
+const kAppVersionLabel = '0.1.5+29';
 
 /// Calendar date of the feature freeze. After this, only bugfixes.
 const kFeatureFreezeDate = '2026-08-17';
