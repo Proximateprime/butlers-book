@@ -206,7 +206,7 @@ Ranking core untouched. `arParked` stays `true` and `locationVisualAidsEnabled` 
 
 - Dishwasher **Won't start** still has only the door-latch path; no observational no-power look.
 - Washer **won't spin** stays interview-only (no inspect chain). Correct, but thin.
-- Sample home still has no dishwasher or fridge, so §C and the fridge paths need a manually added appliance.
+- Sample home still has no dishwasher or fridge, so §C and the fridge paths need a manually added appliance. (Fixed 2026-12-07: the sample home now seeds all four.)
 - P2-07 (dryer no-heat knowledge quality pass) remains **SKIPPED**.
 - The unused Supabase knowledge-graph cluster still compiles into the tree and keeps `supabase_flutter` in `pubspec.yaml`. Not reachable at runtime; removing it is a build-size decision.
 - `worn-drum-rollers` and `idler-pulley-wear` say "typically a technician job" but remain DIY-completable, so they keep **I did this**. Intentional, but the wording is softer than the hard pro-only paths.

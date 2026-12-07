@@ -8,7 +8,7 @@ Candidate **2026-08-22**. App **0.1.0+1**. APK: [`BUILD_NOTES_PHASE2.md`](BUILD_
 | **PARTIAL** | Shipped with an honest gap (stub, docs-only, or DoD not fully met). |
 | **SKIPPED** | Not in this candidate. |
 
-**Overall: PARTIAL.** Core retention tickets landed. P2-07 (dryer no-heat quality pass) was not done. Sample home still has no dishwasher/fridge. Store billing is a debug toggle. Home rename/delete landed 2026-12-07. No Phase 3.
+**Overall: PARTIAL.** Core retention tickets landed. P2-07 (dryer no-heat quality pass) was not done. Sample home now has all four appliances (2026-12-07). Store billing is a debug toggle. Home rename/delete landed 2026-12-07. No Phase 3.
 
 Frozen product definition: [`docs/MVP_DEFINITION.md`](../MVP_DEFINITION.md).
 

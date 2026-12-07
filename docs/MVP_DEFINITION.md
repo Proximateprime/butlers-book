@@ -36,7 +36,7 @@ Inventories: [`qa/PHASE1_INVENTORY.md`](qa/PHASE1_INVENTORY.md), [`qa/PACKAGE_IN
 | Package discipline | Human release checklist + scenario JSON. Validator does not publish. |
 | Knowledge Factory | Folder on disk, not in the app (see below). |
 
-**Not in MVP even though tickets existed:** P2-07 dryer no-heat knowledge quality pass (**SKIPPED**). Home rename/delete. (Dishwasher / fridge in the sample home landed 2026-12-07.) Store IAP. Won’t-spin washer inspect. Dishwasher observational no-power path.
+**Not in MVP even though tickets existed:** P2-07 dryer no-heat knowledge quality pass (**SKIPPED**). (Home rename/delete and dishwasher / fridge in the sample home landed 2026-12-07.) Store IAP. Won’t-spin washer inspect. Dishwasher observational no-power path.
 
 ### Knowledge packages (bundled seeds)
 
