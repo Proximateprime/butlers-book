@@ -25,7 +25,7 @@ Dryer also has two **Fixed** history rows, a **Clean lint system** reminder (abo
 
 1. Home, no household yet.
 2. Tap **Load sample home**.
-3. You are in **Sample home**. Open **Laundry Room Dryer** or **Laundry Room Washer**.
+3. You are in **Sample home**. Open **Laundry Room Dryer** or **Laundry Room Washer** (Kitchen Dishwasher and Kitchen Fridge are there too, with no history).
 
 Pass: both appliances show those brand/model labels. Washer **Start repair** is a new session (no sample open washer repair).
 
@@ -54,11 +54,11 @@ The toggle only affects the next load/reset. It does not clear a session that is
 ## 3. Reset sample data
 
 1. **Settings → Demo → Reset sample data**.
-2. Extra appliances you added under Sample home are gone. Canned dryer + washer return.
+2. Extra appliances you added under Sample home are gone. Canned dryer, washer, dishwasher and fridge return.
 
 Safe if sample was never loaded (no crash). Safe to tap twice.
 
-Pass: still **Sample home**, WED5000DW dryer, WTW5000DW washer. Other household profiles are unchanged.
+Pass: still **Sample home**, WED5000DW dryer, WTW5000DW washer, WDT750SAKZ dishwasher, WRS325SDHZ fridge. Other household profiles are unchanged.
 
 ---
 
@@ -79,6 +79,6 @@ Pass: dryer **Start repair**. No **Continue repair**. Starting repair does not r
 3. If you never loaded sample: tap **Load sample home** instead (or after reset).
 4. Home → **Laundry Room Dryer** → **Start repair** → follow [`REGRESSION_PHASE1.md`](REGRESSION_PHASE1.md) §A (or [`REGRESSION_PHONE.md`](REGRESSION_PHONE.md) §A).
 5. Home → **Laundry Room Washer** → **Start repair** → follow [`REGRESSION_PHASE1.md`](REGRESSION_PHASE1.md) §B (or [`REGRESSION_PHONE.md`](REGRESSION_PHONE.md) §B) from **What is the washer doing?**
-6. Optional: **Add Dishwasher** → [`REGRESSION_PHASE1.md`](REGRESSION_PHASE1.md) §C (**Standing water**). Then export / tools / resume / offline in that kit.
+6. Optional: open **Kitchen Dishwasher** → [`REGRESSION_PHASE1.md`](REGRESSION_PHASE1.md) §C (**Standing water**). Then export / tools / resume / offline in that kit.
 
 Do not use **Continue repair** for those scripts.

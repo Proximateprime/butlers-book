@@ -623,8 +623,10 @@ class AppDependencies {
 
   bool get hasSampleHome => findSampleHousehold() != null;
 
-  /// Seeds one dryer and one washer with stable model labels, closed dryer
-  /// history, and optionally an open dryer session.
+  /// Seeds all four bundled appliances (dryer, washer, dishwasher, fridge)
+  /// with stable model labels, closed dryer history, and optionally an open
+  /// dryer session. Dishwasher and fridge start with no history, so they
+  /// can never produce a pattern hint.
   ///
   /// Replaces prior sample-home appliances and sessions. Other households
   /// are left unchanged.
@@ -633,6 +635,8 @@ class AppDependencies {
     includeSampleOpenSession = withOpen;
     installBundledPackage('dryer');
     installBundledPackage('washer');
+    installBundledPackage('dishwasher');
+    installBundledPackage('fridge');
 
     var household = findSampleHousehold();
     if (household == null) {
@@ -656,6 +660,20 @@ class AppDependencies {
       modelNumber: DemoSampleHome.washerModelNumber,
       serialNumber: DemoSampleHome.washerSerial,
       location: DemoSampleHome.location,
+    );
+    addDishwasher(
+      name: DemoSampleHome.dishwasherName,
+      manufacturer: DemoSampleHome.manufacturer,
+      modelNumber: DemoSampleHome.dishwasherModelNumber,
+      serialNumber: DemoSampleHome.dishwasherSerial,
+      location: DemoSampleHome.kitchenLocation,
+    );
+    addFridge(
+      name: DemoSampleHome.fridgeName,
+      manufacturer: DemoSampleHome.manufacturer,
+      modelNumber: DemoSampleHome.fridgeModelNumber,
+      serialNumber: DemoSampleHome.fridgeSerial,
+      location: DemoSampleHome.kitchenLocation,
     );
 
     _recordClosedSampleSession(

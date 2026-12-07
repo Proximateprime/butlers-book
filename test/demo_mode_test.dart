@@ -23,7 +23,7 @@ Appliance _washer(AppDependencies deps) {
 }
 
 void main() {
-  test('load sample home seeds dryer and washer with stable labels', () {
+  test('load sample home seeds all four appliances with stable labels', () {
     final deps = AppDependencies(clock: () => DateTime.utc(2026, 8, 16, 23));
     deps.createHousehold('Real House');
     final realDryer = deps.addDryer(name: 'Keep This Dryer');
@@ -32,7 +32,7 @@ void main() {
 
     expect(deps.currentHousehold?.name, DemoSampleHome.householdName);
     final appliances = deps.appliancesForCurrentHousehold();
-    expect(appliances, hasLength(2));
+    expect(appliances, hasLength(4));
     final dryer = _dryer(deps);
     expect(dryer.name, DemoSampleHome.dryerName);
     expect(dryer.manufacturer, DemoSampleHome.manufacturer);
@@ -42,6 +42,20 @@ void main() {
     expect(washer.name, DemoSampleHome.washerName);
     expect(washer.modelNumber, DemoSampleHome.washerModelNumber);
     expect(washer.serialNumber, DemoSampleHome.washerSerial);
+    final dishwasher = appliances.firstWhere(
+      (item) => item.category == 'dishwasher',
+    );
+    expect(dishwasher.name, DemoSampleHome.dishwasherName);
+    expect(dishwasher.modelNumber, DemoSampleHome.dishwasherModelNumber);
+    expect(dishwasher.location, DemoSampleHome.kitchenLocation);
+    final fridge = appliances.firstWhere((item) => item.category == 'fridge');
+    expect(fridge.name, DemoSampleHome.fridgeName);
+    expect(fridge.modelNumber, DemoSampleHome.fridgeModelNumber);
+    expect(fridge.location, DemoSampleHome.kitchenLocation);
+    expect(deps.repairHistoryForAppliance(dishwasher.id), isEmpty);
+    expect(deps.repairHistoryForAppliance(fridge.id), isEmpty);
+    expect(deps.hasInProgressSession(dishwasher), isFalse);
+    expect(deps.hasInProgressSession(fridge), isFalse);
 
     final history = deps.repairHistoryForAppliance(dryer.id);
     expect(history, hasLength(2));
@@ -79,13 +93,13 @@ void main() {
 
     deps.loadSampleHome();
     deps.addWasher(name: 'Extra Washer');
-    expect(deps.appliancesForCurrentHousehold(), hasLength(3));
+    expect(deps.appliancesForCurrentHousehold(), hasLength(5));
 
     deps.resetSampleData();
     deps.resetSampleData();
 
     final appliances = deps.appliancesForCurrentHousehold();
-    expect(appliances, hasLength(2));
+    expect(appliances, hasLength(4));
     expect(_dryer(deps).name, DemoSampleHome.dryerName);
     expect(_washer(deps).name, DemoSampleHome.washerName);
     expect(deps.hasInProgressSession(_dryer(deps)), isTrue);
