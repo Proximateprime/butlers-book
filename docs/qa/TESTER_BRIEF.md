@@ -2,7 +2,7 @@
 
 **App 0.1.1+2** · Feature freeze **2026-08-17** (bugfixes only). Local-first household repair book. Ranking stays on-device. Camera never diagnoses.
 
-Guides on device: **dryer-core 1.4.2**, **washer-core 0.2.3**, **fridge-core 1.0.1**, **dishwasher-core 0.2.3** (Settings → About / Package manager).
+Guides on device: **dryer-core 1.4.3**, **washer-core 0.2.4**, **fridge-core 1.0.1**, **dishwasher-core 0.2.4** (Settings → About / Package manager).
 
 ## Start
 

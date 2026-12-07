@@ -24,8 +24,8 @@ void main() {
 
   test('status lines match PACKAGE_INVENTORY ids and versions', () {
     expect(
-      knowledgePackageIdVersionLabel(id: 'dryer-core', version: '1.4.2'),
-      'dryer-core 1.4.2',
+      knowledgePackageIdVersionLabel(id: 'dryer-core', version: '1.4.3'),
+      'dryer-core 1.4.3',
     );
     expect(
       knowledgePackageStatusLine(
@@ -33,7 +33,7 @@ void main() {
         version: BundledKnowledgePackageCatalog.dryer.version,
         installed: true,
       ),
-      'dryer-core 1.4.2 · Installed',
+      'dryer-core 1.4.3 · Installed',
     );
     expect(
       knowledgePackageStatusLine(
@@ -41,7 +41,7 @@ void main() {
         version: BundledKnowledgePackageCatalog.washer.version,
         installed: true,
       ),
-      'washer-core 0.2.3 · Installed',
+      'washer-core 0.2.4 · Installed',
     );
     expect(
       knowledgePackageStatusLine(
@@ -57,7 +57,7 @@ void main() {
         version: BundledKnowledgePackageCatalog.dishwasher.version,
         installed: true,
       ),
-      'dishwasher-core 0.2.3 · Installed',
+      'dishwasher-core 0.2.4 · Installed',
     );
   });
 

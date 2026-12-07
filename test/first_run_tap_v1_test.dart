@@ -23,10 +23,10 @@ Finder _firstRunBodySafeArea() {
 }
 
 void main() {
-  test('version is 0.1.4+28', () {
-    expect(kAppVersion, '0.1.4');
-    expect(kAppVersionLabel, '0.1.4+28');
-    expect(_read('pubspec.yaml'), contains('version: 0.1.4+28'));
+  test('version is 0.1.5+29', () {
+    expect(kAppVersion, '0.1.5');
+    expect(kAppVersionLabel, '0.1.5+29');
+    expect(_read('pubspec.yaml'), contains('version: 0.1.5+29'));
   });
 
   test('first-run tree has no Transform and Pages pointer host stays locked',

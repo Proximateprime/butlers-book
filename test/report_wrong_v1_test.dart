@@ -34,10 +34,10 @@ void main() {
     reportWrongMailtoOpener = openReportWrongMailto;
   });
 
-  test('version is 0.1.4+28', () {
-    expect(kAppVersion, '0.1.4');
-    expect(kAppVersionLabel, '0.1.4+28');
-    expect(_read('pubspec.yaml'), contains('version: 0.1.4+28'));
+  test('version is 0.1.5+29', () {
+    expect(kAppVersion, '0.1.5');
+    expect(kAppVersionLabel, '0.1.5+29');
+    expect(_read('pubspec.yaml'), contains('version: 0.1.5+29'));
   });
 
   test('GOLDEN Call a pro stays frozen', () {
@@ -61,7 +61,7 @@ void main() {
     expect(body, contains('Appliance category: dryer'));
     expect(body, contains('Guide: Dryer guide'));
     expect(body, isNot(contains('dryer-core')));
-    expect(body, isNot(contains('1.4.2')));
+    expect(body, isNot(contains('1.4.3')));
     expect(body, contains('Stop reason: Needs a professional'));
     expect(body, contains('Last question: Is there any warmth'));
     expect(body, isNot(contains('Last question id:')));

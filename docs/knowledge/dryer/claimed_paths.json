@@ -1,6 +1,6 @@
 {
   "packageId": "dryer-core",
-  "expectedVersion": "1.4.2",
+  "expectedVersion": "1.4.3",
   "regressionDocs": [
     "docs/qa/REGRESSION_PHASE1.md",
     "docs/qa/REGRESSION_PHONE.md",

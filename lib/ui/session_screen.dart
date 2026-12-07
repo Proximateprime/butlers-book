@@ -77,6 +77,9 @@ import 'session_outcome_screen.dart';
 import 'package_manager_screen.dart';
 import 'warranty_hint_card.dart';
 import 'why_ask_this_tile.dart';
+import '../visuals/repair_visual_card.dart';
+import '../visuals/repair_visual_map.dart';
+import '../helpers/location_visual_aids.dart';
 
 /// Household repair session — observations, safety, and guidance for one appliance.
 class SessionScreen extends StatefulWidget {
@@ -5202,6 +5205,8 @@ class _SessionScreenState extends State<SessionScreen>
                   _SafeGuidanceCard(
                     steps: steps,
                     stepIndex: stepIndex,
+                    failureModeId: closePath.failureModeId,
+                    category: widget.appliance.category,
                     expertMode: widget.dependencies.expertMode,
                     comfort: widget.dependencies.repairComfort.levelFor(
                       widget.appliance.category,
@@ -7404,8 +7409,12 @@ class _SafeGuidanceCard extends StatelessWidget {
     this.onAlreadyChecked,
     this.comfort = RepairComfortLevel.standard,
     this.expertMode = false,
+    this.failureModeId,
+    this.category,
   });
 
+  final String? failureModeId;
+  final String? category;
   final List<String> steps;
   final int stepIndex;
   final VoidCallback onDidThis;
@@ -7430,6 +7439,11 @@ class _SafeGuidanceCard extends StatelessWidget {
         guidanceForSafeStep(step);
     final visibleStep = visibleHouseholdHowTo(step, expertMode: expertMode);
     final visibility = comfortStepVisibility(level: comfort, step: step);
+    final stepVisual = repairVisualForGuidanceStep(
+      step: step,
+      failureModeId: failureModeId,
+      category: category,
+    );
     final safetyNeeded = visibility.showWhenToStop &&
         block.whenToStop.trim().isNotEmpty &&
         block.whenToStop.trim() != step.trim() &&
@@ -7496,6 +7510,15 @@ class _SafeGuidanceCard extends StatelessWidget {
                 text: block.whenToStop,
                 expertMode: expertMode,
                 style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+            if (repairVisualsEnabled && stepVisual != null) ...[
+              const SizedBox(height: 12),
+              RepairVisualCard(
+                key: const Key('guidance-repair-visual'),
+                visual: stepVisual,
+                stepLabel: 'Step ${index + 1}: where it happens',
+                canvasHeight: 220,
               ),
             ],
             const SizedBox(height: 16),

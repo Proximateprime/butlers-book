@@ -87,9 +87,9 @@ Evidence _dryerResponseEvidence(String answer) {
 }
 
 void main() {
-  test('version is 0.1.4+28', () {
-    expect(kAppVersion, '0.1.4');
-    expect(kAppVersionLabel, '0.1.4+28');
+  test('version is 0.1.5+29', () {
+    expect(kAppVersion, '0.1.5');
+    expect(kAppVersionLabel, '0.1.5+29');
   });
 
   test('optional describe extras ride the same payload and missing extras stay packaged',

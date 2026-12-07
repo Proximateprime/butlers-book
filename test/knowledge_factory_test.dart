@@ -84,7 +84,7 @@ void main() {
           KnowledgePackageRepository().loadById('dryer-core')!;
       expect(package.failureModes, hasLength(41));
       expect(package.symptoms, hasLength(8));
-      expect(package.version, '1.4.2');
+      expect(package.version, '1.4.3');
       expect(
         package.evidenceTemplates.map((t) => t.id),
         containsAll([

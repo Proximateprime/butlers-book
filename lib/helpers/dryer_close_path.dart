@@ -595,6 +595,58 @@ const Map<String, FailureModeClosePath> _washerClosePaths = {
     allowResolvedWhenConfirmed: true,
     preferProfessionalWhenNotConfirmed: true,
   ),
+  'washer-spin-setting-off': FailureModeClosePath(
+    failureModeId: 'washer-spin-setting-off',
+    verificationAsk:
+        'With a normal spin speed selected, does a Rinse and Spin leave the '
+        'clothes damp instead of dripping?',
+    verificationWhy:
+        'Confirms whether a No Spin or low spin option left the clothes wet.',
+    safeGuidanceSteps: [
+      'Look at the spin option on the console. No Spin, Drain Only or Rinse '
+          'Hold leave clothes wet.',
+      'Set spin to a normal speed and run a Rinse and Spin.',
+      'No live electrical testing. Do not open the control panel.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'washer-excess-suds': FailureModeClosePath(
+    failureModeId: 'washer-excess-suds',
+    verificationAsk:
+        'After a Rinse and Spin with no detergent, does the washer spin the '
+        'clothes out?',
+    verificationWhy:
+        'Confirms whether leftover suds were stopping the spin.',
+    safeGuidanceSteps: [
+      'Look through the door or lid for thick suds left in the drum.',
+      'Run a Rinse and Spin with no detergent, once or twice, until the suds '
+          'are gone.',
+      'Next time use the measured amount of HE detergent if your washer is HE.',
+      'No live electrical testing. Do not open the cabinet.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'washer-drive-not-turning-professional-only': FailureModeClosePath(
+    failureModeId: 'washer-drive-not-turning-professional-only',
+    verificationAsk:
+        'With a spread-out load, normal spin selected and no suds, does the '
+        'drum still not turn on spin?',
+    verificationWhy:
+        'If the easy causes are ruled out, the drive or lid lock needs a '
+        'technician.',
+    safeGuidanceSteps: [
+      'Check once more that the load is spread out, spin is set to a normal '
+          'speed, and no thick suds are left.',
+      'Do not open the cabinet, tip the washer, or force the drum. Do not '
+          'bypass the door or lid lock.',
+      'No live electrical testing. Book a technician for the belt, motor '
+          'coupler, lid lock or motor control.',
+    ],
+    allowResolvedWhenConfirmed: false,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
 };
 
 /// Fridge v1 close paths. Never sealed-system, refrigerant, compressor live
@@ -801,6 +853,65 @@ const Map<String, FailureModeClosePath> _fridgeClosePaths = {
 
 /// Dishwasher primary-path close paths. No sealed pump or live electrical work.
 const Map<String, FailureModeClosePath> _dishwasherClosePaths = {
+  'dishwasher-no-power-or-control-lock': FailureModeClosePath(
+    failureModeId: 'dishwasher-no-power-or-control-lock',
+    verificationAsk:
+        'After checking the wall switch, breaker, plug, and control lock, '
+        'does Start begin a cycle?',
+    verificationWhy:
+        'Confirms whether the dishwasher simply had no power or a lock was on.',
+    safeGuidanceSteps: [
+      'Look at the wall switch for the dishwasher, the breaker, the plug under '
+          'the sink, and any child-lock or control-lock light. Do not use a '
+          'meter or take off the kick panel.',
+      'Turn the wall switch on. If the breaker tripped, switch it fully off, '
+          'then on, once. If it trips again, stop and call an electrician.',
+      'Press in a tripped GFCI reset button once. Clear a control lock the way '
+          'the owner\'s manual says.',
+      'No live electrical testing. Do not open the junction box or control '
+          'panel.',
+      'Try Start again. If it stays dark with power on, call a technician.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'dishwasher-delay-or-start-sequence': FailureModeClosePath(
+    failureModeId: 'dishwasher-delay-or-start-sequence',
+    verificationAsk:
+        'After cancelling any delay, pressing Start, and closing the door right '
+        'away, does a cycle begin?',
+    verificationWhy:
+        'Confirms whether a delay timer or the start order was holding the '
+        'cycle.',
+    safeGuidanceSteps: [
+      'Look at the panel for a delay or countdown light.',
+      'Cancel any delay. On most models you hold Start or Cancel for a few '
+          'seconds; the owner\'s manual says how.',
+      'Pick a cycle, press Start, and close the door firmly right away.',
+      'No live electrical testing. Do not open the control panel.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'dishwasher-control-or-door-switch-professional-only': FailureModeClosePath(
+    failureModeId: 'dishwasher-control-or-door-switch-professional-only',
+    verificationAsk:
+        'With power on, the door clicking shut, and no delay set, does a cycle '
+        'still not begin?',
+    verificationWhy:
+        'If the easy causes are ruled out, the control or door switch needs a '
+        'technician.',
+    safeGuidanceSteps: [
+      'Check once more that the door clicks shut and no delay or lock light is '
+          'on.',
+      'Do not open the control panel, door, or kick panel. Do not bypass the '
+          'door switch.',
+      'No live electrical testing. Book a technician for the control board or '
+          'door switch.',
+    ],
+    allowResolvedWhenConfirmed: false,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
   'clogged-dishwasher-filter': FailureModeClosePath(
     failureModeId: 'clogged-dishwasher-filter',
     verificationAsk:

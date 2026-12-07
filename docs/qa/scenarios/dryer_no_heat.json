@@ -3,7 +3,7 @@
     "id": "DRYER-NH-01",
     "title": "No heat, drum turns, weak exterior airflow",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat", "Drum spins"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -30,7 +30,7 @@
     "id": "DRYER-NH-02",
     "title": "No heat, drum turns, strong exterior airflow",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat", "Drum spins"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -57,7 +57,7 @@
     "id": "DRYER-NH-03",
     "title": "No heat after overheat with weak vent",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat", "Recent overheat"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -84,7 +84,7 @@
     "id": "DRYER-NH-04",
     "title": "Always cold on this complaint",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat", "Never heated on this complaint"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -106,7 +106,7 @@
     "id": "DRYER-NH-05",
     "title": "Air-only / fluff setting",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -122,7 +122,7 @@
     "id": "DRYER-NH-06",
     "title": "Cold damp clothes and normal exterior airflow",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat", "Clothes cold and damp"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -147,7 +147,7 @@
     "id": "DRYER-NH-07",
     "title": "Warm damp clothes and weak vent",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["Warm damp clothes", "Weak vent"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},
@@ -172,7 +172,7 @@
     "id": "DRYER-NH-08",
     "title": "Smoke or sparking on a no-heat start",
     "packageId": "dryer-core",
-    "packageVersion": "1.4.2",
+    "packageVersion": "1.4.3",
     "userReports": ["No heat", "Smoke / sparking"],
     "evidence": [
       {"templateId": "problem-starter-complaint", "answer": "No heat"},

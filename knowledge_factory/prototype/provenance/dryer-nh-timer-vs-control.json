@@ -42,10 +42,10 @@
     }
   ],
   "review": {
-    "reviewer": "",
-    "reviewedAtIso": "",
-    "decision": "not_reviewed",
-    "decisionNotes": "Drafted by Claude from general appliance-repair knowledge with no retrieved source yet. Not production until a human signs docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md.",
+    "reviewer": "Mark (owner), in chat",
+    "reviewedAtIso": "2026-12-07",
+    "decision": "approve_for_manual_authoring",
+    "decisionNotes": "Owner approved the repair guides in chat on 2026-12-07 (\"go ahead\"). Authored into dryer-core 1.4.3 / washer-core 0.2.4 / dishwasher-core 0.2.4. The low-confidence \"Timer clearly on heat segment\" exclude on relay-or-control was not authored.",
     "allowedDecisions": [
       "not_reviewed",
       "reject",

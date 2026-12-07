@@ -295,6 +295,44 @@ const List<FailureModeAuthoringSummary> _washerMvpAuthoringSummaries = [
     ],
     toolsRequired: ['None for beginner external checks'],
   ),
+  FailureModeAuthoringSummary(
+    id: washerSpinSettingOffId,
+    title: 'Spin turned off or set very low',
+    immediateCause: 'The cycle ran with no spin or the lowest spin',
+    rootCause: 'No Spin, Drain Only or Rinse Hold left selected',
+    contributingFactors: ['Delicates cycle used last', 'Buttons pressed by accident'],
+    preventionActions: ['Check the spin option before starting'],
+    commonMisdiagnoses: [
+      'A failed motor or belt when spin was simply turned off',
+    ],
+    toolsRequired: ['None'],
+  ),
+  FailureModeAuthoringSummary(
+    id: washerExcessSudsId,
+    title: 'Too many suds to spin',
+    immediateCause: 'Suds kept the washer from spinning',
+    rootCause: 'Too much detergent, or non-HE detergent in an HE washer',
+    contributingFactors: ['Pre-treated or heavily soaped laundry'],
+    preventionActions: [
+      'Use the measured amount of HE detergent in an HE washer',
+    ],
+    commonMisdiagnoses: [
+      'A drive fault when suds were stopping the spin',
+    ],
+    toolsRequired: ['None'],
+  ),
+  FailureModeAuthoringSummary(
+    id: washerDriveNotTurningProId,
+    title: 'Drive or lid-lock fault (technician)',
+    immediateCause: 'The drum does not turn on spin',
+    rootCause: 'Worn belt or motor coupler, lid-lock fault, or motor control',
+    contributingFactors: ['Repeated overloading', 'Age'],
+    preventionActions: ['Do not overload the drum'],
+    commonMisdiagnoses: [
+      'Bypassing the lid lock to test spin — never do this',
+    ],
+    toolsRequired: ['Technician only'],
+  ),
 ];
 
 const List<FailureModeAuthoringSummary> _fridgeMvpAuthoringSummaries = [
@@ -496,6 +534,57 @@ const List<FailureModeAuthoringSummary> _dishwasherMvpAuthoringSummaries = [
       'A no-power diagnosis that needs a meter — this path is a latch look only',
     ],
     toolsRequired: ['None for beginner external checks'],
+    safetyNotes: dishwasherBeginnerSafety,
+  ),
+  FailureModeAuthoringSummary(
+    id: dishwasherNoPowerOrLockId,
+    title: 'No power, switch or breaker off, or control lock',
+    immediateCause: 'The dishwasher got no power, or a control lock was on',
+    rootCause:
+        'Wall switch off, cord out under the sink, a tripped breaker or GFCI, '
+        'or the child / control lock on',
+    contributingFactors: [
+      'Recent work under the sink',
+      'Wall switch that looks like the disposal switch',
+    ],
+    preventionActions: [
+      'Label the dishwasher wall switch so it is not mistaken for the disposal',
+    ],
+    commonMisdiagnoses: [
+      'A failed control board when the wall switch by the sink was off',
+      'Taking off the kick panel to look at wiring — the junction box is live',
+    ],
+    toolsRequired: ['None for beginner external checks'],
+    safetyNotes: dishwasherBeginnerSafety,
+  ),
+  FailureModeAuthoringSummary(
+    id: dishwasherDelayOrStartSequenceId,
+    title: 'Delay Start set, or door not closed soon after Start',
+    immediateCause: 'A delay timer was running, or the start order was missed',
+    rootCause:
+        'Delay Start pressed by accident, or the model needs the door closed '
+        'within a few seconds of Start',
+    contributingFactors: ['Children pressing buttons', 'New or unfamiliar model'],
+    preventionActions: [
+      'Pick a cycle, press Start, then close the door right away',
+    ],
+    commonMisdiagnoses: [
+      'A dead control when a delay countdown is showing',
+    ],
+    toolsRequired: ['None'],
+    safetyNotes: dishwasherBeginnerSafety,
+  ),
+  FailureModeAuthoringSummary(
+    id: dishwasherControlOrDoorSwitchProId,
+    title: 'Control or door switch fault (technician)',
+    immediateCause: 'The control board or door switch is not starting the cycle',
+    rootCause: 'Failed door switch or control board',
+    contributingFactors: ['Moisture in the door', 'Age'],
+    preventionActions: [],
+    commonMisdiagnoses: [
+      'Bypassing the door switch to test it — never do this',
+    ],
+    toolsRequired: ['Technician only'],
     safetyNotes: dishwasherBeginnerSafety,
   ),
   FailureModeAuthoringSummary(

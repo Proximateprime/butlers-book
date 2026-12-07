@@ -16,10 +16,10 @@ A **local-first** Flutter household repair book. Ranking and diagnosis stay **de
 
 | Category | Package | Version |
 |---|---|---|
-| Dryer | `dryer-core` | 1.4.2 (41 modes, v0.2 discriminators, easy-airflow inspect, resettable cutoff) |
-| Washer | washer primary | 0.2.3 (drain-filter polarity + discriminators) |
+| Dryer | `dryer-core` | 1.4.3 (41 modes, v0.2 discriminators, easy-airflow inspect, resettable cutoff) |
+| Washer | washer primary | 0.2.4 (drain-filter polarity + discriminators; won't-spin looks) |
 | Fridge | fridge v1 | 1.0.1 |
-| Dishwasher | dishwasher primary | 0.2.3 (filter-first drain looks) |
+| Dishwasher | dishwasher primary | 0.2.4 (filter-first drain looks; won't-start power and panel) |
 
 ### Product loop
 

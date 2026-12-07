@@ -176,6 +176,7 @@ EvidenceTemplate? suggestNextObservation({
         recordedEvidence: recordedEvidence,
         starterMatchedSymptomIds: starterMatchedSymptomIds,
       ),
+      includeElectricSupplyChecks: !isGasDryerFromEvidence(recordedEvidence),
     );
     if (easy != null) {
       return easy;

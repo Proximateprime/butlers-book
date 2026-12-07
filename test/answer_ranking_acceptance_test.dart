@@ -568,7 +568,7 @@ void main() {
   });
 
   test('package v1.4.0 ships ordered interview prompts', () {
-    expect(package.version, '1.4.2');
+    expect(package.version, '1.4.3');
     expect(package.evidenceTemplates.length, greaterThanOrEqualTo(17));
     final ids = package.evidenceTemplates.map((item) => item.id).toList();
     expect(ids.indexOf('dryer-response'), lessThan(ids.indexOf('drum-turns')));

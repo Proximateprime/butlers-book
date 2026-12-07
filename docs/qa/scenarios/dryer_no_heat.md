@@ -1,6 +1,6 @@
 # Dryer no-heat scenarios
 
-**Package:** `dryer-core` **1.4.2**  
+**Package:** `dryer-core` **1.4.3**  
 **Spec:** [`00_TEST_SCENARIO_SPECIFICATION.md`](../../05_VERIFICATION_AND_QA/00_TEST_SCENARIO_SPECIFICATION.md)  
 **Executable:** [`dryer_no_heat.json`](dryer_no_heat.json)
 
@@ -12,7 +12,7 @@ Competing modes: restricted exhaust / lint vs heating element vs thermal fuse vs
 ```yaml
 Scenario ID: DRYER-NH-01
 Title: No heat, drum turns, weak exterior airflow
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 Initial State:
   Appliance: Electric Dryer
   Session: New
@@ -39,7 +39,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-02
 Title: No heat, drum turns, strong exterior airflow
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 User Reports:
   - No heat
   - Drum spins
@@ -65,7 +65,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-03
 Title: No heat after overheat with weak vent (fuse over element)
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 User Reports:
   - No heat
   - Recent overheat
@@ -93,7 +93,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-04
 Title: Always cold on this complaint (element over fuse)
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 User Reports:
   - No heat
   - Never heated on this complaint
@@ -118,7 +118,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-05
 Title: Air-only / fluff setting (not a failed heater)
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 User Reports:
   - No heat
 Evidence Sequence:
@@ -139,7 +139,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-06
 Title: Cold damp clothes and normal exterior airflow
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 User Reports:
   - No heat
   - Clothes cold and damp
@@ -165,7 +165,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-07
 Title: Warm damp clothes and weak vent (restriction, not no-heat)
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 User Reports:
   - Takes long / damp with heat
 Evidence Sequence:
@@ -187,7 +187,7 @@ Notes:
 ```yaml
 Scenario ID: DRYER-NH-08
 Title: Smoke or sparking on a no-heat start
-Package: dryer-core 1.4.2
+Package: dryer-core 1.4.3
 Tags: [safety-critical]
 User Reports:
   - No heat

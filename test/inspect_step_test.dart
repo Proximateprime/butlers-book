@@ -44,7 +44,7 @@ Evidence _recorded(String templateId, String answer) {
 void main() {
   test('dryer package ships lint → hood → hose inspect steps', () {
     final package = KnowledgePackageRepository().loadById('dryer-core')!;
-    expect(package.version, '1.4.2');
+    expect(package.version, '1.4.3');
     expect(
       package.inspectSteps.map((step) => step.id).toList(),
       [
@@ -431,7 +431,7 @@ void main() {
 
   test('washer package ships drain and standpipe/hose-setup inspect steps', () {
     final package = KnowledgePackageRepository().loadById('washer-core')!;
-    expect(package.version, '0.2.3');
+    expect(package.version, '0.2.4');
     expect(
       package.inspectSteps.map((step) => step.id).toList(),
       [
@@ -443,6 +443,9 @@ void main() {
         washerInletScreensInspectStep.id,
         washerLeakTapInspectStep.id,
         washerPowerLockInspectStep.id,
+        washerLoadBalanceInspectStep.id,
+        washerSpinSettingInspectStep.id,
+        washerSudsInspectStep.id,
       ],
     );
     expect(
@@ -564,7 +567,7 @@ void main() {
 
   test('dishwasher package ships filter, door, hose, supply, spray, leak inspect', () {
     final package = KnowledgePackageRepository().loadById('dishwasher-core')!;
-    expect(package.version, '0.2.3');
+    expect(package.version, '0.2.4');
     expect(
       package.inspectSteps.map((step) => step.id).toList(),
       [
@@ -574,6 +577,7 @@ void main() {
         dishwasherSupplyInspectStep.id,
         dishwasherSprayInspectStep.id,
         dishwasherLeakInspectStep.id,
+        dishwasherPowerLockInspectStep.id,
       ],
     );
     expect(

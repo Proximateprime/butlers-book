@@ -90,7 +90,7 @@ void main() {
     expect(tool.name, 'Flashlight');
     expect(tool.isOwnedByHousehold, isTrue);
     expect(packageRef.applianceCategory, 'dryer');
-    expect(packageRef.version, '1.4.2');
+    expect(packageRef.version, '1.4.3');
   });
 
   test('session start requires an available package reference', () {
