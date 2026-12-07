@@ -43,4 +43,4 @@ Prior polish (2026-08-22) still applies: [`AUDIT_POLISH_MVP.md`](AUDIT_POLISH_MV
 
 Crashes, lost household data, live-electrical / gas / sealed-system how-to for beginners, **Continue repair** that re-asks the starter, required tool marked owned when **Tools** does not list it, `%` on confidence copy, pattern hint on sample dryer, a **DIY ~** price on a path that later says you need a technician, **Review what you checked** wiping answers.
 
-Do **not** file [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md). Do **not** file “no Store purchase,” “no dishwasher in sample home,” or “Knowledge Factory folder is not in the app.”
+Do **not** file [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md). Do **not** file “no Store purchase,” or “Knowledge Factory folder is not in the app.”

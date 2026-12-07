@@ -30,7 +30,7 @@ Frozen product definition: [`docs/MVP_DEFINITION.md`](../MVP_DEFINITION.md).
 | P2-10 | Light household members | **DONE** | People in a home; homes still isolate. Rename/delete home from Profiles (2026-12-07). No roles |
 | P2-11 | Pattern hints | **DONE** | N=2, vent / drain-filter / coils. Sample home must not hint. [`REGRESSION_PHASE2.md`](REGRESSION_PHASE2.md) §K |
 | P2-12 | Repair readiness vs inventory | **DONE** | **In your tools** / **Not in your tools**. [`REGRESSION_PHASE2.md`](REGRESSION_PHASE2.md) §J |
-| P2-13 | Fridge observational | **DONE** | `fridge-core` **1.0.1** PRIMARY. Manual [`FRIDGE_PATHS.md`](FRIDGE_PATHS.md). Not in sample home |
+| P2-13 | Fridge observational | **DONE** | `fridge-core` **1.0.1** PRIMARY. Manual [`FRIDGE_PATHS.md`](FRIDGE_PATHS.md). In the sample home since 2026-12-07 |
 | P2-14 | Value gate placeholder | **PARTIAL** | Debug **Household Pro**. No Store IAP. Safety never paywalled. [`MONETIZATION_HOOK.md`](MONETIZATION_HOOK.md) |
 | P2-15 | Phase 2 candidate build | **DONE** | This checklist + APK + Phase 2 regression/brief/build notes |
 
