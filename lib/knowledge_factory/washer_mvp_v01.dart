@@ -6,7 +6,7 @@ import 'washer_inspect_steps.dart';
 /// electrical work. Easy checks first on drain, fill, spin, leak, and start.
 /// Release: docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md (does not auto-publish).
 const String washerPackageId = 'washer-core';
-const String washerPackageVersion = '0.2.3';
+const String washerPackageVersion = '0.2.4';
 
 const String washerCloggedDrainFilterId = 'clogged-washer-drain-filter';
 const String washerDrainHoseId = 'kinked-or-clogged-washer-drain-hose';
@@ -17,6 +17,10 @@ const String washerLooseInletHoseId = 'loose-inlet-hose';
 const String washerDrainHoseNotSeatedId = 'washer-drain-hose-not-seated';
 const String washerDoorNotLatchedId = 'washer-door-not-latched';
 const String washerNoPowerOrLockId = 'washer-no-power-or-control-lock';
+const String washerSpinSettingOffId = 'washer-spin-setting-off';
+const String washerExcessSudsId = 'washer-excess-suds';
+const String washerDriveNotTurningProId =
+    'washer-drive-not-turning-professional-only';
 
 const String washerComplaintTemplateId = 'washer-complaint';
 
@@ -33,8 +37,9 @@ KnowledgePackage buildWasherMvpPackage() {
     schemaVersion: '1.0',
     createdAt: DateTime.utc(2026, 8, 19),
     source:
-        'Washer Knowledge Package V0.2.3 — primary paths; drain-filter packed vs '
-        'clear inspect; standpipe/hose-setup looks',
+        'Washer Knowledge Package V0.2.4 — primary paths; drain-filter packed vs '
+        'clear inspect; standpipe/hose-setup looks; won\'t-spin setting, suds, '
+        'load look and technician paths (owner-approved 2026-12-07)',
     status: KnowledgePackageStatus.production,
     inspectSteps: washerPackageInspectSteps,
     failureModes: const [
@@ -120,6 +125,35 @@ KnowledgePackage buildWasherMvpPackage() {
         commonality: FailureModeCommonality.common,
         safetyNotes: _beginnerSafety,
       ),
+      FailureMode(
+        id: washerSpinSettingOffId,
+        label: 'Spin turned off or set very low',
+        description:
+            'A No Spin, Drain Only or Rinse Hold option, or the lowest spin '
+            'speed, leaves clothes wet. Not a fault.',
+        commonality: FailureModeCommonality.common,
+        safetyNotes: _beginnerSafety,
+      ),
+      FailureMode(
+        id: washerExcessSudsId,
+        label: 'Too many suds to spin',
+        description:
+            'Too much detergent, or non-HE detergent in an HE washer, leaves '
+            'suds that can stop the spin. Run a rinse and spin with no '
+            'detergent.',
+        commonality: FailureModeCommonality.moderate,
+        safetyNotes: _beginnerSafety,
+      ),
+      FailureMode(
+        id: washerDriveNotTurningProId,
+        label: 'Drive or lid-lock fault (technician)',
+        description:
+            'The drum does not turn on spin while the washer hums or clicks: '
+            'a belt, motor coupler, lid-lock or motor control fault. Do not '
+            'open the cabinet; this is a technician repair.',
+        commonality: FailureModeCommonality.moderate,
+        safetyNotes: _beginnerSafety,
+      ),
     ],
     symptoms: const [
       Symptom(
@@ -168,6 +202,9 @@ KnowledgePackage buildWasherMvpPackage() {
           washerDrainHoseNotSeatedId,
           washerDoorNotLatchedId,
           washerNoPowerOrLockId,
+          washerSpinSettingOffId,
+          washerExcessSudsId,
+          washerDriveNotTurningProId,
         ],
         answerChoices: const [
           "Won't drain",
@@ -186,7 +223,13 @@ KnowledgePackage buildWasherMvpPackage() {
             washerClosedTapsId,
             washerCloggedInletScreensId,
           ],
-          "Won't spin": [washerUnbalancedLoadId],
+          "Won't spin": [
+            washerUnbalancedLoadId,
+            washerSpinSettingOffId,
+            washerExcessSudsId,
+            washerDoorNotLatchedId,
+            washerDriveNotTurningProId,
+          ],
           'Leaks': [
             washerLooseInletHoseId,
             washerDrainHoseNotSeatedId,
@@ -295,14 +338,79 @@ KnowledgePackage buildWasherMvpPackage() {
         promptText:
             'Is there still a pool of water in the drum (so spin cannot start)?',
         expectedEvidenceType: EvidenceType.structuredAnswer,
-        relatedFailureModeIds: const [washerCloggedDrainFilterId],
+        relatedFailureModeIds: const [
+          washerCloggedDrainFilterId,
+          washerDrainHoseId,
+        ],
         answerChoices: const ['Yes', 'No', 'Not sure'],
         supportByAnswer: const {
-          'Yes': [washerCloggedDrainFilterId],
+          'Yes': [washerCloggedDrainFilterId, washerDrainHoseId],
         },
         excludeByAnswer: const {
           'Yes': [washerUnbalancedLoadId],
-          'No': [washerCloggedDrainFilterId],
+          'No': [washerCloggedDrainFilterId, washerDrainHoseId],
+        },
+      ),
+      EvidenceTemplate(
+        id: 'washer-spin-setting',
+        promptText:
+            'Look at the console: is spin set to No Spin, Drain Only or Rinse '
+            'Hold, or at its lowest speed?',
+        expectedEvidenceType: EvidenceType.structuredAnswer,
+        relatedFailureModeIds: const [washerSpinSettingOffId],
+        answerChoices: const [
+          'Spin is off or set to the lowest',
+          'Normal spin is selected',
+          'Not sure',
+        ],
+        supportByAnswer: const {
+          'Spin is off or set to the lowest': [washerSpinSettingOffId],
+        },
+        excludeByAnswer: const {
+          'Normal spin is selected': [washerSpinSettingOffId],
+        },
+      ),
+      EvidenceTemplate(
+        id: 'washer-suds-visible',
+        promptText:
+            'Through the door or lid, do you see lots of suds left in the drum?',
+        expectedEvidenceType: EvidenceType.structuredAnswer,
+        relatedFailureModeIds: const [washerExcessSudsId],
+        answerChoices: const [
+          'Yes, lots of suds',
+          'A little foam',
+          'No suds',
+          'Not sure',
+        ],
+        supportByAnswer: const {
+          'Yes, lots of suds': [washerExcessSudsId],
+        },
+        excludeByAnswer: const {
+          'No suds': [washerExcessSudsId],
+        },
+      ),
+      EvidenceTemplate(
+        id: 'washer-spin-sound',
+        promptText: 'When it should spin, what do you see and hear?',
+        expectedEvidenceType: EvidenceType.structuredAnswer,
+        relatedFailureModeIds: const [
+          washerDriveNotTurningProId,
+          washerUnbalancedLoadId,
+        ],
+        answerChoices: const [
+          "Hum or click, drum doesn't move",
+          'Drum tries, then stops and tries again',
+          'Silence, then the cycle moves on',
+          'Not sure',
+        ],
+        supportByAnswer: const {
+          "Hum or click, drum doesn't move": [washerDriveNotTurningProId],
+          'Drum tries, then stops and tries again': [washerUnbalancedLoadId],
+        },
+        excludeByAnswer: const {
+          'Drum tries, then stops and tries again': [
+            washerDriveNotTurningProId,
+          ],
         },
       ),
       EvidenceTemplate(

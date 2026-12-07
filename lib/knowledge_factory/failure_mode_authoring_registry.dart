@@ -295,6 +295,44 @@ const List<FailureModeAuthoringSummary> _washerMvpAuthoringSummaries = [
     ],
     toolsRequired: ['None for beginner external checks'],
   ),
+  FailureModeAuthoringSummary(
+    id: washerSpinSettingOffId,
+    title: 'Spin turned off or set very low',
+    immediateCause: 'The cycle ran with no spin or the lowest spin',
+    rootCause: 'No Spin, Drain Only or Rinse Hold left selected',
+    contributingFactors: ['Delicates cycle used last', 'Buttons pressed by accident'],
+    preventionActions: ['Check the spin option before starting'],
+    commonMisdiagnoses: [
+      'A failed motor or belt when spin was simply turned off',
+    ],
+    toolsRequired: ['None'],
+  ),
+  FailureModeAuthoringSummary(
+    id: washerExcessSudsId,
+    title: 'Too many suds to spin',
+    immediateCause: 'Suds kept the washer from spinning',
+    rootCause: 'Too much detergent, or non-HE detergent in an HE washer',
+    contributingFactors: ['Pre-treated or heavily soaped laundry'],
+    preventionActions: [
+      'Use the measured amount of HE detergent in an HE washer',
+    ],
+    commonMisdiagnoses: [
+      'A drive fault when suds were stopping the spin',
+    ],
+    toolsRequired: ['None'],
+  ),
+  FailureModeAuthoringSummary(
+    id: washerDriveNotTurningProId,
+    title: 'Drive or lid-lock fault (technician)',
+    immediateCause: 'The drum does not turn on spin',
+    rootCause: 'Worn belt or motor coupler, lid-lock fault, or motor control',
+    contributingFactors: ['Repeated overloading', 'Age'],
+    preventionActions: ['Do not overload the drum'],
+    commonMisdiagnoses: [
+      'Bypassing the lid lock to test spin — never do this',
+    ],
+    toolsRequired: ['Technician only'],
+  ),
 ];
 
 const List<FailureModeAuthoringSummary> _fridgeMvpAuthoringSummaries = [

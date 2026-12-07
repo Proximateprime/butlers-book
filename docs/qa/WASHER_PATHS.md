@@ -32,7 +32,7 @@ Starter: **What is the washer doing?** (never dryer **What's going on?**).
 |---|---|---|---|
 | **Won't drain** | Drain filter / coin trap vs kinked or stuffed drain hose | Door click → packed-vs-clear filter look → hose look | Door latch → coin trap → (hose run on hose leader) |
 | **Won't fill** | Closed/kinked supply vs packed hose-end screens | Taps/hose (screens only after taps are open) | Taps and inlet hose → screens (screens leader) |
-| **Won't spin** | Unbalanced load vs water still in drum (raises drain-filter) | Water in drum → load bunched | None (looks are in-drum; no AR) |
+| **Won't spin** | Unbalanced load vs water still in drum (raises drain-filter and drain hose) vs spin set off or low vs too many suds vs drive / lid lock (technician) | Water in drum → load bunched → spin setting → suds | **Look at how the load sits** → **Look at the spin setting** → **Look for leftover suds** |
 | **Won't start** | Door not latched vs no power / breaker / control lock | Door click → plug, breaker, lock light | Door latch and/or power-lock look |
 | **Leaks** | Loose inlet coupling vs drain hose not in standpipe | Leak at tap → standpipe/hose slipped | Coupling drips and/or standpipe + hose run |
 
@@ -81,6 +81,15 @@ Pass: taps before screens; no live electrical; no cabinet wiring.
 
 Pass: standing water does not skip to motor; no live electrical.
 
+### C2. Won't spin additions (washer-core 0.2.4)
+
+1. Spin **off or lowest** → spin-setting leader. Guidance: set a normal speed, run Rinse and Spin → **Fixed**.
+2. Suds **Yes, lots of suds** → suds leader. Guidance: Rinse and Spin with no detergent once or twice; measured HE detergent next time → **Fixed**.
+3. *When it should spin…* **Hum or click, drum doesn't move** with load, setting and suds ruled out → drive or lid lock (technician). **Confirmed never unlocks Fixed**; hand off. **Drum tries, then stops** supports unbalanced load and excludes the drive.
+4. Water in drum **Yes** now also raises the drain hose; **No** excludes it.
+
+Pass: no cabinet, lid-lock bypass, tipping or forcing the drum; camera does not diagnose.
+
 ---
 
 ## D. Won't start
@@ -113,4 +122,4 @@ Pass: floor water is not a “replace the tub” path; no AR pins.
 
 If *Do you notice smoke, sparking, or a sharp burning-electrical smell?* → **Yes**: hard-stop. No **Fixed**. Call a professional.
 
-Do not file missing spin-motor, inverter, or hall-sensor encyclopedia modes — out of Phase 1 trust bar.
+Do not file missing spin-motor, inverter, or hall-sensor encyclopedia modes — out of Phase 1 trust bar. The one drive / lid-lock mode (0.2.4) is a technician hand-off only, with no teardown steps.

@@ -595,6 +595,58 @@ const Map<String, FailureModeClosePath> _washerClosePaths = {
     allowResolvedWhenConfirmed: true,
     preferProfessionalWhenNotConfirmed: true,
   ),
+  'washer-spin-setting-off': FailureModeClosePath(
+    failureModeId: 'washer-spin-setting-off',
+    verificationAsk:
+        'With a normal spin speed selected, does a Rinse and Spin leave the '
+        'clothes damp instead of dripping?',
+    verificationWhy:
+        'Confirms whether a No Spin or low spin option left the clothes wet.',
+    safeGuidanceSteps: [
+      'Look at the spin option on the console. No Spin, Drain Only or Rinse '
+          'Hold leave clothes wet.',
+      'Set spin to a normal speed and run a Rinse and Spin.',
+      'No live electrical testing. Do not open the control panel.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'washer-excess-suds': FailureModeClosePath(
+    failureModeId: 'washer-excess-suds',
+    verificationAsk:
+        'After a Rinse and Spin with no detergent, does the washer spin the '
+        'clothes out?',
+    verificationWhy:
+        'Confirms whether leftover suds were stopping the spin.',
+    safeGuidanceSteps: [
+      'Look through the door or lid for thick suds left in the drum.',
+      'Run a Rinse and Spin with no detergent, once or twice, until the suds '
+          'are gone.',
+      'Next time use the measured amount of HE detergent if your washer is HE.',
+      'No live electrical testing. Do not open the cabinet.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'washer-drive-not-turning-professional-only': FailureModeClosePath(
+    failureModeId: 'washer-drive-not-turning-professional-only',
+    verificationAsk:
+        'With a spread-out load, normal spin selected and no suds, does the '
+        'drum still not turn on spin?',
+    verificationWhy:
+        'If the easy causes are ruled out, the drive or lid lock needs a '
+        'technician.',
+    safeGuidanceSteps: [
+      'Check once more that the load is spread out, spin is set to a normal '
+          'speed, and no thick suds are left.',
+      'Do not open the cabinet, tip the washer, or force the drum. Do not '
+          'bypass the door or lid lock.',
+      'No live electrical testing. Book a technician for the belt, motor '
+          'coupler, lid lock or motor control.',
+    ],
+    allowResolvedWhenConfirmed: false,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
 };
 
 /// Fridge v1 close paths. Never sealed-system, refrigerant, compressor live

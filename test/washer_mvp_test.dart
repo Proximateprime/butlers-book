@@ -40,8 +40,8 @@ void main() {
     final package =
         KnowledgePackageRepository().loadByCategory('washer').single;
     expect(package.id, washerPackageId);
-    expect(package.version, '0.2.3');
-    expect(package.failureModes, hasLength(9));
+    expect(package.version, '0.2.4');
+    expect(package.failureModes, hasLength(12));
     expect(
       package.failureModes.map((mode) => mode.id),
       containsAll([
@@ -54,6 +54,9 @@ void main() {
         washerDrainHoseNotSeatedId,
         washerDoorNotLatchedId,
         washerNoPowerOrLockId,
+        washerSpinSettingOffId,
+        washerExcessSudsId,
+        washerDriveNotTurningProId,
       ]),
     );
     expect(package.symptoms, hasLength(6));
@@ -77,7 +80,7 @@ void main() {
       washerSteps +=
           closePathForFailureMode(mode.id)!.safeGuidanceSteps.length;
     }
-    expect(washerSteps, 41);
+    expect(washerSteps, 51);
   });
 
   test('dryer package depth is unchanged', () {
@@ -365,7 +368,8 @@ void main() {
     await openWasherSession(tester, deps, 'Washer Spin House');
     await tapVisible(tester, find.byKey(const Key('answer-choice-won-t-spin')));
     await selectObservation(tester, 'washer-load-bunched');
-    await tapVisible(tester, find.byKey(const Key('answer-choice-yes')));
+    // 0.2.4: the load question opens the "how the load sits" look.
+    await tapVisible(tester, find.byKey(const Key('inspect-chip-doesnt-match')));
     await selectFailureMode(tester, washerUnbalancedLoadId);
     await completeRepairReadinessIfPresent(tester);
     expect(find.byKey(const Key('safe-guidance-card')), findsOneWidget);

@@ -23,6 +23,8 @@ const Set<String> washerEasyCheckTemplateIds = {
   'washer-leak-at-tap',
   'washer-standpipe-hose',
   'washer-power-or-lock',
+  'washer-spin-setting',
+  'washer-suds-visible',
 };
 
 const Set<String> washerEasyChecksBeforeRepairModeIds = {
@@ -35,6 +37,8 @@ const Set<String> washerEasyChecksBeforeRepairModeIds = {
   washerDrainHoseNotSeatedId,
   washerDoorNotLatchedId,
   washerNoPowerOrLockId,
+  washerSpinSettingOffId,
+  washerExcessSudsId,
 };
 
 const String washerEasyDoorGuidanceStep =
@@ -70,7 +74,9 @@ bool isWasherEasyCheckStep(String step) {
           lower.contains('drain hose') ||
           lower.contains('plug') ||
           lower.contains('load') ||
-          lower.contains('coupling'))) {
+          lower.contains('coupling') ||
+          lower.contains('spin option') ||
+          lower.contains('suds'))) {
     return true;
   }
   if (lower.contains('open both hot and cold taps')) {
@@ -132,7 +138,12 @@ List<String> washerEasyCheckOrderForEvidence(List<Evidence> recordedEvidence) {
     return const ['washer-taps-open', 'washer-inlet-screens-look'];
   }
   if (complaint.contains('spin')) {
-    return const ['washer-water-in-drum', 'washer-load-bunched'];
+    return const [
+      'washer-water-in-drum',
+      'washer-load-bunched',
+      'washer-spin-setting',
+      'washer-suds-visible',
+    ];
   }
   if (complaint.contains('leak')) {
     return const ['washer-leak-at-tap', 'washer-standpipe-hose'];
@@ -223,6 +234,12 @@ Set<String> _easyTemplateIdsImpliedBySteps(List<String> steps) {
     }
     if (lower.contains('plug') || lower.contains('control-lock')) {
       ids.add('washer-power-or-lock');
+    }
+    if (lower.contains('spin option')) {
+      ids.add('washer-spin-setting');
+    }
+    if (lower.contains('suds')) {
+      ids.add('washer-suds-visible');
     }
   }
   return ids;

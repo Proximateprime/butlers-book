@@ -3,6 +3,7 @@ import 'package:modern_butlers_book/helpers/close_path_phase.dart';
 import 'package:modern_butlers_book/helpers/dryer_close_path.dart';
 import 'package:modern_butlers_book/helpers/easy_check_already_checked.dart';
 import 'package:modern_butlers_book/helpers/evidence_prompt_match.dart';
+import 'package:modern_butlers_book/helpers/failure_mode_standing.dart';
 import 'package:modern_butlers_book/helpers/suggest_next_observation.dart';
 import 'package:modern_butlers_book/helpers/washer_easy_checks.dart';
 import 'package:modern_butlers_book/knowledge_factory/washer_mvp_v01.dart';
@@ -66,8 +67,101 @@ void main() {
       washerEasyCheckOrderForEvidence([
         evidence(templateId: washerComplaintTemplateId, answer: "Won't spin"),
       ]),
-      ['washer-water-in-drum', 'washer-load-bunched'],
+      [
+        'washer-water-in-drum',
+        'washer-load-bunched',
+        'washer-spin-setting',
+        'washer-suds-visible',
+      ],
     );
+  });
+
+  group("won't spin (washer-core 0.2.4)", () {
+    Map<String, bool> supported(List<Evidence> items) {
+      final standings = evaluateFailureModeStandings(
+        package: package,
+        evidence: [
+          evidence(templateId: washerComplaintTemplateId, answer: "Won't spin"),
+          ...items,
+        ],
+      );
+      return {
+        for (final entry in standings.entries) entry.key: entry.value.isSupported,
+      };
+    }
+
+    test('spin set off supports the setting path', () {
+      final s = supported([
+        evidence(
+          templateId: 'washer-spin-setting',
+          answer: 'Spin is off or set to the lowest',
+        ),
+      ]);
+      expect(s[washerSpinSettingOffId], isTrue);
+      final normal = supported([
+        evidence(templateId: 'washer-spin-setting', answer: 'Normal spin is selected'),
+      ]);
+      expect(normal[washerSpinSettingOffId], isFalse);
+    });
+
+    test('lots of suds supports the suds path; no suds excludes it', () {
+      expect(
+        supported([
+          evidence(templateId: 'washer-suds-visible', answer: 'Yes, lots of suds'),
+        ])[washerExcessSudsId],
+        isTrue,
+      );
+      expect(
+        supported([
+          evidence(templateId: 'washer-suds-visible', answer: 'No suds'),
+        ])[washerExcessSudsId],
+        isFalse,
+      );
+    });
+
+    test('water in drum raises the drain hose too', () {
+      final s = supported([
+        evidence(templateId: 'washer-water-in-drum', answer: 'Yes'),
+      ]);
+      expect(s[washerDrainHoseId], isTrue);
+      expect(s[washerCloggedDrainFilterId], isTrue);
+      final dry = supported([
+        evidence(templateId: 'washer-water-in-drum', answer: 'No'),
+      ]);
+      expect(dry[washerDrainHoseId], isFalse);
+    });
+
+    test('drum tries then stops excludes the drive and supports the load', () {
+      final s = supported([
+        evidence(
+          templateId: 'washer-spin-sound',
+          answer: 'Drum tries, then stops and tries again',
+        ),
+      ]);
+      expect(s[washerUnbalancedLoadId], isTrue);
+      expect(s[washerDriveNotTurningProId], isFalse);
+    });
+
+    test('the drive path is a technician hand-off that never closes as fixed', () {
+      final path = closePathForFailureMode(washerDriveNotTurningProId)!;
+      expect(path.allowResolvedWhenConfirmed, isFalse);
+      expect(path.preferProfessionalWhenNotConfirmed, isTrue);
+      final text = path.safeGuidanceSteps.join(' ').toLowerCase();
+      expect(text, contains('do not open the cabinet'));
+      expect(text, contains('do not'));
+    });
+
+    test('load, spin setting and suds looks are in the package', () {
+      final ids = package.inspectSteps.map((s) => s.id).toSet();
+      expect(
+        ids,
+        containsAll([
+          'inspect-washer-load-balance',
+          'inspect-washer-spin-setting',
+          'inspect-washer-suds',
+        ]),
+      );
+    });
   });
 
   test('drain complaint asks door click, then drain-filter look', () {
