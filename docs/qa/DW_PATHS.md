@@ -1,6 +1,6 @@
 # Dishwasher Phase 1 paths (trust bar)
 
-Top paths only — not an encyclopedia. **dishwasher-core 0.2.3**. No AR / AI images. No beginner live-electrical DIY. No sealed pump. No gas. **No dryer lint-filter assets.**
+Top paths only — not an encyclopedia. **dishwasher-core 0.2.4**. No AR / AI images. No beginner live-electrical DIY. No sealed pump. No gas. **No dryer lint-filter assets.**
 
 Read from code on **2026-08-22**. Tests: `test/dishwasher_mvp_test.dart`, `test/inspect_step_test.dart`. Changelog: [`docs/knowledge/dishwasher/CHANGELOG.md`](../knowledge/dishwasher/CHANGELOG.md). Phone walkthrough for standing water: [`REGRESSION_PHONE.md`](REGRESSION_PHONE.md) §C. Dishwasher is **not** in Sample home — **Add Dishwasher** first. Sample reset: [`DEMO_RESET.md`](DEMO_RESET.md).
 

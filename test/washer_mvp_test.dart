@@ -86,7 +86,7 @@ void main() {
   test('dryer package depth is unchanged', () {
     final dryer = KnowledgePackageRepository().loadById('dryer-core')!;
     expect(dryer.failureModes, hasLength(41));
-    expect(dryer.version, '1.4.2');
+    expect(dryer.version, '1.4.3');
   });
 
   test('washer drain answer supports drain-filter, not fill', () {

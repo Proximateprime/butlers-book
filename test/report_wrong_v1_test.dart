@@ -61,7 +61,7 @@ void main() {
     expect(body, contains('Appliance category: dryer'));
     expect(body, contains('Guide: Dryer guide'));
     expect(body, isNot(contains('dryer-core')));
-    expect(body, isNot(contains('1.4.2')));
+    expect(body, isNot(contains('1.4.3')));
     expect(body, contains('Stop reason: Needs a professional'));
     expect(body, contains('Last question: Is there any warmth'));
     expect(body, isNot(contains('Last question id:')));

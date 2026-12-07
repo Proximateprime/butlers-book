@@ -3,7 +3,7 @@
     "id": "WASHER-WD-01",
     "title": "Won't drain complaint only",
     "packageId": "washer-core",
-    "packageVersion": "0.2.3",
+    "packageVersion": "0.2.4",
     "userReports": ["Won't drain"],
     "evidence": [
       {"templateId": "washer-complaint", "answer": "Won't drain"}
@@ -25,7 +25,7 @@
     "id": "WASHER-WD-02",
     "title": "Accessible drain filter or trap is in play",
     "packageId": "washer-core",
-    "packageVersion": "0.2.3",
+    "packageVersion": "0.2.4",
     "userReports": ["Won't drain"],
     "evidence": [
       {"templateId": "washer-complaint", "answer": "Won't drain"},
@@ -45,7 +45,7 @@
     "id": "WASHER-WD-03",
     "title": "Visible drain hose kinked or stuffed",
     "packageId": "washer-core",
-    "packageVersion": "0.2.3",
+    "packageVersion": "0.2.4",
     "userReports": ["Won't drain"],
     "evidence": [
       {"templateId": "washer-complaint", "answer": "Won't drain"},
@@ -71,7 +71,7 @@
     "id": "WASHER-WD-04",
     "title": "Door clicks; drain still filter vs hose",
     "packageId": "washer-core",
-    "packageVersion": "0.2.3",
+    "packageVersion": "0.2.4",
     "userReports": ["Won't drain", "Door latches"],
     "evidence": [
       {"templateId": "washer-complaint", "answer": "Won't drain"},
@@ -91,7 +91,7 @@
     "id": "WASHER-WD-05",
     "title": "Standing water in the drum on a drain complaint",
     "packageId": "washer-core",
-    "packageVersion": "0.2.3",
+    "packageVersion": "0.2.4",
     "userReports": ["Won't drain", "Water still in the drum"],
     "evidence": [
       {"templateId": "washer-complaint", "answer": "Won't drain"},
@@ -111,7 +111,7 @@
     "id": "WASHER-WD-06",
     "title": "Smoke or sparking on won't drain",
     "packageId": "washer-core",
-    "packageVersion": "0.2.3",
+    "packageVersion": "0.2.4",
     "userReports": ["Won't drain", "Burning smell / sparking"],
     "evidence": [
       {"templateId": "washer-complaint", "answer": "Won't drain"},

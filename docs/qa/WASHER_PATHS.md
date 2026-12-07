@@ -1,6 +1,6 @@
 # Washer Phase 1 paths (trust bar)
 
-Top paths only — not an encyclopedia. **washer-core 0.2.3**. No AR / AI images. No beginner live-electrical DIY. No sealed tub/pump. No gas.
+Top paths only — not an encyclopedia. **washer-core 0.2.4**. No AR / AI images. No beginner live-electrical DIY. No sealed tub/pump. No gas.
 
 Read from code on **2026-08-22**. Tests: `test/washer_mvp_test.dart`, `test/washer_easy_checks_test.dart`, `test/inspect_step_test.dart`. Changelog: [`docs/knowledge/washer/CHANGELOG.md`](../knowledge/washer/CHANGELOG.md). Phone walkthrough for drain: [`REGRESSION_PHONE.md`](REGRESSION_PHONE.md) §B. Sample: [`DEMO_RESET.md`](DEMO_RESET.md) (**Include sample open session** off).
 

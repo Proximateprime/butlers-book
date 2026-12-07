@@ -1,5 +1,15 @@
 # washer-core changelog
 
+
+## 0.2.4 (2026-12-07)
+
+Won't spin gets the common non-fault causes and a technician hand-off. Owner-approved in chat 2026-12-07 (drafts: `knowledge_factory/prototype/candidates/washer-wont-spin/`).
+
+- New modes: `washer-spin-setting-off`, `washer-excess-suds`, `washer-drive-not-turning-professional-only` (technician; Confirmed never unlocks Fixed).
+- New templates: `washer-spin-setting`, `washer-suds-visible`, `washer-spin-sound`.
+- New inspect: **Look at how the load sits**, **Look at the spin setting**, **Look for leftover suds**.
+- Water in the drum **Yes** also raises `kinked-or-clogged-washer-drain-hose`; **No** excludes it.
+
 ## 0.2.3 (2026-08-22)
 
 Second-pass primary paths (P2-09). No new appliance families.

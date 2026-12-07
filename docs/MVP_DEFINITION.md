@@ -27,7 +27,7 @@ Inventories: [`qa/PHASE1_INVENTORY.md`](qa/PHASE1_INVENTORY.md), [`qa/PACKAGE_IN
 | Why ask this? | Expand on the current interview / inspect. Authored split sentences + package maps. No ranking dump. |
 | Fixed memory | On **Fixed**, confirmable root-cause / contributing / prevention chips. History shows `Prevent:` / `Also:`. **Root cause not sure** stores no invented cause. Pro / not-fixed / stopped skip those chips (handoff still exists). |
 | Confidence | Standing phrases on recommendation / summary only. **No `%`**. Hidden on early questions. |
-| Washer / DW | `washer-core` / `dishwasher-core` **0.2.3** PRIMARY trust bars. Drain-filter inspect polarity fixed. Not 40-mode encyclopedias. |
+| Washer / DW | `washer-core` / `dishwasher-core` **0.2.4** PRIMARY trust bars. Drain-filter inspect polarity fixed. Not 40-mode encyclopedias. |
 | Members | People in a home share that home’s House Book. Homes isolate appliances. Homes can be renamed and deleted (2026-12-07; the sample home keeps its name, the last home stays). No roles. |
 | Pattern hints | Dismissible `From your household history` at N=2 for vent / drain-filter / coils. Sample home must not hint. Not ranking. |
 | Readiness | **In your tools** / **Not in your tools** follow household **Tools**, not a copy at session start. |
@@ -42,9 +42,9 @@ Inventories: [`qa/PHASE1_INVENTORY.md`](qa/PHASE1_INVENTORY.md), [`qa/PACKAGE_IN
 
 | Package | Version | Completeness |
 |---|---|---|
-| `dryer-core` | 1.4.2 | COMPLETE (8 symptoms, 41 modes). Easy-airflow inspect on **13 / 41**. Resettable cutoff is DIY; thermal fuse swap stays pro-only. |
-| `washer-core` | 0.2.3 | PRIMARY (6 symptoms, 9 modes). Spin is interview-only. |
-| `dishwasher-core` | 0.2.3 | PRIMARY (7 symptoms, 6 modes). |
+| `dryer-core` | 1.4.3 | COMPLETE (8 symptoms, 41 modes). Easy-airflow inspect on **13 / 41**. Resettable cutoff is DIY; thermal fuse swap stays pro-only. |
+| `washer-core` | 0.2.4 | PRIMARY (6 symptoms, 12 modes). Spin has load, setting and suds looks. |
+| `dishwasher-core` | 0.2.4 | PRIMARY (7 symptoms, 9 modes). |
 | `fridge-core` | 1.0.1 | PRIMARY observational (8 symptoms, 9 modes). Inspect on **4 / 9**. |
 
 No runtime download. Install from this device uses the copy already in the binary.

@@ -13,6 +13,14 @@ const List<String> easyAirflowCheckTemplateOrder = [
   'vent-hose-condition',
 ];
 
+/// Electric no-heat only, after the airflow looks: a recent power event, then
+/// the breaker look (a half-tripped 240 V breaker can leave the drum turning
+/// with no heat). Look only — no meter. Presentation only.
+const List<String> electricNoHeatSupplyCheckTemplateOrder = [
+  'power-event-before-no-heat',
+  'breaker-tripped-check',
+];
+
 const Set<String> easyAirflowCheckTemplateIds = {
   'lint-filter-condition',
   'exterior-airflow',
@@ -144,6 +152,7 @@ bool shouldPrioritizeEasyAirflowChecks({
 EvidenceTemplate? nextEasyAirflowCheckTemplate({
   required List<EvidenceTemplate> remaining,
   HeatPathPolarity polarity = HeatPathPolarity.unknown,
+  bool includeElectricSupplyChecks = false,
 }) {
   if (polarity == HeatPathPolarity.noHeat) {
     for (final template in remaining) {
@@ -152,7 +161,12 @@ EvidenceTemplate? nextEasyAirflowCheckTemplate({
       }
     }
   }
-  for (final id in easyAirflowCheckTemplateOrder) {
+  final order = [
+    ...easyAirflowCheckTemplateOrder,
+    if (polarity == HeatPathPolarity.noHeat && includeElectricSupplyChecks)
+      ...electricNoHeatSupplyCheckTemplateOrder,
+  ];
+  for (final id in order) {
     for (final template in remaining) {
       if (template.id == id) {
         return template;

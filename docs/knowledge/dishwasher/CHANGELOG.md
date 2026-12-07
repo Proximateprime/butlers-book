@@ -1,5 +1,15 @@
 # dishwasher-core changelog
 
+
+## 0.2.4 (2026-12-07)
+
+Won't start with a firm door click now has paths. Owner-approved in chat 2026-12-07 (drafts: `knowledge_factory/prototype/candidates/dishwasher-wont-start/`).
+
+- New modes: `dishwasher-no-power-or-control-lock`, `dishwasher-delay-or-start-sequence`, `dishwasher-control-or-door-switch-professional-only` (technician; Confirmed never unlocks Fixed).
+- New templates: `dishwasher-power-or-lock` (look only), `dishwasher-panel-state`.
+- New inspect: **Look at power and control lock** (wall switch, breaker, under-sink plug, GFCI, lock light; never the kick panel, junction box or a meter).
+- Guidance: reset a breaker or GFCI once; if it trips again, stop.
+
 ## 0.2.3 (2026-08-22)
 
 Second-pass primary paths (P2-09). No new appliance families. No live-electrical no-power encyclopedia mode (latch path stays observational).

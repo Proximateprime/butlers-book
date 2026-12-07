@@ -567,6 +567,7 @@ const List<Map<String, Object?>> _dryerBatch02Modes = [
     ],
     'evidenceExcludes': [
       {'templateId': 'timer-heat-portion', 'answer': 'Timer clearly on heat segment'},
+      {'templateId': 'timer-heat-portion', 'answer': 'Electronic controls (no timer dial)'},
       {'templateId': 'cycle-heat-setting', 'answer': 'No, air-only / fluff'},
       {'templateId': 'heat-observed', 'answer': 'Normal heat'},
       {'templateId': 'panel-lights', 'answer': 'Yes, panel responds'},

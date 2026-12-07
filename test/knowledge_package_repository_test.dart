@@ -14,7 +14,7 @@ void main() {
 
       expect(byId, isNotNull);
       expect(byId!.displayName, 'Dryer Knowledge Package');
-      expect(byId.version, '1.4.2');
+      expect(byId.version, '1.4.3');
       expect(byId.status, KnowledgePackageStatus.production);
       expect(byCategory, hasLength(1));
       expect(byCategory.single, same(byId));

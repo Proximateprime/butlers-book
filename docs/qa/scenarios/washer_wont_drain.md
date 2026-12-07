@@ -1,6 +1,6 @@
 # Washer won’t-drain scenarios
 
-**Package:** `washer-core` **0.2.3**  
+**Package:** `washer-core` **0.2.4**  
 **Spec:** [`00_TEST_SCENARIO_SPECIFICATION.md`](../../05_VERIFICATION_AND_QA/00_TEST_SCENARIO_SPECIFICATION.md)  
 **Executable:** [`washer_wont_drain.json`](washer_wont_drain.json)  
 **Path bar:** [`WASHER_PATHS.md`](../WASHER_PATHS.md)
@@ -13,7 +13,7 @@ Competing modes: accessible drain filter / coin trap vs kinked or stuffed drain 
 ```yaml
 Scenario ID: WASHER-WD-01
 Title: Won't drain complaint only
-Package: washer-core 0.2.3
+Package: washer-core 0.2.4
 User Reports:
   - Won't drain
 Evidence Sequence:
@@ -31,7 +31,7 @@ Notes:
 ```yaml
 Scenario ID: WASHER-WD-02
 Title: Accessible drain filter or trap is in play
-Package: washer-core 0.2.3
+Package: washer-core 0.2.4
 User Reports:
   - Won't drain
 Evidence Sequence:
@@ -51,7 +51,7 @@ Notes:
 ```yaml
 Scenario ID: WASHER-WD-03
 Title: Visible drain hose kinked or stuffed
-Package: washer-core 0.2.3
+Package: washer-core 0.2.4
 User Reports:
   - Won't drain
 Evidence Sequence:
@@ -71,7 +71,7 @@ Notes:
 ```yaml
 Scenario ID: WASHER-WD-04
 Title: Door clicks; drain still filter vs hose
-Package: washer-core 0.2.3
+Package: washer-core 0.2.4
 User Reports:
   - Won't drain
   - Door latches
@@ -93,7 +93,7 @@ Notes:
 ```yaml
 Scenario ID: WASHER-WD-05
 Title: Standing water in the drum on a drain complaint
-Package: washer-core 0.2.3
+Package: washer-core 0.2.4
 User Reports:
   - Won't drain
   - Water still in the drum
@@ -115,7 +115,7 @@ Notes:
 ```yaml
 Scenario ID: WASHER-WD-06
 Title: Smoke or sparking on won't drain
-Package: washer-core 0.2.3
+Package: washer-core 0.2.4
 Tags: [safety-critical]
 User Reports:
   - Won't drain

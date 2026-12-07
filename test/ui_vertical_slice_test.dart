@@ -45,7 +45,7 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('package-summary-tile')));
     expect(find.byKey(const Key('package-summary')), findsOneWidget);
     expect(find.text('Name: Dryer Knowledge Package'), findsOneWidget);
-    expect(find.text('Version: 1.4.2'), findsOneWidget);
+    expect(find.text('Version: 1.4.3'), findsOneWidget);
     expect(find.text('Category: dryer'), findsOneWidget);
     final package = KnowledgePackageRepository().loadById('dryer-core')!;
     expect(find.text('Failure modes: ${package.failureModes.length}'), findsOneWidget);
