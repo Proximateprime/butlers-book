@@ -15,7 +15,7 @@ Expected product limits and authored quirks, **2026-08-25**. Not a backlog. Park
 | **Parts & cost** says *Estimates only. Not a quote.* | Stubs, not live quotes or payment. |
 | Maintenance notification is not a calendar event | Local ping when the reminder is **already due**, or a home banner on next open if notifications are off. No Google/Apple Calendar. Future dues wait for the next app open. |
 | Typed “Other” symptoms do not invent a procedure | Text is stored. Unmatched copy says guidance may be limited. Optional enrichment is a stub (`StubEnrichmentProvider`); it does not diagnose. |
-| Sample home is dryer + washer only | No canned dishwasher or fridge. Add them to test those paths. |
+| Sample dishwasher and fridge have no history | The sample home seeds all four appliances, but only the dryer has canned closes. Dishwasher and fridge start empty. |
 | Sample dryer has no `From your household history` card | Canned closes pin thermal-fuse / dusty-lint, which must not become a DIY pattern hint. Need two verified Fixed records on another appliance. |
 | No **Household Pro** switch in Settings on the release APK | It is debug-only now. Store billing is not wired and everything it changes is optional export formatting. [`MONETIZATION_HOOK.md`](MONETIZATION_HOOK.md). |
 | Knowledge Factory folder is not in the app | `knowledge_factory/prototype/` is authoring-time only. |
