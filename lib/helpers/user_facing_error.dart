@@ -64,6 +64,19 @@ abstract final class UserFacingCopy {
   static const emptyHomeHasAppliances =
       'Open an appliance when something needs looking at.';
   static const createHouseholdAction = 'Name this home';
+  static const renameHouseholdAction = 'Rename this home';
+  static const deleteHouseholdAction = 'Delete this home';
+  static const deleteHouseholdConfirmBody =
+      'This removes its appliances, repair history, and reminders from this '
+      'device. Other homes stay. This cannot be undone. Make a local backup '
+      'first if you might want them back.';
+  static const sampleHomeRenameBlocked =
+      'The sample home keeps its name. Add a home of your own to name it.';
+  static const sampleHomeNameReserved =
+      'That name is used by the sample home. Pick another name.';
+  static const lastHomeDeleteBlocked =
+      'This is the only home on this device. To clear everything, use '
+      'Settings > Delete household data.';
   static const firstRunGreeting =
       'Welcome. A few words before we open the book.';
   static const firstRunContinue = 'Continue';

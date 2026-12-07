@@ -27,6 +27,7 @@ Future<String?> promptHouseholdName({
   String confirmLabel = 'Save',
   String fieldLabel = 'Household name',
   Key fieldKey = const Key('household-name-field'),
+  String initialValue = '',
 }) {
   return showDialog<String>(
     context: context,
@@ -35,6 +36,7 @@ Future<String?> promptHouseholdName({
       confirmLabel: confirmLabel,
       fieldLabel: fieldLabel,
       fieldKey: fieldKey,
+      initialValue: initialValue,
     ),
   );
 }
@@ -45,6 +47,7 @@ class HouseholdNameDialog extends StatefulWidget {
     this.confirmLabel = 'Save',
     this.fieldLabel = 'Household name',
     this.fieldKey = const Key('household-name-field'),
+    this.initialValue = '',
     super.key,
   });
 
@@ -52,13 +55,16 @@ class HouseholdNameDialog extends StatefulWidget {
   final String confirmLabel;
   final String fieldLabel;
   final Key fieldKey;
+  final String initialValue;
 
   @override
   State<HouseholdNameDialog> createState() => _HouseholdNameDialogState();
 }
 
 class _HouseholdNameDialogState extends State<HouseholdNameDialog> {
-  final TextEditingController _controller = TextEditingController();
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialValue,
+  );
 
   @override
   void dispose() {
@@ -186,6 +192,30 @@ class _ProfilesSheetState extends State<_ProfilesSheet> {
                   Navigator.of(context).pop();
                 },
               ),
+            if (currentHouseholdId != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextButton.icon(
+                      key: const Key('rename-household-button'),
+                      onPressed: () => _renameCurrent(context),
+                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      label: const Text(UserFacingCopy.renameHouseholdAction),
+                    ),
+                  ),
+                  if (households.length > 1)
+                    Expanded(
+                      child: TextButton.icon(
+                        key: const Key('delete-household-button'),
+                        onPressed: () => _deleteCurrent(context),
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                        label: const Text(UserFacingCopy.deleteHouseholdAction),
+                      ),
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: const Key('add-profile-button'),
@@ -219,6 +249,85 @@ class _ProfilesSheetState extends State<_ProfilesSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(userFacingErrorMessage(error))),
       );
+      return;
+    }
+    widget.onChanged();
+    if (context.mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _showError(BuildContext context, Object error) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(userFacingErrorMessage(error))),
+    );
+  }
+
+  Future<void> _renameCurrent(BuildContext context) async {
+    final household = widget.dependencies.currentHousehold;
+    if (household == null) {
+      return;
+    }
+    final name = await promptHouseholdName(
+      context: context,
+      title: UserFacingCopy.renameHouseholdAction,
+      confirmLabel: 'Save',
+      fieldKey: const Key('rename-household-field'),
+      initialValue: household.name,
+    );
+    if (name == null || !context.mounted) {
+      return;
+    }
+    try {
+      widget.dependencies.renameHousehold(household.id, name);
+    } catch (error) {
+      if (context.mounted) {
+        _showError(context, error);
+      }
+      return;
+    }
+    widget.onChanged();
+    if (context.mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> _deleteCurrent(BuildContext context) async {
+    final household = widget.dependencies.currentHousehold;
+    if (household == null) {
+      return;
+    }
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Delete ${household.name}?'),
+        content: const Text(UserFacingCopy.deleteHouseholdConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            key: const Key('confirm-delete-household-button'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text(UserFacingCopy.deleteHouseholdAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) {
+      return;
+    }
+    try {
+      widget.dependencies.deleteHousehold(household.id);
+    } catch (error) {
+      if (context.mounted) {
+        _showError(context, error);
+      }
       return;
     }
     widget.onChanged();
