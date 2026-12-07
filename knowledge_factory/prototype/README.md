@@ -31,6 +31,7 @@ Thermal-fuse lesson (keep in every extract): do **not** jump to a part swap with
 | [`provenance/schema_provenance.json`](provenance/schema_provenance.json) | Claim → source → reviewer |
 | [`prompts/research_extract.md`](prompts/research_extract.md) | Authoring extract prompt (not a runtime system prompt) |
 | [`metrics/metrics_template.csv`](metrics/metrics_template.csv) | Discriminator / safety / inspect scorecard |
+| [`REVIEW_2026-12.md`](REVIEW_2026-12.md) | December 2026 drafts: dryer no-heat, washer won't-spin, dishwasher won't-start (all `needs_review`) |
 
 ## Hard rules
 

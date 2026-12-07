@@ -1,0 +1,138 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "dryer-no-heat-kf-prototype",
+    "applianceFamily": "dryer",
+    "symptomId": "no-heat",
+    "packageIdHint": "dryer-core",
+    "lesson": "Do not jump to a part swap without discriminators (thermal-fuse / vent lesson)."
+  },
+  "candidate": {
+    "id": "dryer-nh-half-supply",
+    "title": "Half supply (one breaker pole) vs heater circuit on an electric dryer",
+    "competingModeIds": [
+      "missing-leg-240v-supply",
+      "electric-supply-connection-fault",
+      "heating-element-failed",
+      "thermal-fuse-open"
+    ],
+    "immediateCause": "Only one leg of the 240V supply reaches the dryer, so the motor turns but the heater cannot.",
+    "rootCause": "A double-pole breaker with one side tripped, or a supply fault after an outage, storm, move or reconnection.",
+    "contributingFactors": [
+      "Recent power outage or storm",
+      "Dryer recently moved or cord changed",
+      "Breaker has tripped before"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "breaker-tripped-check",
+        "answer": "One pole tripped / half supply",
+        "whySplits": "Points at supply, not the heater circuit"
+      },
+      {
+        "templateId": "power-event-before-no-heat",
+        "answer": "Yes, right after one of those",
+        "whySplits": "PROPOSED: no-heat that starts with a power event leans supply"
+      },
+      {
+        "templateId": "drum-turns",
+        "answer": "Turns normally",
+        "whySplits": "Half supply still turns the motor, so a turning drum does not rule supply out"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "breaker-tripped-check",
+        "answer": "Both poles on, supply looks normal",
+        "whySplits": "Already excludes the missing leg"
+      },
+      {
+        "templateId": "gas-dryer-type",
+        "answer": "Yes, gas dryer",
+        "whySplits": "Already excludes the missing leg: gas dryers run on 120V"
+      },
+      {
+        "templateId": "panel-lights",
+        "answer": "No lights at all",
+        "whySplits": "Already excludes the missing leg; that is a full no-power story"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "gas-dryer-type",
+        "promptText": "Is this a gas dryer rather than all-electric?",
+        "answerChoices": [
+          "Yes, gas dryer",
+          "Electric dryer",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "breaker-tripped-check",
+        "promptText": "At the breaker panel (look only, panel cover stays on), what do you see for the dryer's double breaker?",
+        "answerChoices": [
+          "One pole tripped / half supply",
+          "Both poles on, supply looks normal",
+          "Whole breaker tripped off",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "power-event-before-no-heat",
+        "promptText": "Did the no-heat start right after a power outage, a storm, a breaker trip, or the dryer being moved or reconnected?",
+        "answerChoices": [
+          "Yes, right after one of those",
+          "No, nothing like that",
+          "Not sure"
+        ],
+        "proposedNewTemplate": true
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Order a heating element because the drum turns and nothing heats, without looking at the breaker.",
+      "Treat a breaker that trips again right away as a nuisance and keep resetting it."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [],
+      "notes": "No inspect step proposed: the breaker look is an interview chip in the shipped app and stays that way. Camera never diagnoses."
+    },
+    "preventionIfVentRelated": [],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": true,
+    "preferProfessionalWhenNotConfirmed": true,
+    "proposed": {
+      "newTemplates": [
+        {
+          "id": "power-event-before-no-heat",
+          "promptText": "Did the no-heat start right after a power outage, a storm, a breaker trip, or the dryer being moved or reconnected?",
+          "answerChoices": [
+            "Yes, right after one of those",
+            "No, nothing like that",
+            "Not sure"
+          ],
+          "supportByAnswer": {
+            "Yes, right after one of those": [
+              "missing-leg-240v-supply",
+              "electric-supply-connection-fault"
+            ]
+          },
+          "excludeByAnswer": {},
+          "note": "Support only. 'No' should not exclude supply: a breaker pole can trip on its own."
+        }
+      ],
+      "orderChange": "Add breaker-tripped-check to the no-heat easy checks, after drum-turns and before heater-circuit talk, for electric dryers only (skip when gas-dryer-type is 'Yes, gas dryer').",
+      "guidanceText": "If one side of the dryer's double breaker is tripped, switch the whole breaker fully off, then on, once. If it trips again, stop and call an electrician. Keep the panel cover on. Do not use a meter."
+    },
+    "reviewNote": "Today nothing splits missing-leg from the element or the fuse except the breaker look, and that look is not in the no-heat order."
+  },
+  "provenanceRef": "provenance/dryer-nh-half-supply.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

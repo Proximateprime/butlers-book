@@ -1,0 +1,103 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "dryer-no-heat-kf-prototype",
+    "applianceFamily": "dryer",
+    "symptomId": "no-heat",
+    "packageIdHint": "dryer-core",
+    "lesson": "Do not jump to a part swap without discriminators (thermal-fuse / vent lesson)."
+  },
+  "candidate": {
+    "id": "dryer-nh-cycling-thermostat-overlap",
+    "title": "Two cycling-thermostat modes the user cannot tell apart",
+    "competingModeIds": [
+      "cycling-thermostat-stuck-open",
+      "cycling-thermostat-failed",
+      "restricted-exhaust-airflow"
+    ],
+    "immediateCause": "The cycling thermostat keeps the heater off for most of the cycle, or switches it on and off wrongly.",
+    "rootCause": "A worn or failed cycling thermostat. Restricted airflow can also make heat cycle off early.",
+    "contributingFactors": [
+      "Weak airflow makes the thermostat cycle off sooner"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "heat-observed",
+        "answer": "Slight warmth",
+        "whySplits": "Some heat rules out a dead element or open fuse"
+      },
+      {
+        "templateId": "dry-time-change",
+        "answer": "Much longer",
+        "whySplits": "Already supports stuck-open"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "heat-observed",
+        "answer": "No warmth",
+        "whySplits": "Already excludes stuck-open"
+      },
+      {
+        "templateId": "exterior-airflow",
+        "answer": "Normal",
+        "whySplits": "Keeps restriction from being the primary story"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "exterior-airflow",
+        "promptText": "While it runs on heat, feel the air at the outside hood.",
+        "answerChoices": [
+          "Normal",
+          "Weak",
+          "Almost none",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "heat-observed",
+        "promptText": "Partway through a heat cycle, how warm are the drum and clothes?",
+        "answerChoices": [
+          "No warmth",
+          "Slight warmth",
+          "Normal heat",
+          "Very hot",
+          "Not sure"
+        ]
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Replace the cycling thermostat when the vent is restricted and making heat cycle off early."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-lint-filter",
+        "inspect-vent-hood",
+        "inspect-vent-hose"
+      ],
+      "notes": "Airflow looks first, as shipped. Camera never diagnoses."
+    },
+    "preventionIfVentRelated": [
+      "Clean the lint filter every load.",
+      "Check the outside hood and visible hose for crush, kinks, and packed lint."
+    ],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": false,
+    "preferProfessionalWhenNotConfirmed": true,
+    "proposed": {
+      "pathDecision": "Merge the two into one user-facing family, 'heat comes on weakly or cuts out'. Both need a technician to confirm, and no look splits them. If they stay separate, the 'failed' mode should say 'heat comes and goes' and 'stuck-open' should say 'barely warm all cycle'."
+    },
+    "reviewNote": "Housekeeping. Smaller than the other three; fine to defer."
+  },
+  "provenanceRef": "provenance/dryer-nh-cycling-thermostat-overlap.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

@@ -1,0 +1,61 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dryer-nh-timer-vs-control",
+  "experimentId": "dryer-no-heat-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "A dryer with electronic controls and no dial has no mechanical timer to advance past heat.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-TIMER-VS-CONTROL"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "Starting a dial dryer part-way through can skip the heat segment.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-TIMER-VS-CONTROL"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-003",
+      "statement": "Most dial-timer dryers have no separate electronic heat relay.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-TIMER-VS-CONTROL"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "low",
+      "safetyRelevant": false
+    }
+  ],
+  "review": {
+    "reviewer": "",
+    "reviewedAtIso": "",
+    "decision": "not_reviewed",
+    "decisionNotes": "Drafted by Claude from general appliance-repair knowledge with no retrieved source yet. Not production until a human signs docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

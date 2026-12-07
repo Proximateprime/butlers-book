@@ -1,0 +1,50 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dryer-nh-cycling-thermostat-overlap",
+  "experimentId": "dryer-no-heat-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "No look-only observation splits a stuck-open cycling thermostat from a failed one.",
+      "claimType": "limit",
+      "sourceIds": [
+        "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "Restricted airflow can make a working cycling thermostat switch heat off early.",
+      "claimType": "root_cause",
+      "sourceIds": [
+        "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    }
+  ],
+  "review": {
+    "reviewer": "",
+    "reviewedAtIso": "",
+    "decision": "not_reviewed",
+    "decisionNotes": "Drafted by Claude from general appliance-repair knowledge with no retrieved source yet. Not production until a human signs docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

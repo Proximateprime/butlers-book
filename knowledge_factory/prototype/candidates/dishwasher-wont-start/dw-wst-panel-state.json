@@ -1,0 +1,149 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "dishwasher-wont-start-kf-prototype",
+    "applianceFamily": "dishwasher",
+    "symptomId": "wont-start",
+    "packageIdHint": "dishwasher-core",
+    "lesson": "Today a firm door click leaves Won't start with no mode at all. Add look-only power and panel paths; never the junction box."
+  },
+  "candidate": {
+    "id": "dw-wst-panel-state",
+    "title": "Won't start with power: delay start or start sequence vs a technician fault",
+    "competingModeIds": [
+      "dishwasher-delay-or-start-sequence",
+      "dishwasher-control-or-door-switch-professional-only",
+      "dishwasher-no-power-or-control-lock"
+    ],
+    "immediateCause": "A delay timer is set, the model needs the door closed soon after Start, or the control or door switch has failed.",
+    "rootCause": "Delay Start left on; Start pressed with the door open too long on top-control models; or a failed control or door switch.",
+    "contributingFactors": [
+      "Top-control models",
+      "Someone set a delay for overnight"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "dishwasher-panel-state",
+        "answer": "Lights up, shows a delay or countdown",
+        "whySplits": "PROPOSED: setting story"
+      },
+      {
+        "templateId": "dishwasher-panel-state",
+        "answer": "Lights up, then nothing after I close the door",
+        "whySplits": "PROPOSED: start sequence, then technician"
+      },
+      {
+        "templateId": "dishwasher-panel-state",
+        "answer": "Nothing lights up at all",
+        "whySplits": "PROPOSED: power story"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "dishwasher-panel-state",
+        "answer": "Nothing lights up at all",
+        "whySplits": "PROPOSED: a dark panel rules out a delay timer"
+      },
+      {
+        "templateId": "dishwasher-panel-state",
+        "answer": "Lights up, shows a delay or countdown",
+        "whySplits": "PROPOSED: the panel has power, so not no-power"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "dishwasher-panel-state",
+        "promptText": "When you pick a cycle and press Start, what does the panel show?",
+        "answerChoices": [
+          "Nothing lights up at all",
+          "Lights up, shows a delay or countdown",
+          "Lock or child-lock light is on",
+          "Lights up, then nothing after I close the door",
+          "Not sure"
+        ],
+        "proposedNewTemplate": true
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Replace the control board when Delay Start was set.",
+      "Call it a fault when Start was pressed and the door closed too late; many top-control models time out after a few seconds."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-dishwasher-power-lock"
+      ],
+      "notes": "Reuse the proposed power/lock look. No inspect behind the control panel. Camera never diagnoses."
+    },
+    "prevention": [],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": false,
+    "preferProfessionalWhenNotConfirmed": true,
+    "proposed": {
+      "newModes": [
+        {
+          "id": "dishwasher-delay-or-start-sequence",
+          "label": "Delay Start set, or door not closed soon after Start",
+          "description": "A delay timer is counting down, or the model needs the door closed within a few seconds of pressing Start. Check the owner's manual for the start steps. Not a fault.",
+          "commonality": "common"
+        },
+        {
+          "id": "dishwasher-control-or-door-switch-professional-only",
+          "label": "Control or door switch fault (technician)",
+          "description": "The panel lights and the door clicks, no delay is set, and a cycle still will not begin. A control board or door switch fault is a technician repair. Do not open the control panel.",
+          "commonality": "uncommon"
+        }
+      ],
+      "newTemplates": [
+        {
+          "id": "dishwasher-panel-state",
+          "promptText": "When you pick a cycle and press Start, what does the panel show?",
+          "answerChoices": [
+            "Nothing lights up at all",
+            "Lights up, shows a delay or countdown",
+            "Lock or child-lock light is on",
+            "Lights up, then nothing after I close the door",
+            "Not sure"
+          ],
+          "supportByAnswer": {
+            "Nothing lights up at all": [
+              "dishwasher-no-power-or-control-lock"
+            ],
+            "Lights up, shows a delay or countdown": [
+              "dishwasher-delay-or-start-sequence"
+            ],
+            "Lock or child-lock light is on": [
+              "dishwasher-no-power-or-control-lock"
+            ],
+            "Lights up, then nothing after I close the door": [
+              "dishwasher-delay-or-start-sequence",
+              "dishwasher-control-or-door-switch-professional-only"
+            ]
+          },
+          "excludeByAnswer": {
+            "Nothing lights up at all": [
+              "dishwasher-delay-or-start-sequence",
+              "dishwasher-control-or-door-switch-professional-only"
+            ],
+            "Lights up, shows a delay or countdown": [
+              "dishwasher-no-power-or-control-lock"
+            ]
+          }
+        }
+      ],
+      "complaintEdit": "dishwasher-complaint answer \"Won't start\" also supports dishwasher-delay-or-start-sequence.",
+      "closePath": "dishwasher-control-or-door-switch-professional-only: allowResolvedWhenConfirmed false, preferProfessionalWhenNotConfirmed true.",
+      "guidanceText": "Cancel any delay (most models: hold Start or Cancel for a few seconds; the owner's manual says how). Then pick a cycle, press Start and close the door right away."
+    },
+    "reviewNote": "Second half of the no-power gap: what to do when the panel does light up."
+  },
+  "provenanceRef": "provenance/dw-wst-panel-state.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

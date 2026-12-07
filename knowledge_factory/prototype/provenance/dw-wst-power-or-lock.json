@@ -1,0 +1,72 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dw-wst-power-or-lock",
+  "experimentId": "dishwasher-wont-start-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "Many under-sink dishwashers run from a wall switch, often beside the disposal switch.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DW-WST-POWER-OR-LOCK"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "A control or child lock stops Start on many dishwashers and shows a light when on.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DW-WST-POWER-OR-LOCK"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-003",
+      "statement": "A breaker or GFCI that trips again after one reset is a stop for a professional.",
+      "claimType": "safety",
+      "sourceIds": [
+        "SRC-DW-WST-POWER-OR-LOCK"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": true
+    },
+    {
+      "claimId": "CLM-004",
+      "statement": "The junction box behind the kick panel carries live power; not a beginner step.",
+      "claimType": "safety",
+      "sourceIds": [
+        "SRC-DW-WST-POWER-OR-LOCK"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": true
+    }
+  ],
+  "review": {
+    "reviewer": "",
+    "reviewedAtIso": "",
+    "decision": "not_reviewed",
+    "decisionNotes": "Drafted by Claude from general appliance-repair knowledge with no retrieved source yet. Not production until a human signs docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}
