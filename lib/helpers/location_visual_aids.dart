@@ -8,3 +8,12 @@ const bool arParked = true;
 
 /// Inverse of [arParked]. Keep false while AR / junk location pictures are off.
 const bool locationVisualAidsEnabled = !arParked;
+
+/// Repair visuals in `lib/visuals/`: typical-layout diagrams drawn in code,
+/// an exploded view, and a camera outline the household lines up by hand.
+///
+/// Turned on 2026-12-07 at the owner's request ("the ar and matched exploded
+/// diagrams and visualization of the steps needs to be happening"). Separate
+/// from [arParked], which still governs the old generated location pictures.
+/// Display only: never ranking, diagnosis or tracking.
+const bool repairVisualsEnabled = true;

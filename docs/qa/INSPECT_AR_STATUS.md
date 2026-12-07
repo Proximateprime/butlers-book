@@ -1,4 +1,20 @@
-# Inspect / camera status (not AR)
+# Inspect / camera status
+
+## Repair visuals (on since 2026-12-07)
+
+Owner's call on 2026-12-07: "the ar and matched exploded diagrams and visualization of the steps needs to be happening". Flag: `repairVisualsEnabled` in `lib/helpers/location_visual_aids.dart`. The old generated location pictures stay parked under `arParked`.
+
+What ships (`lib/visuals/`):
+
+- **Diagrams** (`appliance_diagrams.dart`): 8 typical-layout drawings in code, two per family (dryer front/back, washer front/back, dishwasher door-open/under-sink, fridge inside/back). Every card says **Typical layout, not your exact model.**
+- **Matched to every repair** (`repair_visual_map.dart`): each failure mode in all four packages and each inspect step points at a diagram and the parts to light up, with an action badge (Look here, Pull out, Clean, Press, Turn or set, Straighten or reseat, Unplug first, Technician only). Safe Guidance steps read the step's words for the part and action, and fall back to the mode's picture. `test/repair_visuals_test.dart` fails if a mode, inspect step or guidance step has no picture, or names a part that does not exist.
+- **Exploded view**: household pull-out parts (lint screen, drain filter, racks, spray arms, filter, drawer, doors, drip pan) slide out with a leader line from where they sit. Panels and parts behind panels never move; they are drawn with screws or dashed with a lock and labelled technician only. Technician-only repairs show a lock badge and "Technician only. This part sits behind a screwed panel. Don't open it."
+- **AR camera**: live back camera with the diagram outline over it. The household drags and pinches the outline onto their machine. It does not track, recognise or check anything, and says so. No camera, no permission, or no answer in 4 seconds shows the diagram instead.
+- **Where it shows**: inspect cards (under LOOK FOR), each Safe Guidance step (above I did this), and "See how it comes apart" on the appliance screen (all diagrams for that family).
+
+Display only: none of this changes ranking, steps or safety gates.
+
+## Older status (legacy pictures, still parked)
 
 **Parked 2026-08-20:** generated diagrams, Show me where, and AR-style overlays are off (`locationVisualAidsEnabled` in `lib/helpers/location_visual_aids.dart`). Inspect is text LOOK FOR + chips. Flip that flag only when a real curated (non-generated) raster exists.
 
