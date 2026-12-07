@@ -1,0 +1,151 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "dishwasher-wont-start-kf-prototype",
+    "applianceFamily": "dishwasher",
+    "symptomId": "wont-start",
+    "packageIdHint": "dishwasher-core",
+    "lesson": "Today a firm door click leaves Won't start with no mode at all. Add look-only power and panel paths; never the junction box."
+  },
+  "candidate": {
+    "id": "dw-wst-power-or-lock",
+    "title": "Won't start, door clicks: no power or control lock (look only)",
+    "competingModeIds": [
+      "dishwasher-no-power-or-control-lock",
+      "dishwasher-door-not-latched"
+    ],
+    "immediateCause": "The dishwasher gets no power, or a control lock is on, so Start does nothing.",
+    "rootCause": "Cord unplugged under the sink, a wall switch (often beside the disposal switch) off, a tripped breaker or GFCI outlet, or the child or control lock on.",
+    "contributingFactors": [
+      "Recent work under the sink",
+      "Wall switch that looks like the disposal switch"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "dishwasher-power-or-lock",
+        "answer": "No — unplugged, off, or locked",
+        "whySplits": "PROPOSED: power or lock story"
+      },
+      {
+        "templateId": "dishwasher-door-click",
+        "answer": "Yes",
+        "whySplits": "A firm click moves weight off the latch, onto power"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "dishwasher-power-or-lock",
+        "answer": "Yes — looks powered",
+        "whySplits": "PROPOSED: rules out the power-or-lock mode"
+      },
+      {
+        "templateId": "dishwasher-door-click",
+        "answer": "Yes",
+        "whySplits": "Already excludes the latch"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "dishwasher-door-click",
+        "promptText": "Does the door close firmly until you feel or hear a solid click?",
+        "answerChoices": [
+          "Yes",
+          "No",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "dishwasher-power-or-lock",
+        "promptText": "Look only: is there a wall switch for the dishwasher, and is it on? Is the breaker on? Is a child-lock or control-lock light showing? Do not test live voltage.",
+        "answerChoices": [
+          "Yes — looks powered",
+          "No — unplugged, off, or locked",
+          "Not sure"
+        ],
+        "proposedNewTemplate": true
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Replace the control board when the wall switch by the sink was off.",
+      "Take off the lower kick panel to look at wiring. The junction box behind it is live; that is an electrician's job."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-dishwasher-door-click",
+        "inspect-dishwasher-power-lock"
+      ],
+      "notes": "PROPOSED inspect-dishwasher-power-lock mirrors the shipped washer power/lock look. Look only; never the kick panel or junction box. Camera never diagnoses."
+    },
+    "prevention": [],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": true,
+    "preferProfessionalWhenNotConfirmed": false,
+    "proposed": {
+      "newModes": [
+        {
+          "id": "dishwasher-no-power-or-control-lock",
+          "label": "No power, switch or breaker off, or control lock",
+          "description": "Start does nothing if the dishwasher is unplugged, its wall switch or breaker is off, a GFCI outlet has tripped, or a child-lock / control-lock light is on. Do not test live voltage or open the kick panel.",
+          "commonality": "common"
+        }
+      ],
+      "newTemplates": [
+        {
+          "id": "dishwasher-power-or-lock",
+          "promptText": "Look only: is there a wall switch for the dishwasher, and is it on? Is the breaker on? Is a child-lock or control-lock light showing? Do not test live voltage.",
+          "answerChoices": [
+            "Yes — looks powered",
+            "No — unplugged, off, or locked",
+            "Not sure"
+          ],
+          "supportByAnswer": {
+            "No — unplugged, off, or locked": [
+              "dishwasher-no-power-or-control-lock"
+            ]
+          },
+          "excludeByAnswer": {
+            "Yes — looks powered": [
+              "dishwasher-no-power-or-control-lock"
+            ]
+          }
+        }
+      ],
+      "complaintEdit": "dishwasher-complaint answer \"Won't start\" also supports dishwasher-no-power-or-control-lock.",
+      "newInspectSteps": [
+        {
+          "id": "inspect-dishwasher-power-lock",
+          "title": "Look at power and control lock",
+          "safetyPreamble": "Look only: wall switch, breaker position, outlet reset button, lock light. Do not test live voltage, take off the kick panel, or open the junction box.",
+          "lookFor": "Any wall switch for the dishwasher is on. The breaker for it is on. If it plugs in under the sink, the plug is seated and any GFCI outlet's reset button is pushed in. No child-lock or control-lock light is on. Do not use a meter.",
+          "okMeans": "The switch and breaker look on, the plug looks seated, and no lock light is on.",
+          "notOkMeans": "A switch or breaker is off, the plug is out, the GFCI has tripped, or a lock light is on.",
+          "evidenceTemplateId": "dishwasher-power-or-lock",
+          "evidenceAnswerByChip": {
+            "matchesOk": "Yes — looks powered",
+            "doesntMatch": "No — unplugged, off, or locked",
+            "cantSee": "Not sure"
+          },
+          "failureModeIds": [
+            "dishwasher-no-power-or-control-lock"
+          ],
+          "cameraMode": "viewOnly",
+          "beginnerSafe": true,
+          "noLiveElectrical": true
+        }
+      ],
+      "guidanceText": "Turn the wall switch on. Switch a tripped breaker fully off, then on, once; if it trips again, stop and call an electrician. Press in a tripped GFCI reset once. Clear a control lock as the owner's manual says.",
+      "closePath": "allowResolvedWhenConfirmed true (Start begins a cycle)."
+    },
+    "reviewNote": "This is the missing no-power path. Today a firm door click on Won't start leaves the app with no mode at all."
+  },
+  "provenanceRef": "provenance/dw-wst-power-or-lock.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

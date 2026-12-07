@@ -1,0 +1,135 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "dryer-no-heat-kf-prototype",
+    "applianceFamily": "dryer",
+    "symptomId": "no-heat",
+    "packageIdHint": "dryer-core",
+    "lesson": "Do not jump to a part swap without discriminators (thermal-fuse / vent lesson)."
+  },
+  "candidate": {
+    "id": "dryer-nh-overheat-part-open",
+    "title": "Fuse vs high-limit after overheating: one family for the user, airflow first",
+    "competingModeIds": [
+      "thermal-fuse-open",
+      "high-limit-thermostat-open",
+      "restricted-exhaust-airflow",
+      "clogged-lint-pathway"
+    ],
+    "immediateCause": "A heat safety part (one-shot thermal fuse or high-limit thermostat) is open, so the heater gets no power.",
+    "rootCause": "Usually overheating from restricted airflow: packed lint housing, crushed hose, or a blocked outside hood.",
+    "contributingFactors": [
+      "Long or crushed vent run",
+      "Lint filter not cleaned every load",
+      "Very large loads on high heat"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "recent-overheat",
+        "answer": "Yes, very hot or shut off from heat",
+        "whySplits": "Overheat history points at a heat safety part and the vent, not the element"
+      },
+      {
+        "templateId": "exterior-airflow",
+        "answer": "Weak",
+        "whySplits": "Restriction is the likely reason the safety part opened"
+      },
+      {
+        "templateId": "thermal-reset-control",
+        "answer": "Started again after cooling 30+ minutes",
+        "whySplits": "PROPOSED: a part that closes again on cooling is a high-limit, not a one-shot fuse"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "thermal-reset-control",
+        "answer": "Started again after cooling 30+ minutes",
+        "whySplits": "Already excludes the one-shot fuse"
+      },
+      {
+        "templateId": "heat-before-failure",
+        "answer": "Never heated on this complaint / always cold",
+        "whySplits": "Already excludes the fuse; argues element"
+      },
+      {
+        "templateId": "exterior-airflow",
+        "answer": "Normal",
+        "whySplits": "Already argues against both overheat parts as the primary story"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "lint-filter-condition",
+        "promptText": "Look at the lint screen, packed vs you can see through it.",
+        "answerChoices": [
+          "Clean",
+          "Light lint",
+          "Heavily clogged",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "exterior-airflow",
+        "promptText": "While it runs on heat, feel the air at the outside hood.",
+        "answerChoices": [
+          "Normal",
+          "Weak",
+          "Almost none",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "thermal-reset-control",
+        "promptText": "Did it heat again after cooling, or is there a reset button you can reach without opening panels?",
+        "answerChoices": [
+          "Has a reset button / I reset it",
+          "Started again after cooling 30+ minutes",
+          "No visible reset, still fully cold after cooling",
+          "Not sure"
+        ]
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Replace the thermal fuse and stop there: the new fuse opens again because the vent is still restricted.",
+      "Replace the element because the clothes are cold, when an open fuse or high-limit is the break.",
+      "Try to tell the fuse from the high-limit by looking. No safe look splits them; that takes a technician's continuity check."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-lint-filter",
+        "inspect-vent-hood",
+        "inspect-vent-hose"
+      ],
+      "notes": "Lint, hood and hose LOOK FOR text stays as shipped. No inspect step for the fuse or the high-limit: both sit behind panels. Camera never diagnoses."
+    },
+    "preventionIfVentRelated": [
+      "Clean the lint filter every load.",
+      "Check the outside hood and visible hose for crush, kinks, and packed lint."
+    ],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": false,
+    "preferProfessionalWhenNotConfirmed": true,
+    "proposed": {
+      "packageEdits": [
+        {
+          "templateId": "thermal-reset-control",
+          "answer": "Started again after cooling 30+ minutes",
+          "change": "add high-limit-thermostat-open to supportByAnswer",
+          "confidence": "medium"
+        }
+      ],
+      "pathDecision": "Show the fuse and the high-limit as one user-facing family, 'heat safety part opened from overheating'. The user step is airflow first, then a technician. Do not invent a question that claims to split them."
+    },
+    "reviewNote": "The package today has no single answer that splits these two. This draft adds one honest support link and says the rest out loud."
+  },
+  "provenanceRef": "provenance/dryer-nh-overheat-part-open.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

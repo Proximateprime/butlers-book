@@ -1,0 +1,50 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "washer-ws-setting-and-suds",
+  "experimentId": "washer-wont-spin-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "Many washers have a No Spin, Drain Only or Rinse Hold option that leaves clothes wet.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-WASHER-WS-SETTING-AND-SUDS"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "Excess suds can stop or slow the spin on many front-load washers.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-WASHER-WS-SETTING-AND-SUDS"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    }
+  ],
+  "review": {
+    "reviewer": "",
+    "reviewedAtIso": "",
+    "decision": "not_reviewed",
+    "decisionNotes": "Drafted by Claude from general appliance-repair knowledge with no retrieved source yet. Not production until a human signs docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

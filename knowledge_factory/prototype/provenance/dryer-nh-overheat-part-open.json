@@ -1,0 +1,72 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dryer-nh-overheat-part-open",
+  "experimentId": "dryer-no-heat-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "An open thermal fuse is a one-shot part; it does not close again after cooling.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "A high-limit thermostat that tripped from heat can close again once it cools.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-003",
+      "statement": "Restricted exhaust is a common reason either safety part opens.",
+      "claimType": "root_cause",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-004",
+      "statement": "No look-only observation reliably splits a failed-open high-limit from an open fuse.",
+      "claimType": "limit",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": true
+    }
+  ],
+  "review": {
+    "reviewer": "",
+    "reviewedAtIso": "",
+    "decision": "not_reviewed",
+    "decisionNotes": "Drafted by Claude from general appliance-repair knowledge with no retrieved source yet. Not production until a human signs docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

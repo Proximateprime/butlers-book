@@ -1,0 +1,116 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "dryer-no-heat-kf-prototype",
+    "applianceFamily": "dryer",
+    "symptomId": "no-heat",
+    "packageIdHint": "dryer-core",
+    "lesson": "Do not jump to a part swap without discriminators (thermal-fuse / vent lesson)."
+  },
+  "candidate": {
+    "id": "dryer-nh-timer-vs-control",
+    "title": "Mechanical timer past heat vs electronic heat relay",
+    "competingModeIds": [
+      "timer-advanced-no-heat-portion",
+      "relay-or-control-no-heat-output",
+      "heating-element-failed"
+    ],
+    "immediateCause": "The heater never gets a command: either the dial is past the heat part of the cycle, or an electronic control is not switching heat on.",
+    "rootCause": "Dial set to air-only or past the heat segment, a worn timer, or a failed heat relay on an electronic control.",
+    "contributingFactors": [
+      "Dial dryers: cycle started part-way through",
+      "Electronic dryers: heat stopped with no overheat history"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "timer-heat-portion",
+        "answer": "Timer past heat / no heat segment",
+        "whySplits": "Setting story on a dial dryer"
+      },
+      {
+        "templateId": "relay-heat-output",
+        "answer": "No heat despite heat cycle and tumble",
+        "whySplits": "Already supports the relay family"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "timer-heat-portion",
+        "answer": "Electronic controls (no timer dial)",
+        "whySplits": "PROPOSED: no dial means no mechanical timer to advance"
+      },
+      {
+        "templateId": "timer-heat-portion",
+        "answer": "Timer clearly on heat segment",
+        "whySplits": "PROPOSED (needs review): a dial dryer usually has no electronic heat relay"
+      },
+      {
+        "templateId": "panel-lights",
+        "answer": "Yes, panel responds",
+        "whySplits": "Already excludes the timer mode"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "timer-heat-portion",
+        "promptText": "Does this dryer have a turning timer dial, or electronic controls with a display?",
+        "answerChoices": [
+          "Timer clearly on heat segment",
+          "Timer past heat / no heat segment",
+          "Not sure timer position",
+          "Electronic controls (no timer dial)"
+        ]
+      },
+      {
+        "templateId": "cycle-heat-setting",
+        "promptText": "Look at the cycle: heat, or air-only / fluff?",
+        "answerChoices": [
+          "Yes, heat cycle",
+          "No, air-only / fluff",
+          "Not sure"
+        ]
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Replace the timer when the dial was simply started past the heat segment.",
+      "Replace a control board on a dial dryer that has no electronic heat relay."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [],
+      "notes": "Look at the dial or display only. No inspect step behind the console. Camera never diagnoses."
+    },
+    "preventionIfVentRelated": [],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": true,
+    "preferProfessionalWhenNotConfirmed": true,
+    "proposed": {
+      "packageEdits": [
+        {
+          "templateId": "timer-heat-portion",
+          "answer": "Electronic controls (no timer dial)",
+          "change": "add timer-advanced-no-heat-portion to excludeByAnswer",
+          "confidence": "high"
+        },
+        {
+          "templateId": "timer-heat-portion",
+          "answer": "Timer clearly on heat segment",
+          "change": "add relay-or-control-no-heat-output to excludeByAnswer",
+          "confidence": "low",
+          "note": "Some dial dryers still have electronic parts. Reviewer decides; leave out if unsure."
+        }
+      ],
+      "guidanceText": "On a dial dryer, turn the dial to the start of a timed heat cycle and run it for five minutes with a damp towel. Feel the towel for warmth."
+    },
+    "reviewNote": "The shipped chip 'Electronic controls (no timer dial)' rules nothing out today. The high-confidence edit is one line."
+  },
+  "provenanceRef": "provenance/dryer-nh-timer-vs-control.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}
