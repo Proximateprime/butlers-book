@@ -2,7 +2,6 @@ import '../models/appliance.dart';
 import '../models/evidence.dart';
 import '../models/knowledge_package.dart';
 import 'evidence_prompt_match.dart';
-import 'observation_prompt_quality.dart';
 
 /// Package template that records electric vs gas vs not sure.
 const String gasDryerTypeTemplateId = 'gas-dryer-type';

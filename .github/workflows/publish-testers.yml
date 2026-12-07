@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           bash tool/assert_packaged_tester_build.sh
-          flutter build web --release --base-href "/The-modern-butler-s-book/" \
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/" \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
           touch build/web/.nojekyll
