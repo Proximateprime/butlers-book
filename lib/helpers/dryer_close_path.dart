@@ -801,6 +801,65 @@ const Map<String, FailureModeClosePath> _fridgeClosePaths = {
 
 /// Dishwasher primary-path close paths. No sealed pump or live electrical work.
 const Map<String, FailureModeClosePath> _dishwasherClosePaths = {
+  'dishwasher-no-power-or-control-lock': FailureModeClosePath(
+    failureModeId: 'dishwasher-no-power-or-control-lock',
+    verificationAsk:
+        'After checking the wall switch, breaker, plug, and control lock, '
+        'does Start begin a cycle?',
+    verificationWhy:
+        'Confirms whether the dishwasher simply had no power or a lock was on.',
+    safeGuidanceSteps: [
+      'Look at the wall switch for the dishwasher, the breaker, the plug under '
+          'the sink, and any child-lock or control-lock light. Do not use a '
+          'meter or take off the kick panel.',
+      'Turn the wall switch on. If the breaker tripped, switch it fully off, '
+          'then on, once. If it trips again, stop and call an electrician.',
+      'Press in a tripped GFCI reset button once. Clear a control lock the way '
+          'the owner\'s manual says.',
+      'No live electrical testing. Do not open the junction box or control '
+          'panel.',
+      'Try Start again. If it stays dark with power on, call a technician.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'dishwasher-delay-or-start-sequence': FailureModeClosePath(
+    failureModeId: 'dishwasher-delay-or-start-sequence',
+    verificationAsk:
+        'After cancelling any delay, pressing Start, and closing the door right '
+        'away, does a cycle begin?',
+    verificationWhy:
+        'Confirms whether a delay timer or the start order was holding the '
+        'cycle.',
+    safeGuidanceSteps: [
+      'Look at the panel for a delay or countdown light.',
+      'Cancel any delay. On most models you hold Start or Cancel for a few '
+          'seconds; the owner\'s manual says how.',
+      'Pick a cycle, press Start, and close the door firmly right away.',
+      'No live electrical testing. Do not open the control panel.',
+    ],
+    allowResolvedWhenConfirmed: true,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
+  'dishwasher-control-or-door-switch-professional-only': FailureModeClosePath(
+    failureModeId: 'dishwasher-control-or-door-switch-professional-only',
+    verificationAsk:
+        'With power on, the door clicking shut, and no delay set, does a cycle '
+        'still not begin?',
+    verificationWhy:
+        'If the easy causes are ruled out, the control or door switch needs a '
+        'technician.',
+    safeGuidanceSteps: [
+      'Check once more that the door clicks shut and no delay or lock light is '
+          'on.',
+      'Do not open the control panel, door, or kick panel. Do not bypass the '
+          'door switch.',
+      'No live electrical testing. Book a technician for the control board or '
+          'door switch.',
+    ],
+    allowResolvedWhenConfirmed: false,
+    preferProfessionalWhenNotConfirmed: true,
+  ),
   'clogged-dishwasher-filter': FailureModeClosePath(
     failureModeId: 'clogged-dishwasher-filter',
     verificationAsk:

@@ -22,6 +22,10 @@ const Map<String, String> _repairPathLabels = {
   'clogged-dishwasher-spray-arms': 'Spray arms path',
   'closed-dishwasher-supply-or-air-gap': 'Supply path',
   'dishwasher-door-seal-or-loose-connection': 'Door seal path',
+  'dishwasher-no-power-or-control-lock': 'Power or lock path',
+  'dishwasher-delay-or-start-sequence': 'Delay or start steps path',
+  'dishwasher-control-or-door-switch-professional-only':
+      'Control or door switch (technician)',
   'blocked-fridge-coils-or-airflow': 'Coils path',
   'blocked-fridge-internal-vents': 'Internal vents path',
   'fridge-door-gasket-or-ajar': 'Door seal path',

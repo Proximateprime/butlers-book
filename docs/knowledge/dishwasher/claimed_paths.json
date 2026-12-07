@@ -1,6 +1,6 @@
 {
   "packageId": "dishwasher-core",
-  "expectedVersion": "0.2.3",
+  "expectedVersion": "0.2.4",
   "regressionDocs": [
     "docs/qa/DW_PATHS.md",
     "docs/qa/REGRESSION_PHASE1.md",
@@ -9,7 +9,9 @@
   "paths": [
     {
       "symptomId": "standing-water",
-      "modeIds": ["clogged-dishwasher-filter"]
+      "modeIds": [
+        "clogged-dishwasher-filter"
+      ]
     },
     {
       "symptomId": "wont-drain",
@@ -20,7 +22,9 @@
     },
     {
       "symptomId": "wont-fill",
-      "modeIds": ["closed-dishwasher-supply-or-air-gap"]
+      "modeIds": [
+        "closed-dishwasher-supply-or-air-gap"
+      ]
     },
     {
       "symptomId": "poor-clean",
@@ -31,15 +35,23 @@
     },
     {
       "symptomId": "leaks",
-      "modeIds": ["dishwasher-door-seal-or-loose-connection"]
+      "modeIds": [
+        "dishwasher-door-seal-or-loose-connection"
+      ]
     },
     {
       "symptomId": "wont-start",
-      "modeIds": ["dishwasher-door-not-latched"]
+      "modeIds": [
+        "dishwasher-door-not-latched",
+        "dishwasher-no-power-or-control-lock",
+        "dishwasher-delay-or-start-sequence"
+      ]
     },
     {
       "symptomId": "door-wont-close",
-      "modeIds": ["dishwasher-door-not-latched"]
+      "modeIds": [
+        "dishwasher-door-not-latched"
+      ]
     }
   ]
 }

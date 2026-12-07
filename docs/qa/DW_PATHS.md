@@ -35,7 +35,8 @@ Starter: **What is the dishwasher doing?** (never dryer **What's going on?**).
 | **Won't fill** | Closed under-sink supply vs packed air-gap cap | Supply tap + air-gap cap | **Look at the supply tap and air-gap cap** |
 | **Poor clean** | Clogged spray arms vs dirty filter | Filter/sump → spray-arm holes | Filter/sump then **Look at the spray-arm holes** |
 | **Leaks** | Door gasket drip vs visible sink hose | Door seal or under-sink hose | **Look at the door seal and visible sink hose** |
-| **Won't start** / **Door won't close** | Door not latched | Door click | Door latch only — **not** the tub-filter walk |
+| **Won't start** | Door not latched vs no power / lock vs delay or start steps vs control or door switch (technician) | Door click → power or lock look → panel state | **Check that the door latches** → **Look at power and control lock** |
+| **Door won't close** | Door not latched | Door click | Door latch only — **not** the tub-filter walk |
 
 ---
 
@@ -92,6 +93,20 @@ Pass: spray look is in-tub text, not AR; standing water is still §A, not a moto
 4. Verify Start begins a cycle → **Fixed** → history.
 
 Pass: latch look only; camera does not diagnose.
+
+---
+
+## D2. Won't start with a firm door click (dishwasher-core 0.2.4)
+
+**Discriminators:** wall switch / breaker / plug / GFCI / lock light (look only); panel dark vs delay countdown vs lights then nothing.
+
+1. **Won't start**. Door click **Yes** (latch excluded).
+2. *Look only: is there a wall switch…* → **No — unplugged, off, or locked** → power or lock leader. Inspect if unrecorded: **Look at power and control lock** (never the kick panel or junction box, never a meter).
+3. Guidance: wall switch on; a tripped breaker off then on **once**, if it trips again stop and call an electrician; press a tripped GFCI reset once; clear the lock per the owner's manual. Verify Start begins a cycle → **Fixed**.
+4. Panel **Lights up, shows a delay or countdown** → delay leader. Guidance: cancel the delay, press Start, close the door right away → **Fixed**.
+5. Panel **Lights up, then nothing after I close the door** with power and latch fine → control or door switch (technician). **Confirmed never unlocks Fixed**; hand off.
+
+Pass: no kick panel, junction box, meter or bypass anywhere; camera does not diagnose.
 
 ---
 

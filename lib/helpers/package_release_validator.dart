@@ -36,6 +36,8 @@ Set<String> failClosedResolvedOnConfirmModeIds() {
     'start-capacitor-or-start-assist-weak',
     'internal-duct-lint-collapse',
     'blower-wheel-obstruction',
+    'washer-drive-not-turning-professional-only',
+    'dishwasher-control-or-door-switch-professional-only',
     ...riskyVerificationModeIds,
   };
 }

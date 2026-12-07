@@ -244,8 +244,45 @@ const InspectStep dishwasherLeakInspectStep = InspectStep(
   noLiveElectrical: true,
 );
 
+/// Won't-start: wall switch, breaker, under-sink plug, GFCI, lock light.
+/// Look only — never the kick panel, junction box, or a meter.
+const InspectStep dishwasherPowerLockInspectStep = InspectStep(
+  id: 'inspect-dishwasher-power-lock',
+  title: 'Look at power and control lock',
+  safetyPreamble:
+      'Look only: wall switch, breaker position, outlet reset button, lock '
+      'light. Do not test live voltage, take off the kick panel, or open the '
+      'junction box.',
+  lookFor:
+      'Any wall switch for the dishwasher is on. The breaker for it is on. If '
+      'it plugs in under the sink, the plug is seated and any GFCI outlet\'s '
+      'reset button is pushed in. No child-lock or control-lock light is on. '
+      'Do not use a meter.',
+  okMeans:
+      'The switch and breaker look on, the plug looks seated, and no lock '
+      'light is on.',
+  notOkMeans:
+      'A switch or breaker is off, the plug is out, the GFCI has tripped, or a '
+      'lock light is on.',
+  diagramAsset: 'diagram:dishwasher-sink',
+  cameraMode: InspectCameraMode.viewOnly,
+  appliesTo: 'dishwasher',
+  evidenceTemplateId: 'dishwasher-power-or-lock',
+  relatedEasyCheckTemplateId: 'dishwasher-power-or-lock',
+  failureModeIds: ['dishwasher-no-power-or-control-lock'],
+  evidenceAnswerByChip: {
+    inspectMatchesOkChip: 'Yes — looks powered',
+    inspectDoesntMatchChip: 'No — unplugged, off, or locked',
+    inspectCantSeeChip: 'Not sure',
+    alreadyCheckedEasyCheckAnswer: alreadyCheckedEasyCheckAnswer,
+  },
+  beginnerSafe: true,
+  noLiveElectrical: true,
+);
+
 /// Drain: filter/sump, door, high-loop/hose. Fill: supply. Poor clean: filter
-/// then spray. Leak: gasket/hose. Door-not-latched: door only. No dryer assets.
+/// then spray. Leak: gasket/hose. Won't start: door, then power/lock. No dryer
+/// assets.
 const List<InspectStep> dishwasherPackageInspectSteps = [
   dishwasherFilterInspectStep,
   dishwasherDoorClickInspectStep,
@@ -253,4 +290,5 @@ const List<InspectStep> dishwasherPackageInspectSteps = [
   dishwasherSupplyInspectStep,
   dishwasherSprayInspectStep,
   dishwasherLeakInspectStep,
+  dishwasherPowerLockInspectStep,
 ];

@@ -499,6 +499,57 @@ const List<FailureModeAuthoringSummary> _dishwasherMvpAuthoringSummaries = [
     safetyNotes: dishwasherBeginnerSafety,
   ),
   FailureModeAuthoringSummary(
+    id: dishwasherNoPowerOrLockId,
+    title: 'No power, switch or breaker off, or control lock',
+    immediateCause: 'The dishwasher got no power, or a control lock was on',
+    rootCause:
+        'Wall switch off, cord out under the sink, a tripped breaker or GFCI, '
+        'or the child / control lock on',
+    contributingFactors: [
+      'Recent work under the sink',
+      'Wall switch that looks like the disposal switch',
+    ],
+    preventionActions: [
+      'Label the dishwasher wall switch so it is not mistaken for the disposal',
+    ],
+    commonMisdiagnoses: [
+      'A failed control board when the wall switch by the sink was off',
+      'Taking off the kick panel to look at wiring — the junction box is live',
+    ],
+    toolsRequired: ['None for beginner external checks'],
+    safetyNotes: dishwasherBeginnerSafety,
+  ),
+  FailureModeAuthoringSummary(
+    id: dishwasherDelayOrStartSequenceId,
+    title: 'Delay Start set, or door not closed soon after Start',
+    immediateCause: 'A delay timer was running, or the start order was missed',
+    rootCause:
+        'Delay Start pressed by accident, or the model needs the door closed '
+        'within a few seconds of Start',
+    contributingFactors: ['Children pressing buttons', 'New or unfamiliar model'],
+    preventionActions: [
+      'Pick a cycle, press Start, then close the door right away',
+    ],
+    commonMisdiagnoses: [
+      'A dead control when a delay countdown is showing',
+    ],
+    toolsRequired: ['None'],
+    safetyNotes: dishwasherBeginnerSafety,
+  ),
+  FailureModeAuthoringSummary(
+    id: dishwasherControlOrDoorSwitchProId,
+    title: 'Control or door switch fault (technician)',
+    immediateCause: 'The control board or door switch is not starting the cycle',
+    rootCause: 'Failed door switch or control board',
+    contributingFactors: ['Moisture in the door', 'Age'],
+    preventionActions: [],
+    commonMisdiagnoses: [
+      'Bypassing the door switch to test it — never do this',
+    ],
+    toolsRequired: ['Technician only'],
+    safetyNotes: dishwasherBeginnerSafety,
+  ),
+  FailureModeAuthoringSummary(
     id: dishwasherCloggedSprayArmsId,
     title: 'Clogged spray arms or dirty filter',
     immediateCause: 'Spray could not reach the dishes',

@@ -21,6 +21,8 @@ const Set<String> dishwasherEasyCheckTemplateIds = {
   'dishwasher-supply-open',
   'dishwasher-spray-holes',
   'dishwasher-door-seal-leak',
+  'dishwasher-power-or-lock',
+  'dishwasher-panel-state',
 };
 
 const Set<String> dishwasherEasyChecksBeforeRepairModeIds = {
@@ -30,6 +32,8 @@ const Set<String> dishwasherEasyChecksBeforeRepairModeIds = {
   dishwasherCloggedSprayArmsId,
   dishwasherDoorSealLeakId,
   dishwasherDoorNotLatchedId,
+  dishwasherNoPowerOrLockId,
+  dishwasherDelayOrStartSequenceId,
 };
 
 const String dishwasherEasyDoorGuidanceStep =
@@ -66,7 +70,9 @@ bool isDishwasherEasyCheckStep(String step) {
           lower.contains('air-gap') ||
           lower.contains('air gap') ||
           lower.contains('supply') ||
-          lower.contains('spray'))) {
+          lower.contains('spray') ||
+          lower.contains('wall switch') ||
+          lower.contains('delay'))) {
     return true;
   }
   return false;
@@ -118,7 +124,14 @@ List<String> dishwasherEasyCheckOrderForEvidence(
   if (complaint.contains('leak')) {
     return const ['dishwasher-door-seal-leak'];
   }
-  if (complaint.contains('start') || complaint.contains('door')) {
+  if (complaint.contains('start')) {
+    return const [
+      'dishwasher-door-click',
+      'dishwasher-power-or-lock',
+      'dishwasher-panel-state',
+    ];
+  }
+  if (complaint.contains('door')) {
     return const ['dishwasher-door-click'];
   }
   return dishwasherEasyCheckTemplateOrder;
@@ -184,6 +197,12 @@ Set<String> _easyTemplateIdsImpliedBySteps(List<String> steps) {
     }
     if (lower.contains('seal')) {
       ids.add('dishwasher-door-seal-leak');
+    }
+    if (lower.contains('wall switch')) {
+      ids.add('dishwasher-power-or-lock');
+    }
+    if (lower.contains('delay')) {
+      ids.add('dishwasher-panel-state');
     }
   }
   return ids;

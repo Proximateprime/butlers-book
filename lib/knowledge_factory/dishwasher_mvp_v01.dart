@@ -6,7 +6,7 @@ import 'dishwasher_inspect_steps.dart';
 /// refrigerant work. Easy checks first on drain, fill, poor clean, leak, door.
 /// Release: docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md (does not auto-publish).
 const String dishwasherPackageId = 'dishwasher-core';
-const String dishwasherPackageVersion = '0.2.3';
+const String dishwasherPackageVersion = '0.2.4';
 
 const String dishwasherCloggedFilterId = 'clogged-dishwasher-filter';
 const String dishwasherDrainPathId = 'kinked-or-clogged-dishwasher-drain';
@@ -14,6 +14,11 @@ const String dishwasherDoorNotLatchedId = 'dishwasher-door-not-latched';
 const String dishwasherCloggedSprayArmsId = 'clogged-dishwasher-spray-arms';
 const String dishwasherClosedSupplyId = 'closed-dishwasher-supply-or-air-gap';
 const String dishwasherDoorSealLeakId = 'dishwasher-door-seal-or-loose-connection';
+const String dishwasherNoPowerOrLockId = 'dishwasher-no-power-or-control-lock';
+const String dishwasherDelayOrStartSequenceId =
+    'dishwasher-delay-or-start-sequence';
+const String dishwasherControlOrDoorSwitchProId =
+    'dishwasher-control-or-door-switch-professional-only';
 
 const String dishwasherComplaintTemplateId = 'dishwasher-complaint';
 
@@ -31,8 +36,9 @@ KnowledgePackage buildDishwasherMvpPackage() {
     schemaVersion: '1.0',
     createdAt: DateTime.utc(2026, 8, 19),
     source:
-        'Dishwasher Knowledge Package V0.2.3 — primary paths; filter-first drain '
-        'easy checks; against-evidence on filter/hose/spray',
+        'Dishwasher Knowledge Package V0.2.4 — primary paths; filter-first drain '
+        'easy checks; against-evidence on filter/hose/spray; won\'t-start power, '
+        'lock, delay and technician paths (owner-approved 2026-12-07)',
     status: KnowledgePackageStatus.production,
     inspectSteps: dishwasherPackageInspectSteps,
     failureModes: const [
@@ -91,6 +97,37 @@ KnowledgePackage buildDishwasherMvpPackage() {
         commonality: FailureModeCommonality.high,
         safetyNotes: dishwasherBeginnerSafety,
       ),
+      FailureMode(
+        id: dishwasherNoPowerOrLockId,
+        label: 'No power, switch or breaker off, or control lock',
+        description:
+            'Start does nothing if the dishwasher is unplugged, its wall '
+            'switch or breaker is off, a GFCI outlet has tripped, or a '
+            'child-lock / control-lock light is on. Do not test live voltage '
+            'or open the kick panel.',
+        commonality: FailureModeCommonality.common,
+        safetyNotes: dishwasherBeginnerSafety,
+      ),
+      FailureMode(
+        id: dishwasherDelayOrStartSequenceId,
+        label: 'Delay Start set, or door not closed soon after Start',
+        description:
+            'A delay timer is counting down, or the model needs the door '
+            'closed within a few seconds of pressing Start. Check the owner\'s '
+            'manual for the start steps. Not a fault.',
+        commonality: FailureModeCommonality.common,
+        safetyNotes: dishwasherBeginnerSafety,
+      ),
+      FailureMode(
+        id: dishwasherControlOrDoorSwitchProId,
+        label: 'Control or door switch fault (technician)',
+        description:
+            'The panel lights and the door clicks, no delay is set, and a '
+            'cycle still will not begin. A control board or door switch fault '
+            'is a technician repair. Do not open the control panel.',
+        commonality: FailureModeCommonality.moderate,
+        safetyNotes: dishwasherBeginnerSafety,
+      ),
     ],
     symptoms: const [
       Symptom(
@@ -141,6 +178,9 @@ KnowledgePackage buildDishwasherMvpPackage() {
           dishwasherCloggedSprayArmsId,
           dishwasherDoorSealLeakId,
           dishwasherDoorNotLatchedId,
+          dishwasherNoPowerOrLockId,
+          dishwasherDelayOrStartSequenceId,
+          dishwasherControlOrDoorSwitchProId,
         ],
         answerChoices: const [
           'Standing water',
@@ -163,7 +203,11 @@ KnowledgePackage buildDishwasherMvpPackage() {
             dishwasherCloggedFilterId,
           ],
           'Leaks': [dishwasherDoorSealLeakId],
-          "Won't start": [dishwasherDoorNotLatchedId],
+          "Won't start": [
+            dishwasherDoorNotLatchedId,
+            dishwasherNoPowerOrLockId,
+            dishwasherDelayOrStartSequenceId,
+          ],
           "Door won't close": [dishwasherDoorNotLatchedId],
         },
       ),
@@ -179,6 +223,62 @@ KnowledgePackage buildDishwasherMvpPackage() {
         },
         excludeByAnswer: const {
           'Yes': [dishwasherDoorNotLatchedId],
+        },
+      ),
+      EvidenceTemplate(
+        id: 'dishwasher-power-or-lock',
+        promptText:
+            'Look only: is there a wall switch for the dishwasher, and is it '
+            'on? Is the breaker on? Is a child-lock or control-lock light '
+            'showing? Do not test live voltage.',
+        expectedEvidenceType: EvidenceType.structuredAnswer,
+        relatedFailureModeIds: const [dishwasherNoPowerOrLockId],
+        answerChoices: const [
+          'Yes — looks powered',
+          'No — unplugged, off, or locked',
+          'Not sure',
+        ],
+        supportByAnswer: const {
+          'No — unplugged, off, or locked': [dishwasherNoPowerOrLockId],
+        },
+        excludeByAnswer: const {
+          'Yes — looks powered': [dishwasherNoPowerOrLockId],
+        },
+      ),
+      EvidenceTemplate(
+        id: 'dishwasher-panel-state',
+        promptText:
+            'When you pick a cycle and press Start, what does the panel show?',
+        expectedEvidenceType: EvidenceType.structuredAnswer,
+        relatedFailureModeIds: const [
+          dishwasherNoPowerOrLockId,
+          dishwasherDelayOrStartSequenceId,
+          dishwasherControlOrDoorSwitchProId,
+        ],
+        answerChoices: const [
+          'Nothing lights up at all',
+          'Lights up, shows a delay or countdown',
+          'Lock or child-lock light is on',
+          'Lights up, then nothing after I close the door',
+          'Not sure',
+        ],
+        supportByAnswer: const {
+          'Nothing lights up at all': [dishwasherNoPowerOrLockId],
+          'Lights up, shows a delay or countdown': [
+            dishwasherDelayOrStartSequenceId,
+          ],
+          'Lock or child-lock light is on': [dishwasherNoPowerOrLockId],
+          'Lights up, then nothing after I close the door': [
+            dishwasherDelayOrStartSequenceId,
+            dishwasherControlOrDoorSwitchProId,
+          ],
+        },
+        excludeByAnswer: const {
+          'Nothing lights up at all': [
+            dishwasherDelayOrStartSequenceId,
+            dishwasherControlOrDoorSwitchProId,
+          ],
+          'Lights up, shows a delay or countdown': [dishwasherNoPowerOrLockId],
         },
       ),
       EvidenceTemplate(
