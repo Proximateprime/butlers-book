@@ -273,7 +273,7 @@ Future<bool> openReportWrongMailto(Uri mailto) async {
     if (!await canLaunchUrl(mailto)) {
       return false;
     }
-    return launchUrl(mailto, mode: LaunchMode.externalApplication);
+    return await launchUrl(mailto, mode: LaunchMode.externalApplication);
   } on MissingPluginException {
     return false;
   } catch (_) {

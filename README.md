@@ -18,12 +18,13 @@ flutter run
 
 Run the binder before release. See [`docs/FEATURE_FREEZE.md`](docs/FEATURE_FREEZE.md).
 
-Hosted testers (0.1.4+5; public Supabase URL + anon only — CI never dart-defines Groq):
+Hosted testers (public Supabase URL + anon only; CI never dart-defines Groq):
 
-- Flutter web (phone browser; no rating-plate scan): https://proximateprime.github.io/The-modern-butler-s-book/
-- Sideload APK (full tester on a real phone): https://github.com/Proximateprime/The-modern-butler-s-book/releases/download/v0.1.4+5/modern-butlers-book-0.1.4+5.apk
+- Try it in a phone browser (no rating-plate scan): https://butlers-book-test-2756.netlify.app/
+- Sideload APK (full tester on a real Android phone): [latest release](https://github.com/Proximateprime/butlers-book/releases/latest). Each push to `main` builds a debug-signed APK and attaches it to the `v<version>` release.
+- GitHub Pages copy of the web build: https://proximateprime.github.io/butlers-book/ (served once Pages is turned on for this repo).
 
-Play Store listing is out. This tree is **0.1.4+10** first-run tap (whole screen advances; Skip still 48px; I understand is not skippable) — no App Bundle upload and no Console listing. Live tester APK/Pages stay **0.1.4+5** until a later publish.
+Play Store listing is out: no App Bundle upload and no Console listing yet. The tree is **0.1.4+28**.
 
 ## Groq phrasing (Play-ready)
 
