@@ -14,9 +14,13 @@
       "sourceIds": [
         "SRC-WASHER-WS-LATCH-AND-DRIVE"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "WP-LIDLOCK",
+        "WP-DRAINSPIN"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +29,10 @@
       "sourceIds": [
         "SRC-WASHER-WS-LATCH-AND-DRIVE"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "no_source_found",
       "confidenceAuthor": "medium",
-      "safetyRelevant": true
+      "safetyRelevant": true,
+      "sourceRows": []
     }
   ],
   "review": {

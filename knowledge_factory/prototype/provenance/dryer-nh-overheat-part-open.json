@@ -14,9 +14,13 @@
       "sourceIds": [
         "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "MT-TECH",
+        "WP-SVC-9600"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +29,12 @@
       "sourceIds": [
         "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "GE-DPGT750"
+      ]
     },
     {
       "claimId": "CLM-003",
@@ -36,9 +43,13 @@
       "sourceIds": [
         "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "MT-TECH",
+        "WP-SVC-9600"
+      ]
     },
     {
       "claimId": "CLM-004",
@@ -47,9 +58,10 @@
       "sourceIds": [
         "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "no_source_found",
       "confidenceAuthor": "medium",
-      "safetyRelevant": true
+      "safetyRelevant": true,
+      "sourceRows": []
     }
   ],
   "review": {

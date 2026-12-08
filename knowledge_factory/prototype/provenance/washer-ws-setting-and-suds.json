@@ -14,9 +14,12 @@
       "sourceIds": [
         "SRC-WASHER-WS-SETTING-AND-SUDS"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "partial",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "WP-FL-NOSPIN"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +28,13 @@
       "sourceIds": [
         "SRC-WASHER-WS-SETTING-AND-SUDS"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "WP-SUDS",
+        "WP-DRAINSPIN"
+      ]
     }
   ],
   "review": {

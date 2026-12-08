@@ -14,9 +14,13 @@
       "sourceIds": [
         "SRC-DRYER-NH-HALF-SUPPLY"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "GE-NOHEAT",
+        "WP-NOHEAT"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +29,12 @@
       "sourceIds": [
         "SRC-DRYER-NH-HALF-SUPPLY"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "GE-ELEC"
+      ]
     },
     {
       "claimId": "CLM-003",
@@ -36,9 +43,12 @@
       "sourceIds": [
         "SRC-DRYER-NH-HALF-SUPPLY"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": true
+      "safetyRelevant": true,
+      "sourceRows": [
+        "MT-TECH"
+      ]
     }
   ],
   "review": {

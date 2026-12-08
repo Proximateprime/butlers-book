@@ -14,9 +14,12 @@
       "sourceIds": [
         "SRC-DW-WST-POWER-OR-LOCK"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "partial",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "SZ-DWPOWER"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +28,13 @@
       "sourceIds": [
         "SRC-DW-WST-POWER-OR-LOCK"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "KA-DWSTART",
+        "SS-DWSTART"
+      ]
     },
     {
       "claimId": "CLM-003",
@@ -36,9 +43,10 @@
       "sourceIds": [
         "SRC-DW-WST-POWER-OR-LOCK"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "no_source_found",
       "confidenceAuthor": "high",
-      "safetyRelevant": true
+      "safetyRelevant": true,
+      "sourceRows": []
     },
     {
       "claimId": "CLM-004",
@@ -47,9 +55,12 @@
       "sourceIds": [
         "SRC-DW-WST-POWER-OR-LOCK"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": true
+      "safetyRelevant": true,
+      "sourceRows": [
+        "WP-DWINSTALL"
+      ]
     }
   ],
   "review": {
