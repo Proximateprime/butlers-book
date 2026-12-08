@@ -38,7 +38,7 @@ Expected product limits and authored quirks, **2026-08-25**. Not a backlog. Park
 
 ## Not in this build
 
-No cloud account, no push, no live quotes, no YOLO/CoreML, no HVAC/AC package, no sealed-system or live-electrical beginner how-to. No Store checkout. Dryer no-heat encyclopedia quality pass (P2-07) was not in this candidate.
+No cloud account, no push, no live quotes, no YOLO/CoreML, no HVAC/AC package, no sealed-system or live-electrical beginner how-to. No Store checkout. Dryer no-heat quality pass (P2-07) is only partial: `dryer-core` 1.4.3 (2026-12-07) has the no-heat evidence edits, not a full encyclopedia pass.
 
 ## Safety residuals (P1-05)
 
@@ -46,7 +46,7 @@ No cloud account, no push, no live quotes, no YOLO/CoreML, no HVAC/AC package, n
 |---|---|
 | Expert Mode can show an **unplugged** heater-panel look / fuse swap on `thermal-fuse-open` | Skill gate already exists (Settings Expert Mode + adult confirm). Live metering, jumpers, gas, and refrigerant stay stripped. |
 | Fridge close paths are not in the Phase 1 appliance table | Same `forbidden_guidance` filter still applies if those steps are shown. Observational trust bar: [`FRIDGE_PATHS.md`](FRIDGE_PATHS.md). |
-| Dishwasher **Won't start** has only the door-latch path | No observational no-power look was authored. The path is honest about its limit rather than guessing. |
+| Dishwasher **Won't start** beyond power, lock and latch | `dishwasher-core` 0.2.4 (2026-12-07) added a look-only power and control-lock check (no kick panel, junction box or meter). Anything past that is a technician hand-off. |
 | Confirming thermal fuse still does not unlock **Fixed** | Pattern identification only; replacement is technician (or Expert Mode isolated swap). See authored close-path above. |
 
 Safety checklist: [`SAFETY_PATH_CHECK.md`](SAFETY_PATH_CHECK.md).

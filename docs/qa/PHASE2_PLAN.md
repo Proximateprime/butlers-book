@@ -74,9 +74,9 @@ Washer and DW are **PRIMARY**, not dryer-COMPLETE ([`PACKAGE_INVENTORY.md`](PACK
 | Gap | Where | Why it hurts retention |
 |---|---|---|
 | Drain-filter inspect polarity | Fixed in `washer-core` **0.2.3** (OK = clear / `No`; not-OK = packed / `Yes`) | Was a retention bug: both chips stored `Yes` |
-| Won’t-spin has no inspect chain | Inventory: **8 / 9** washer modes; unbalanced load is interview-only | Easy to skip into “motor” anxiety; standing water already redirects to drain |
-| Dishwasher won’t-start has no observational no-power path | DW_PATHS: latch only by design | Fine for Phase 1; Phase 2 may add **plug / breaker / lock look** (no meter) if testers bounce |
-| Sample home has no dishwasher | [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md), [`DEMO_RESET.md`](DEMO_RESET.md) | Testers and households never try DW |
+| Won’t-spin has no inspect chain | Inventory: **8 / 9** washer modes; unbalanced load is interview-only. **Fixed 2026-12-07** in `washer-core` 0.2.4 (11 / 12 modes have inspect) | Easy to skip into “motor” anxiety; standing water already redirects to drain |
+| Dishwasher won’t-start has no observational no-power path | DW_PATHS: latch only by design. **Fixed 2026-12-07** in `dishwasher-core` 0.2.4 (power and lock look) | Fine for Phase 1; Phase 2 may add **plug / breaker / lock look** (no meter) if testers bounce |
+| Sample home has no dishwasher | [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md), [`DEMO_RESET.md`](DEMO_RESET.md). **Fixed 2026-12-07** (PR #2): sample home seeds all four appliances | Testers and households never try DW |
 | Thin competing-mode sets | 9 washer / 6 DW modes vs dryer 40 | Only deepen where a discriminator is missing (e.g. fill vs screens already exist — do not clone dryer encyclopedia) |
 
 **Phase 2 DoD (washer then DW)**

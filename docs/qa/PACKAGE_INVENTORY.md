@@ -38,8 +38,8 @@ Dryer also ships three dedicated easy-airflow interview templates (`lint-filter-
 | Appliance | Package | Version | Status | Symptoms | Failure modes | Easy-check gate | Inspect coverage | Guidance steps | Safety stops |
 |---|---|---|---|---:|---:|---|---|---:|---|
 | Dryer | `dryer-core` | 1.4.3 | **COMPLETE** | 8 | 41 | 3 airflow templates; gated on **13 / 41** modes. Also 28 unique first-line questions (52 authored rows). | **3** steps (lint filter → hood → hose) on **13 / 41** modes | built-in + imported | 1 hazard prompt + professional-only fuse/element/door/motor ids; 0 `stop` SafeChecks (7 observational checks, `low`/`caution`) |
-| Washer | `washer-core` | 0.2.4 | **PRIMARY** | 6 | 12 | 10 easy templates; gated on **9 / 9** modes | **8** steps (door, coin trap, standpipe, hose run, taps, screens, tap drip, power/lock) on **8 / 9** modes (spin is interview-only) | 41 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
-| Dishwasher | `dishwasher-core` | 0.2.4 | **PRIMARY** | 7 | 9 | 6 easy templates; gated on **6 / 6** modes | **6** steps (tub filter → door → high-loop/hose/knockout → supply/air-gap → spray arms → door-seal leak) on **6 / 6** modes | 28 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
+| Washer | `washer-core` | 0.2.4 | **PRIMARY** | 6 | 12 | 12 easy templates; gated on **11 / 12** modes (drive fault is technician-only) | **11** steps (door, coin trap, standpipe, hose run, taps, screens, tap drip, power/lock, load, spin setting, suds) on **11 / 12** modes | 51 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
+| Dishwasher | `dishwasher-core` | 0.2.4 | **PRIMARY** | 7 | 9 | 8 easy templates; gated on **8 / 9** modes (control/door switch is technician-only) | **7** steps (tub filter → door → high-loop/hose/knockout → supply/air-gap → spray arms → door-seal leak → power/lock) on **7 / 9** modes | 40 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
 | Fridge | `fridge-core` | 1.0.1 | **PRIMARY** | 8 | 9 | 9 easy templates; gated on **9 / 9** modes | **4** steps (temps → gasket → vents → coils) on **4 / 9** modes | 42 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
 
 Shared (not a package): `lib/helpers/safety_stop.dart` — evidence substring rules for gas, live electrical language, and fire/smoke. Catalog: `lib/helpers/knowledge_package_catalog.dart`. Close-path lookup: `lib/helpers/dryer_close_path.dart` (`closePathForFailureMode`). Seed: `lib/services/knowledge_package_repository.dart`.
@@ -93,7 +93,7 @@ This package is the **quality-bar reference**: easy non-invasive checks before t
 |---|---|
 | Won't drain | Clogged drain filter or pump trap; kinked or clogged drain hose |
 | Won't fill | Closed taps or kinked inlet hose; packed inlet-hose screens |
-| Won't spin | Unbalanced load (water still in the drum can raise the drain-filter path via a follow-up look) |
+| Won't spin | Unbalanced load (water still in the drum raises the drain-filter and drain-hose paths); spin set off or low; too many suds; drive not turning (technician) |
 | Leaks | Loose inlet hose at the tap; drain hose not seated in the standpipe |
 | Won't start | Door not fully latched; no power, breaker off, or control lock |
 | Door won't close | Door not fully latched |
@@ -101,11 +101,11 @@ This package is the **quality-bar reference**: easy non-invasive checks before t
 | Field | Count | Notes |
 |---|---:|---|
 | Symptoms | 6 | `wont-drain`, `wont-fill`, `wont-spin`, `leaks`, `wont-start`, `door-wont-close` |
-| Failure modes | 9 | Filter, drain hose, taps/kink, inlet screens, unbalanced load, loose inlet, standpipe seating, door latch, power/lock |
-| Evidence templates | 12 | 1 complaint + 10 observations + `hazard-observation` |
-| Easy-check coverage | 10 templates / 9 modes | Drain: door click → filter look → hose look. Fill: taps then hose-end screens. Spin: load (then water in drum). Leak: tap coupling then standpipe. Start: door then power/lock. Gate: `washerEasyChecksBeforeRepairModeIds`. |
-| Inspect coverage | 8 steps / 8 modes | Package order: door click → coin-trap → standpipe → hose run → taps/inlet → screens → tap drip → power/lock. On drain (door + filter; hose leader adds hose run), standpipe leak, door latch, fill taps/screens, loose inlet, no-power. **Won't spin / unbalanced load:** interview only. |
-| Guidance steps | 41 | Close path on every mode (9 / 9). Door-latch path does not walk the drain filter. |
+| Failure modes | 12 | Filter, drain hose, taps/kink, inlet screens, unbalanced load, loose inlet, standpipe seating, door latch, power/lock, spin setting off, excess suds, drive not turning (technician) |
+| Evidence templates | 15 | 1 complaint + 13 observations + `hazard-observation` |
+| Easy-check coverage | 12 templates / 11 modes | Drain: door click → filter look → hose look. Fill: taps then hose-end screens. Spin: water in drum → load → spin setting → suds. Leak: tap coupling then standpipe. Start: door then power/lock. Gate: `washerEasyChecksBeforeRepairModeIds`. |
+| Inspect coverage | 11 steps / 11 modes | Package order: door click → coin-trap → standpipe → hose run → taps/inlet → screens → tap drip → power/lock → load → spin setting → suds. On drain (door + filter; hose leader adds hose run), standpipe leak, door latch, fill taps/screens, loose inlet, no-power, and won't spin (load, spin setting, suds; added in 0.2.4). Drive not turning: technician hand-off, no inspect. |
+| Guidance steps | 51 | Close path on every mode (12 / 12). Door-latch path does not walk the drain filter. |
 | SafeChecks | 4 | `washer-unplug-first` (`beginner`); 3 `stop`: `washer-no-sealed-system`, `washer-no-live-electrical`, `washer-no-gas` |
 | Safety stops | 3 + 1 | Those 3 `stop` rows plus `hazard-observation`. No Primary-id hard-stops. |
 
@@ -114,7 +114,7 @@ Show me where uses washer front/rear diagrams with **typical location — yours 
 **File paths**
 
 - `lib/knowledge_factory/washer_mvp_v01.dart`
-- `lib/knowledge_factory/washer_inspect_steps.dart` — door, coin-trap, standpipe, hose run, taps, screens, tap drip, power/lock
+- `lib/knowledge_factory/washer_inspect_steps.dart` — door, coin-trap, standpipe, hose run, taps, screens, tap drip, power/lock, load, spin setting, suds
 - `lib/helpers/dryer_close_path.dart` — `_washerClosePaths`
 - `lib/helpers/washer_easy_checks.dart` — path-specific easy-first gate (presentation)
 - `lib/knowledge_factory/failure_mode_authoring_registry.dart` — prevention, misdiagnoses, tools, path-only parts
@@ -136,16 +136,17 @@ Show me where uses washer front/rear diagrams with **typical location — yours 
 | Won't fill | Closed supply or air-gap blockage |
 | Poor clean | Clogged spray arms or dirty filter; clogged tub filter |
 | Leaks | Door seal drip or loose visible connection |
-| Won't start / Door won't close | Door not fully latched |
+| Won't start | Door not fully latched; no power, breaker off, or control lock; delay or start sequence; control or door switch (technician) |
+| Door won't close | Door not fully latched |
 
 | Field | Count | Notes |
 |---|---:|---|
 | Symptoms | 7 | `standing-water`, `wont-drain`, `wont-fill`, `poor-clean`, `leaks`, `wont-start`, `door-wont-close` |
-| Failure modes | 6 | Tub filter, drain path, closed supply/air gap, spray arms, door-seal leak, door latch |
-| Evidence templates | 8 | 1 complaint + 6 easy-checks + `hazard-observation` |
-| Easy-check coverage | 6 templates / 6 modes | Look at door, filter, hose, supply, spray, or seal before rinse / pull-out / disconnect. Gate: `dishwasherEasyChecksBeforeRepairModeIds`. |
-| Inspect coverage | 6 steps / 6 modes | Package order: `inspect-dishwasher-filter` → `inspect-dishwasher-door-click` → `inspect-dishwasher-drain-hose` (high-loop / air-gap / leftover disposal knockout, look only) → supply/air-gap → spray-arm holes → door-seal/sink hose. Drain modes: first three. Door-not-latched: door only. Fill: supply. Poor clean: filter then spray. Leak: gasket/hose look. |
-| Guidance steps | 28 | Close path on every mode (6 / 6) |
+| Failure modes | 9 | Tub filter, drain path, closed supply/air gap, spray arms, door-seal leak, door latch, power/lock, delay or start sequence, control or door switch (technician) |
+| Evidence templates | 10 | 1 complaint + 8 observations + `hazard-observation` |
+| Easy-check coverage | 8 templates / 8 modes | Look at door, filter, hose, supply, spray, or seal before rinse / pull-out / disconnect. Gate: `dishwasherEasyChecksBeforeRepairModeIds`. |
+| Inspect coverage | 7 steps / 7 modes | Package order: `inspect-dishwasher-filter` → `inspect-dishwasher-door-click` → `inspect-dishwasher-drain-hose` (high-loop / air-gap / leftover disposal knockout, look only) → supply/air-gap → spray-arm holes → door-seal/sink hose → power/lock (added in 0.2.4). Drain modes: first three. Door-not-latched: door only. Fill: supply. Poor clean: filter then spray. Leak: gasket/hose look. No power or lock: power/lock look. Delay/start sequence and the technician mode have no inspect. |
+| Guidance steps | 40 | Close path on every mode (9 / 9) |
 | SafeChecks | 4 | `dishwasher-unplug-first` (`beginner`); 3 `stop`: `dishwasher-no-sealed-pump`, `dishwasher-no-live-electrical`, `dishwasher-no-gas-or-sealed` |
 | Safety stops | 3 + 1 | Those 3 `stop` rows plus `hazard-observation`. No Primary-id hard-stops. |
 
@@ -154,7 +155,7 @@ Show me where uses tub/sink diagrams with **typical location — yours may vary.
 **File paths**
 
 - `lib/knowledge_factory/dishwasher_mvp_v01.dart`
-- `lib/knowledge_factory/dishwasher_inspect_steps.dart` — filter / door / hose / supply / spray / leak inspect
+- `lib/knowledge_factory/dishwasher_inspect_steps.dart` — filter / door / hose / supply / spray / leak / power-lock inspect
 - `lib/helpers/dryer_close_path.dart` — `_dishwasherClosePaths`
 - `lib/helpers/dishwasher_easy_checks.dart` — easy-first invasive gate (presentation)
 - `lib/knowledge_factory/failure_mode_authoring_registry.dart`

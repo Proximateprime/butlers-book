@@ -95,7 +95,7 @@ Can't see → `Not sure`. Already checked → `Already checked`.
 
 ### Washer (`lib/knowledge_factory/washer_inspect_steps.dart`)
 
-Package order: door latch → drain filter / coin trap → standpipe seating → hose run → taps/inlet → screens → tap drip → power/lock.
+Package order: door latch → drain filter / coin trap → standpipe seating → hose run → taps/inlet → screens → tap drip → power/lock → load → spin setting → suds.
 
 | Failure mode | Chain (package order) |
 |---|---|
@@ -107,7 +107,10 @@ Package order: door latch → drain filter / coin trap → standpipe seating →
 | `clogged-washer-inlet-screens` | taps/inlet, screens |
 | `loose-inlet-hose` | tap drip |
 | `washer-no-power-or-control-lock` | power/lock |
-| `unbalanced-washer-load` | (none — interview) |
+| `unbalanced-washer-load` | load (added in 0.2.4) |
+| `washer-spin-setting-off` | spin setting |
+| `washer-excess-suds` | suds |
+| `washer-drive-not-turning-professional-only` | (none — technician) |
 
 | Step id | Template | Matches / OK | Doesn't match |
 |---|---|---|---|
@@ -119,12 +122,15 @@ Package order: door latch → drain filter / coin trap → standpipe seating →
 | `inspect-washer-inlet-screens` | `washer-inlet-screens-look` | No | Yes |
 | `inspect-washer-leak-tap` | `washer-leak-at-tap` | Not leaking | Yes |
 | `inspect-washer-power-lock` | `washer-power-or-lock` | Yes — looks powered | No — unplugged, off, or locked |
+| `inspect-washer-load-balance` | `washer-load-bunched` | No | Yes |
+| `inspect-washer-spin-setting` | `washer-spin-setting` | Normal spin is selected | Spin is off or set to the lowest |
+| `inspect-washer-suds` | `washer-suds-visible` | No suds | Yes, lots of suds |
 
 Drain-filter inspect **Matches / OK** stores **No** (trap looks clear); **Doesn't match** stores **Yes** (packed). Standpipe / hose-look **Matches / OK** stores **No** (hose is seated / not stuffed). Can't see → `Not sure`.
 
 ### Dishwasher (`lib/knowledge_factory/dishwasher_inspect_steps.dart`)
 
-Package order: tub filter/sump → door latch → drain hose / high-loop / air-gap / leftover disposal knockout → supply/air-gap → spray-arm holes → door-seal / visible sink hose.
+Package order: tub filter/sump → door latch → drain hose / high-loop / air-gap / leftover disposal knockout → supply/air-gap → spray-arm holes → door-seal / visible sink hose → power/lock.
 
 | Failure mode | Chain |
 |---|---|
@@ -134,6 +140,9 @@ Package order: tub filter/sump → door latch → drain hose / high-loop / air-g
 | `closed-dishwasher-supply-or-air-gap` | supply |
 | `clogged-dishwasher-spray-arms` | filter, spray |
 | `dishwasher-door-seal-or-loose-connection` | leak (gasket / visible hose) |
+| `dishwasher-no-power-or-control-lock` | power/lock (added in 0.2.4) |
+| `dishwasher-delay-or-start-sequence` | (none — interview) |
+| `dishwasher-control-or-door-switch-professional-only` | (none — technician) |
 
 | Step id | Template | Matches / OK | Doesn't match |
 |---|---|---|---|
@@ -143,6 +152,7 @@ Package order: tub filter/sump → door latch → drain hose / high-loop / air-g
 | `inspect-dishwasher-supply` | `dishwasher-supply-open` | Yes | No |
 | `inspect-dishwasher-spray` | `dishwasher-spray-holes` | No | Yes |
 | `inspect-dishwasher-leak` | `dishwasher-door-seal-leak` | Not leaking | Door seal |
+| `inspect-dishwasher-power-lock` | `dishwasher-power-or-lock` | Yes — looks powered | No — unplugged, off, or locked |
 
 Can't see → `Not sure`. High-loop is copy on the hose step, not a second inspect row (same template would collapse the chain). Manual paths: [`DW_PATHS.md`](DW_PATHS.md).
 

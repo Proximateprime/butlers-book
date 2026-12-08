@@ -113,9 +113,9 @@ No new modes authored. Findings:
 | Dryer `thermal-fuse-open`, `heating-element-failed`, `door-switch-failure` | Terminal is a handoff, but **parts showed a DIY price first** | **P0 fix** (B1) |
 | Dryer | `worn-drum-rollers` / `idler-pulley-wear` say "typically a technician job" but are not `isProHandoffGuidanceStep`, so they keep **I did this** | Left as-is: those paths *are* DIY-completable for a confident user; the copy is a caution, not a stop |
 | Dryer | No beginner meter steps anywhere; `forbidden_guidance` strips multimeter / ohm / continuity | None |
-| Washer | Won't-spin (`unbalanced-washer-load`) has **no** inspect chain | Correct — the app never promises one. Steps are honest ("Do not open a sealed transmission or test live electrical parts"). None |
+| Washer | Won't-spin (`unbalanced-washer-load`) had **no** inspect chain at this audit | Fixed in `washer-core` 0.2.4 (PR #6, 2026-12-07): load, spin-setting and suds looks; drive faults hand off to a technician |
 | Washer | Drain-filter polarity: **Matches / OK** = clear = `No` | Verified correct in `washer-core` 0.2.3. None |
-| Dishwasher | Won't-start has only the door-latch mode, no observational no-power path | Honest gap; documented in KNOWN_ISSUES. Not authored this pass |
+| Dishwasher | Won't-start had only the door-latch mode at this audit | Fixed in `dishwasher-core` 0.2.4 (PR #6, 2026-12-07): power and control-lock look (no kick panel, no meter), delay/start sequence, technician hand-off |
 | Fridge | Three `stop` SafeChecks (`fridge-no-sealed-system`, `fridge-no-live-electrical`, `fridge-no-compressor-live`); close paths never add or recover refrigerant | Verified. None |
 
 **No package version bumps** — no knowledge content changed. Only presentation of parts/cost and warning timing.
@@ -204,9 +204,9 @@ Ranking core untouched. `arParked` stays `true` and `locationVisualAidsEnabled` 
 
 ## Known issues left (honest)
 
-- Dishwasher **Won't start** still has only the door-latch path; no observational no-power look.
-- Washer **won't spin** stays interview-only (no inspect chain). Correct, but thin.
+- Dishwasher **Won't start** had only the door-latch path. (Fixed 2026-12-07: `dishwasher-core` 0.2.4 adds the power and control-lock look.)
+- Washer **won't spin** was interview-only. (Fixed 2026-12-07: `washer-core` 0.2.4 adds load, spin-setting and suds looks.)
 - Sample home still has no dishwasher or fridge, so §C and the fridge paths need a manually added appliance. (Fixed 2026-12-07: the sample home now seeds all four.)
-- P2-07 (dryer no-heat knowledge quality pass) remains **SKIPPED**.
+- P2-07 (dryer no-heat knowledge quality pass) is **PARTIAL**: `dryer-core` 1.4.3 (2026-12-07) landed the no-heat evidence edits.
 - The unused Supabase knowledge-graph cluster still compiles into the tree and keeps `supabase_flutter` in `pubspec.yaml`. Not reachable at runtime; removing it is a build-size decision.
 - `worn-drum-rollers` and `idler-pulley-wear` say "typically a technician job" but remain DIY-completable, so they keep **I did this**. Intentional, but the wording is softer than the hard pro-only paths.
