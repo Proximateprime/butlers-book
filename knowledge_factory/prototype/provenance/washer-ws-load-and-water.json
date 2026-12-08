@@ -14,9 +14,14 @@
       "sourceIds": [
         "SRC-WASHER-WS-LOAD-AND-WATER"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "SS-UK-NOSPIN",
+        "WP-TS-W10280489D",
+        "WP-TS-3968687"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +30,13 @@
       "sourceIds": [
         "SRC-WASHER-WS-LOAD-AND-WATER"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "WP-DRAINSPIN",
+        "WP-FL-NOSPIN"
+      ]
     },
     {
       "claimId": "CLM-003",
@@ -36,9 +45,13 @@
       "sourceIds": [
         "SRC-WASHER-WS-LOAD-AND-WATER"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "WP-TL-NOSPIN",
+        "WP-DRAINSPIN"
+      ]
     }
   ],
   "review": {

@@ -14,9 +14,12 @@
       "sourceIds": [
         "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "partial",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "MT-TECH"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +28,13 @@
       "sourceIds": [
         "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "needs-mark",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "MT-TECH"
+      ],
+      "contradiction": "\"Dryers that have poor ventilation and exhibit higher than normal venting back-pressure, can begin cycling the heater with the high temperature thermostat rather than the Operating Thermostat.\" (Maytag 7.4 cu ft Commercial Grade Residential Dryer Technical Manual W11663478 Rev A (Whirlpool Corp.), p. 3-9, note)"
     }
   ],
   "review": {

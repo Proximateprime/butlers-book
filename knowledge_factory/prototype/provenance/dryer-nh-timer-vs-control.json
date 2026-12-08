@@ -14,9 +14,14 @@
       "sourceIds": [
         "SRC-DRYER-NH-TIMER-VS-CONTROL"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "partial",
       "confidenceAuthor": "high",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "MT-TECH-W11576955",
+        "WP-TS-W10198668B",
+        "WP-TS-W10238794B"
+      ]
     },
     {
       "claimId": "CLM-002",
@@ -25,9 +30,12 @@
       "sourceIds": [
         "SRC-DRYER-NH-TIMER-VS-CONTROL"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "partial",
       "confidenceAuthor": "medium",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": [
+        "MT-MD24"
+      ]
     },
     {
       "claimId": "CLM-003",
@@ -36,9 +44,10 @@
       "sourceIds": [
         "SRC-DRYER-NH-TIMER-VS-CONTROL"
       ],
-      "sourceStatus": "not_yet_retrieved",
+      "sourceStatus": "no_source_found",
       "confidenceAuthor": "low",
-      "safetyRelevant": false
+      "safetyRelevant": false,
+      "sourceRows": []
     }
   ],
   "review": {
