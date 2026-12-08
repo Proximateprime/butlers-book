@@ -36,7 +36,7 @@ Inventories: [`qa/PHASE1_INVENTORY.md`](qa/PHASE1_INVENTORY.md), [`qa/PACKAGE_IN
 | Package discipline | Human release checklist + scenario JSON. Validator does not publish. |
 | Knowledge Factory | Folder on disk, not in the app (see below). |
 
-**Not in MVP even though tickets existed:** P2-07 dryer no-heat knowledge quality pass (**SKIPPED**). Home rename/delete. (Dishwasher / fridge in the sample home landed 2026-12-07.) Store IAP. Won’t-spin washer inspect. Dishwasher observational no-power path.
+**Not in MVP even though tickets existed:** Store IAP. (Landed 2026-12-07: home rename/delete; dishwasher / fridge in the sample home; won’t-spin washer inspect in `washer-core` 0.2.4; dishwasher observational no-power look in `dishwasher-core` 0.2.4; a dryer no-heat evidence pass in `dryer-core` 1.4.3, so P2-07 is **PARTIAL**, not skipped.)
 
 ### Knowledge packages (bundled seeds)
 
@@ -121,7 +121,7 @@ Walk [`qa/TESTER_BRIEF_PHASE2.md`](qa/TESTER_BRIEF_PHASE2.md): [`qa/REGRESSION_P
 5. **Local:** Airplane / simulate-offline still shows guides. Export inventory lists model/serial without a login. **Household Pro (debug)** off does not hide stops.
 6. **Automation:** `flutter test test/regression_binder_v1_test.dart` and `flutter test` green on the same commit as the APK.
 
-**Does not block validation (known MVP limits):** no iOS; Chrome share sheet vs file; parts copy says estimates only; no push; P2-07 not done; debug entitlement is not a store.
+**Does not block validation (known MVP limits):** no iOS; Chrome share sheet vs file; parts copy says estimates only; no push; P2-07 only partly done (`dryer-core` 1.4.3); debug entitlement is not a store.
 
 **Fail (blocks Phase 3):** crash on reset; ranking rewrite or LLM diagnosis in the session path; AR/CV enabled without a curated raster; runtime web research; paywalled safety copy; auto-merge of Knowledge Factory candidates into packages.
 

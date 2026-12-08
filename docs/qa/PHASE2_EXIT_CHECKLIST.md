@@ -8,7 +8,7 @@ Candidate **2026-08-22**. App **0.1.0+1**. APK: [`BUILD_NOTES_PHASE2.md`](BUILD_
 | **PARTIAL** | Shipped with an honest gap (stub, docs-only, or DoD not fully met). |
 | **SKIPPED** | Not in this candidate. |
 
-**Overall: PARTIAL.** Core retention tickets landed. P2-07 (dryer no-heat quality pass) was not done. Sample home still has no dishwasher/fridge. Store billing is a debug toggle. Home rename/delete landed 2026-12-07. No Phase 3.
+**Overall: PARTIAL.** Core retention tickets landed. P2-07 (dryer no-heat quality pass) is PARTIAL: a no-heat evidence pass landed in `dryer-core` 1.4.3 (2026-12-07). Sample home now has all four appliances (2026-12-07). Store billing is a debug toggle. Home rename/delete landed 2026-12-07. No Phase 3.
 
 Frozen product definition: [`docs/MVP_DEFINITION.md`](../MVP_DEFINITION.md).
 
@@ -24,9 +24,9 @@ Frozen product definition: [`docs/MVP_DEFINITION.md`](../MVP_DEFINITION.md).
 | P2-04 | Confidence display | **DONE** | Standing phrases, no `%`. Hidden on early questions |
 | P2-05 | Package release checklist | **DONE** | Authoring gate. Does not auto-publish |
 | P2-06 | Regression scenarios as data | **DONE** | [`scenarios/README.md`](scenarios/README.md) |
-| P2-07 | Dryer no-heat knowledge quality pass | **SKIPPED** | Not implemented this cycle |
+| P2-07 | Dryer no-heat knowledge quality pass | **PARTIAL** | `dryer-core` **1.4.3** (PR #6, 2026-12-07): thermal-reset supports high-limit, electronic controls exclude timer, new power-event question. Not authored: low-confidence relay exclude and two display-only family merges |
 | P2-08 | Knowledge Factory prototype | **PARTIAL** | Authoring-only under `knowledge_factory/prototype/`. Not in the app runtime |
-| P2-09 | Washer / DW second pass | **DONE** | `washer-core` / `dishwasher-core` **0.2.3**. Won’t-spin inspect and DW no-power look still out |
+| P2-09 | Washer / DW second pass | **DONE** | `washer-core` / `dishwasher-core` **0.2.3**. Won’t-spin inspect and DW no-power look followed in **0.2.4** (PR #6, 2026-12-07) |
 | P2-10 | Light household members | **DONE** | People in a home; homes still isolate. Rename/delete home from Profiles (2026-12-07). No roles |
 | P2-11 | Pattern hints | **DONE** | N=2, vent / drain-filter / coils. Sample home must not hint. [`REGRESSION_PHASE2.md`](REGRESSION_PHASE2.md) §K |
 | P2-12 | Repair readiness vs inventory | **DONE** | **In your tools** / **Not in your tools**. [`REGRESSION_PHASE2.md`](REGRESSION_PHASE2.md) §J |

@@ -85,7 +85,7 @@ Pass: spray look is in-tub text, not AR; standing water is still §A, not a moto
 
 ## D. Door / latch (won't start or door won't close)
 
-**Discriminators:** door/lid not clicked (Phase 1 does **not** add a live-electrical no-power encyclopedia mode).
+**Discriminators:** door/lid not clicked (Phase 1 does **not** add a live-electrical no-power encyclopedia mode; the look-only power and lock check is in D2).
 
 1. **Won't start** or **Door won't close**. Door click **No** → latch leader.
 2. Inspect if unrecorded: **Check that the door latches** only.
