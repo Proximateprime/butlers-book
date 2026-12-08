@@ -43,10 +43,13 @@
       "sourceIds": [
         "SRC-DW-WST-POWER-OR-LOCK"
       ],
-      "sourceStatus": "no_source_found",
+      "sourceStatus": "partial",
       "confidenceAuthor": "high",
       "safetyRelevant": true,
-      "sourceRows": []
+      "sourceRows": [
+        "GE-DWFUSE",
+        "GE-TRIPS"
+      ]
     },
     {
       "claimId": "CLM-004",

@@ -14,10 +14,12 @@
       "sourceIds": [
         "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
       ],
-      "sourceStatus": "no_source_found",
+      "sourceStatus": "partial",
       "confidenceAuthor": "medium",
       "safetyRelevant": false,
-      "sourceRows": []
+      "sourceRows": [
+        "MT-TECH"
+      ]
     },
     {
       "claimId": "CLM-002",

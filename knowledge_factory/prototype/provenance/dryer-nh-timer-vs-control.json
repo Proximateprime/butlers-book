@@ -14,10 +14,14 @@
       "sourceIds": [
         "SRC-DRYER-NH-TIMER-VS-CONTROL"
       ],
-      "sourceStatus": "no_source_found",
+      "sourceStatus": "partial",
       "confidenceAuthor": "high",
       "safetyRelevant": false,
-      "sourceRows": []
+      "sourceRows": [
+        "MT-TECH-W11576955",
+        "WP-TS-W10198668B",
+        "WP-TS-W10238794B"
+      ]
     },
     {
       "claimId": "CLM-002",

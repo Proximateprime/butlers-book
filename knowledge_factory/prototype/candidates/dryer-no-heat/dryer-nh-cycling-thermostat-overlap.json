@@ -95,7 +95,8 @@
     "proposed": {
       "pathDecision": "Merge the two into one user-facing family, 'heat comes on weakly or cuts out'. Both need a technician to confirm, and no look splits them. If they stay separate, the 'failed' mode should say 'heat comes and goes' and 'stuck-open' should say 'barely warm all cycle'."
     },
-    "reviewNote": "Housekeeping. Smaller than the other three; fine to defer."
+    "reviewNote": "Housekeeping. Smaller than the other three; fine to defer.",
+    "deferralReason": "Stays deferred (Jarvis, 2026-12-08). A manufacturer source disagrees with CLM-002: Maytag Technical Manual W11663478 Rev A, p. 3-9: \"Dryers that have poor ventilation and exhibit higher than normal venting back-pressure, can begin cycling the heater with the high temperature thermostat rather than the Operating Thermostat.\" Not shipped, so no app step rests on it."
   },
   "provenanceRef": "provenance/dryer-nh-cycling-thermostat-overlap.json",
   "intakeRef": "intake/sources_2026-12.csv",

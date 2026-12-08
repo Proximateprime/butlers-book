@@ -14,10 +14,14 @@
       "sourceIds": [
         "SRC-WASHER-WS-LOAD-AND-WATER"
       ],
-      "sourceStatus": "no_source_found",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "high",
       "safetyRelevant": false,
-      "sourceRows": []
+      "sourceRows": [
+        "SS-UK-NOSPIN",
+        "WP-TS-W10280489D",
+        "WP-TS-3968687"
+      ]
     },
     {
       "claimId": "CLM-002",

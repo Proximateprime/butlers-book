@@ -29,10 +29,13 @@
       "sourceIds": [
         "SRC-WASHER-WS-LATCH-AND-DRIVE"
       ],
-      "sourceStatus": "no_source_found",
+      "sourceStatus": "retrieved",
       "confidenceAuthor": "medium",
       "safetyRelevant": true,
-      "sourceRows": []
+      "sourceRows": [
+        "WP-TS-W10280489D",
+        "SS-UK-NOSPIN"
+      ]
     }
   ],
   "review": {

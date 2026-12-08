@@ -58,10 +58,13 @@
       "sourceIds": [
         "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
       ],
-      "sourceStatus": "no_source_found",
+      "sourceStatus": "partial",
       "confidenceAuthor": "medium",
       "safetyRelevant": true,
-      "sourceRows": []
+      "sourceRows": [
+        "MT-TECH-W11576955",
+        "MT-TECH"
+      ]
     }
   ],
   "review": {
