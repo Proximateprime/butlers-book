@@ -1,0 +1,138 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "washer-wont-spin-kf-prototype",
+    "applianceFamily": "washer",
+    "symptomId": "wont-spin",
+    "packageIdHint": "washer-core",
+    "lesson": "Standing water is a drain path, not a spin-motor teardown. Load and setting before parts."
+  },
+  "candidate": {
+    "id": "washer-ws-latch-and-drive",
+    "title": "Won't spin: lid or door not locking vs a drive fault for a technician",
+    "competingModeIds": [
+      "washer-door-not-latched",
+      "washer-drive-not-turning-professional-only",
+      "unbalanced-washer-load"
+    ],
+    "immediateCause": "The washer won't spin unless the lid or door locks; or the motor or belt cannot turn the drum.",
+    "rootCause": "A lid or door that is not fully closing, a failed lid-lock, a worn belt or motor coupler, or a motor control fault.",
+    "contributingFactors": [
+      "Something caught in the door seal or lid hinge",
+      "Hum with no drum movement"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "washer-door-click",
+        "answer": "No",
+        "whySplits": "Latch story; PROPOSED to count for Won't spin too"
+      },
+      {
+        "templateId": "washer-spin-sound",
+        "answer": "Hum or click, drum doesn't move",
+        "whySplits": "PROPOSED: drive story, technician"
+      },
+      {
+        "templateId": "washer-spin-sound",
+        "answer": "Drum tries, then stops and tries again",
+        "whySplits": "PROPOSED: balance story"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "washer-door-click",
+        "answer": "Yes",
+        "whySplits": "Already excludes the latch"
+      },
+      {
+        "templateId": "washer-spin-sound",
+        "answer": "Drum tries, then stops and tries again",
+        "whySplits": "PROPOSED: the drive can turn the drum, so not a drive fault"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "washer-door-click",
+        "promptText": "Does the door or lid close with a firm click?",
+        "answerChoices": [
+          "Yes",
+          "No",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "washer-spin-sound",
+        "promptText": "When it should spin, what do you see and hear?",
+        "answerChoices": [
+          "Hum or click, drum doesn't move",
+          "Drum tries, then stops and tries again",
+          "Silence, then the cycle moves on",
+          "Not sure"
+        ],
+        "proposedNewTemplate": true
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Replace the motor when the lid was not fully closed.",
+      "Open the cabinet to check the belt or coupler. That is a technician step here."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-washer-door-click"
+      ],
+      "notes": "Reuse the shipped door-click look. No inspect behind panels for the drive. Camera never diagnoses."
+    },
+    "prevention": [],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": false,
+    "preferProfessionalWhenNotConfirmed": true,
+    "proposed": {
+      "complaintEdit": "washer-complaint answer \"Won't spin\" also supports washer-door-not-latched and washer-drive-not-turning-professional-only.",
+      "newModes": [
+        {
+          "id": "washer-drive-not-turning-professional-only",
+          "label": "Drive or lid-lock fault (technician)",
+          "description": "The drum does not turn on spin while the washer hums or clicks: a belt, motor coupler, lid-lock or motor control fault. Do not open the cabinet; this is a technician repair.",
+          "commonality": "uncommon"
+        }
+      ],
+      "newTemplates": [
+        {
+          "id": "washer-spin-sound",
+          "promptText": "When it should spin, what do you see and hear?",
+          "answerChoices": [
+            "Hum or click, drum doesn't move",
+            "Drum tries, then stops and tries again",
+            "Silence, then the cycle moves on",
+            "Not sure"
+          ],
+          "supportByAnswer": {
+            "Hum or click, drum doesn't move": [
+              "washer-drive-not-turning-professional-only"
+            ],
+            "Drum tries, then stops and tries again": [
+              "unbalanced-washer-load"
+            ]
+          },
+          "excludeByAnswer": {
+            "Drum tries, then stops and tries again": [
+              "washer-drive-not-turning-professional-only"
+            ]
+          }
+        }
+      ],
+      "closePath": "washer-drive-not-turning-professional-only: allowResolvedWhenConfirmed false, preferProfessionalWhenNotConfirmed true."
+    },
+    "reviewNote": "Gives Won't spin an honest technician exit instead of a dead end."
+  },
+  "provenanceRef": "provenance/washer-ws-latch-and-drive.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

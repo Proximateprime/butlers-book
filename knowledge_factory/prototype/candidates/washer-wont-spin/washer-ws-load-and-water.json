@@ -1,0 +1,137 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "washer-wont-spin-kf-prototype",
+    "applianceFamily": "washer",
+    "symptomId": "wont-spin",
+    "packageIdHint": "washer-core",
+    "lesson": "Standing water is a drain path, not a spin-motor teardown. Load and setting before parts."
+  },
+  "candidate": {
+    "id": "washer-ws-load-and-water",
+    "title": "Won't spin: unbalanced load vs water left in the drum, with a text inspect",
+    "competingModeIds": [
+      "unbalanced-washer-load",
+      "clogged-washer-drain-filter",
+      "kinked-or-clogged-washer-drain-hose"
+    ],
+    "immediateCause": "The washer stops before spinning because the load is off balance, or because water did not drain.",
+    "rootCause": "One heavy item, a bunched load or a very small load; or a packed drain filter or kinked drain hose.",
+    "contributingFactors": [
+      "Single bath mat, rug or comforter",
+      "Coins or hair grips in pockets"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "washer-load-bunched",
+        "answer": "Yes",
+        "whySplits": "Balance story"
+      },
+      {
+        "templateId": "washer-water-in-drum",
+        "answer": "Yes",
+        "whySplits": "Drain story; PROPOSED to support the drain hose too"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "washer-water-in-drum",
+        "answer": "Yes",
+        "whySplits": "Already excludes the unbalanced load"
+      },
+      {
+        "templateId": "washer-water-in-drum",
+        "answer": "No",
+        "whySplits": "Already excludes the drain filter; PROPOSED to exclude the drain hose too"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "washer-water-in-drum",
+        "promptText": "Is there still a pool of water in the drum (so spin cannot start)?",
+        "answerChoices": [
+          "Yes",
+          "No",
+          "Not sure"
+        ]
+      },
+      {
+        "templateId": "washer-load-bunched",
+        "promptText": "Is the load bunched on one side of the drum?",
+        "answerChoices": [
+          "Yes",
+          "No",
+          "Not sure"
+        ]
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Call it a motor or transmission fault when water is still in the drum.",
+      "Keep restarting spin with one wet rug in the drum."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-washer-load-balance",
+        "inspect-washer-drain-filter",
+        "inspect-washer-drain-hose-config"
+      ],
+      "notes": "PROPOSED inspect-washer-load-balance is a text look into the drum, no AR and no camera diagnosis. Its LOOK FOR must match the washer-load-bunched chip. Water still in the drum hands off to the shipped drain-filter and hose looks. Camera never diagnoses."
+    },
+    "prevention": [
+      "Wash a single heavy item with a couple of towels to balance it.",
+      "Empty pockets before washing."
+    ],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": true,
+    "preferProfessionalWhenNotConfirmed": false,
+    "proposed": {
+      "packageEdits": [
+        {
+          "templateId": "washer-water-in-drum",
+          "answer": "Yes",
+          "change": "add kinked-or-clogged-washer-drain-hose to supportByAnswer",
+          "confidence": "high"
+        },
+        {
+          "templateId": "washer-water-in-drum",
+          "answer": "No",
+          "change": "add kinked-or-clogged-washer-drain-hose to excludeByAnswer",
+          "confidence": "medium"
+        }
+      ],
+      "newInspectSteps": [
+        {
+          "id": "inspect-washer-load-balance",
+          "title": "Look at how the load sits in the drum",
+          "safetyPreamble": "Wait until the drum has stopped and the door or lid unlocks on its own. Do not force the lock. Do not open any panel.",
+          "lookFor": "The load is spread around the drum, with no single heavy item (bath mat, rug, comforter) and no tight bundle on one side.",
+          "okMeans": "The load looks spread out and mixed.",
+          "notOkMeans": "The load is bunched on one side, or one heavy item is alone in the drum.",
+          "evidenceTemplateId": "washer-load-bunched",
+          "evidenceAnswerByChip": {
+            "matchesOk": "No",
+            "doesntMatch": "Yes",
+            "cantSee": "Not sure"
+          },
+          "failureModeIds": [
+            "unbalanced-washer-load"
+          ],
+          "cameraMode": "viewOnly",
+          "beginnerSafe": true,
+          "noLiveElectrical": true
+        }
+      ]
+    },
+    "reviewNote": "This is the missing won't-spin inspect. The shipped app explains the gap as 'in-drum look'; a text look needs no AR."
+  },
+  "provenanceRef": "provenance/washer-ws-load-and-water.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

@@ -1,6 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../helpers/location_visual_aids.dart';
+import '../visuals/appliance_diagrams.dart';
+import '../visuals/repair_visual_card.dart';
+
 import '../helpers/dryer_energy_source.dart';
 import '../helpers/add_appliance_scan_copy.dart';
 import '../helpers/degraded_mode.dart';
@@ -339,6 +343,23 @@ class _ApplianceDetailScreenState extends State<ApplianceDetailScreen> {
                     onPressed: _startOrResumeRepair,
                   ),
                 ),
+                if (repairVisualsEnabled &&
+                    applianceDiagramsForCategory(appliance.category)
+                        .isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  ExpansionTile(
+                    key: const Key('appliance-diagrams-tile'),
+                    tilePadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.view_in_ar_outlined),
+                    title: const Text('See how it comes apart'),
+                    subtitle: const Text(
+                      'Diagrams, exploded views and the AR camera',
+                    ),
+                    children: [
+                      ApplianceDiagramGallery(category: appliance.category),
+                    ],
+                  ),
+                ],
                 if (patternHint != null) ...[
                   const SizedBox(height: 16),
                   PatternHintCard(

@@ -1,0 +1,72 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dryer-nh-overheat-part-open",
+  "experimentId": "dryer-no-heat-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "An open thermal fuse is a one-shot part; it does not close again after cooling.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "A high-limit thermostat that tripped from heat can close again once it cools.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-003",
+      "statement": "Restricted exhaust is a common reason either safety part opens.",
+      "claimType": "root_cause",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-004",
+      "statement": "No look-only observation reliably splits a failed-open high-limit from an open fuse.",
+      "claimType": "limit",
+      "sourceIds": [
+        "SRC-DRYER-NH-OVERHEAT-PART-OPEN"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": true
+    }
+  ],
+  "review": {
+    "reviewer": "Mark (owner), in chat",
+    "reviewedAtIso": "2026-12-07",
+    "decision": "approve_for_manual_authoring",
+    "decisionNotes": "Owner approved the repair guides in chat on 2026-12-07 (\"go ahead\"). Authored into dryer-core 1.4.3 / washer-core 0.2.4 / dishwasher-core 0.2.4. The thermal fuse + high-limit display merge (presentation only) was not authored.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

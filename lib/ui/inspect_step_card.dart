@@ -7,8 +7,11 @@ import '../helpers/degraded_mode.dart';
 import '../helpers/evidence_prompt_match.dart';
 import '../helpers/forbidden_guidance.dart';
 import '../helpers/inspect_steps.dart';
+import '../helpers/location_visual_aids.dart';
 import '../helpers/user_facing_error.dart';
 import '../helpers/why_ask_this.dart';
+import '../visuals/repair_visual_card.dart';
+import '../visuals/repair_visual_map.dart';
 import 'error_banner.dart';
 import 'household_how_to_text.dart';
 import 'why_ask_this_tile.dart';
@@ -231,6 +234,15 @@ class _InspectStepCardState extends State<InspectStepCard> {
               expertMode: widget.expertMode,
               style: textTheme.bodyLarge,
             ),
+            if (repairVisualsEnabled &&
+                repairVisualForInspectStep(_step) != null) ...[
+              const SizedBox(height: 10),
+              RepairVisualCard(
+                key: Key('inspect-repair-visual-${_step.id}'),
+                visual: repairVisualForInspectStep(_step)!,
+                canvasHeight: 220,
+              ),
+            ],
             WhyAskThisTile(
               body: visibleHouseholdHowTo(
                 widget.whyAskBody ??

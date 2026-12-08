@@ -1,0 +1,61 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dw-wst-panel-state",
+  "experimentId": "dishwasher-wont-start-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "Many dishwashers have a Delay Start that shows a countdown or a delay light.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DW-WST-PANEL-STATE"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "Many top-control dishwashers need the door closed within a few seconds of pressing Start.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-DW-WST-PANEL-STATE"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-003",
+      "statement": "A lit panel with a latched door and no delay that still won't start is a technician job.",
+      "claimType": "safety",
+      "sourceIds": [
+        "SRC-DW-WST-PANEL-STATE"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": true
+    }
+  ],
+  "review": {
+    "reviewer": "Mark (owner), in chat",
+    "reviewedAtIso": "2026-12-07",
+    "decision": "approve_for_manual_authoring",
+    "decisionNotes": "Owner approved the repair guides in chat on 2026-12-07 (\"go ahead\"). Authored into dryer-core 1.4.3 / washer-core 0.2.4 / dishwasher-core 0.2.4.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

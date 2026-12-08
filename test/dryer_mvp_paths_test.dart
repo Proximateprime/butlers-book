@@ -460,7 +460,7 @@ void main() {
   });
 
   test('package version pins the guided MVP knowledge set', () {
-    expect(package.version, '1.4.2');
+    expect(package.version, '1.4.3');
     expect(package.evidenceTemplates.length, greaterThanOrEqualTo(30));
     expect(package.failureModes, hasLength(41));
     expect(

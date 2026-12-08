@@ -1,0 +1,50 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "dryer-nh-cycling-thermostat-overlap",
+  "experimentId": "dryer-no-heat-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "No look-only observation splits a stuck-open cycling thermostat from a failed one.",
+      "claimType": "limit",
+      "sourceIds": [
+        "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "Restricted airflow can make a working cycling thermostat switch heat off early.",
+      "claimType": "root_cause",
+      "sourceIds": [
+        "SRC-DRYER-NH-CYCLING-THERMOSTAT-OVERLAP"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "medium",
+      "safetyRelevant": false
+    }
+  ],
+  "review": {
+    "reviewer": "Mark (owner), in chat",
+    "reviewedAtIso": "2026-12-07",
+    "decision": "approve_for_manual_authoring",
+    "decisionNotes": "Owner approved the repair guides in chat on 2026-12-07 (\"go ahead\"). Authored into dryer-core 1.4.3 / washer-core 0.2.4 / dishwasher-core 0.2.4. Presentation-only family merge deferred; no package change.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}

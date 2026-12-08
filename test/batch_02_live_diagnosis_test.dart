@@ -34,7 +34,7 @@ void main() {
 
   group('Batch 02 live diagnosis', () {
     test('package ships 41 modes including Batch 02 slugs', () {
-      expect(package.version, '1.4.2');
+      expect(package.version, '1.4.3');
       expect(package.failureModes, hasLength(41));
       expect(
         package.failureModes.map((m) => m.id),

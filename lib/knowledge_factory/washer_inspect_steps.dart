@@ -312,8 +312,95 @@ const InspectStep washerPowerLockInspectStep = InspectStep(
   noLiveElectrical: true,
 );
 
+/// Won't-spin: how the load sits — wait for the drum to stop, never force it.
+const InspectStep washerLoadBalanceInspectStep = InspectStep(
+  id: 'inspect-washer-load-balance',
+  title: 'Look at how the load sits in the drum',
+  safetyPreamble:
+      'Wait until the drum has stopped and the door or lid unlocks on its own. '
+      'Do not force the lock. Do not open any panel.',
+  lookFor:
+      'The load is spread around the drum, with no single heavy item (bath '
+      'mat, rug, comforter) and no tight bundle on one side.',
+  okMeans: 'The load looks spread out and mixed.',
+  notOkMeans:
+      'The load is bunched on one side, or one heavy item is alone in the drum.',
+  diagramAsset: 'diagram:washer-front',
+  cameraMode: InspectCameraMode.viewOnly,
+  appliesTo: 'washer',
+  evidenceTemplateId: 'washer-load-bunched',
+  relatedEasyCheckTemplateId: 'washer-load-bunched',
+  failureModeIds: ['unbalanced-washer-load'],
+  evidenceAnswerByChip: {
+    inspectMatchesOkChip: 'No',
+    inspectDoesntMatchChip: 'Yes',
+    inspectCantSeeChip: 'Not sure',
+    alreadyCheckedEasyCheckAnswer: alreadyCheckedEasyCheckAnswer,
+  },
+  beginnerSafe: true,
+  noLiveElectrical: true,
+);
+
+/// Won't-spin: the console spin option — look only.
+const InspectStep washerSpinSettingInspectStep = InspectStep(
+  id: 'inspect-washer-spin-setting',
+  title: 'Look at the spin setting',
+  safetyPreamble:
+      'Look at the console only. Do not open the control panel. No live '
+      'electrical testing.',
+  lookFor:
+      'The spin option shows a normal speed, not No Spin, Drain Only or Rinse '
+      'Hold.',
+  okMeans: 'A normal spin speed is selected.',
+  notOkMeans:
+      'Spin is set to No Spin, Drain Only, Rinse Hold, or the lowest speed.',
+  diagramAsset: 'diagram:washer-front',
+  cameraMode: InspectCameraMode.viewOnly,
+  appliesTo: 'washer',
+  evidenceTemplateId: 'washer-spin-setting',
+  relatedEasyCheckTemplateId: 'washer-spin-setting',
+  failureModeIds: ['washer-spin-setting-off'],
+  evidenceAnswerByChip: {
+    inspectMatchesOkChip: 'Normal spin is selected',
+    inspectDoesntMatchChip: 'Spin is off or set to the lowest',
+    inspectCantSeeChip: 'Not sure',
+    alreadyCheckedEasyCheckAnswer: alreadyCheckedEasyCheckAnswer,
+  },
+  beginnerSafe: true,
+  noLiveElectrical: true,
+);
+
+/// Won't-spin: leftover suds in the drum — look only.
+const InspectStep washerSudsInspectStep = InspectStep(
+  id: 'inspect-washer-suds',
+  title: 'Look for leftover suds',
+  safetyPreamble:
+      'Wait until the drum has stopped and the door or lid unlocks on its own. '
+      'Do not force the lock. Do not open any panel.',
+  lookFor:
+      'No thick suds sit in the drum or on the door glass after the cycle '
+      'stops.',
+  okMeans: 'No thick suds are left in the drum.',
+  notOkMeans: 'Thick suds fill the drum or cover the door glass.',
+  diagramAsset: 'diagram:washer-front',
+  cameraMode: InspectCameraMode.viewOnly,
+  appliesTo: 'washer',
+  evidenceTemplateId: 'washer-suds-visible',
+  relatedEasyCheckTemplateId: 'washer-suds-visible',
+  failureModeIds: ['washer-excess-suds'],
+  evidenceAnswerByChip: {
+    inspectMatchesOkChip: 'No suds',
+    inspectDoesntMatchChip: 'Yes, lots of suds',
+    inspectCantSeeChip: 'Not sure',
+    alreadyCheckedEasyCheckAnswer: alreadyCheckedEasyCheckAnswer,
+  },
+  beginnerSafe: true,
+  noLiveElectrical: true,
+);
+
 /// Door/filter on won't-drain; standpipe + hose on leak setup; taps/screens on
-/// fill; tap drip on leak; power/lock on won't-start. No AR.
+/// fill; tap drip on leak; power/lock on won't-start; load, spin setting and
+/// suds on won't-spin.
 const List<InspectStep> washerPackageInspectSteps = [
   washerDoorClickInspectStep,
   washerDrainFilterInspectStep,
@@ -323,4 +410,7 @@ const List<InspectStep> washerPackageInspectSteps = [
   washerInletScreensInspectStep,
   washerLeakTapInspectStep,
   washerPowerLockInspectStep,
+  washerLoadBalanceInspectStep,
+  washerSpinSettingInspectStep,
+  washerSudsInspectStep,
 ];

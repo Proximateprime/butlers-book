@@ -1,0 +1,173 @@
+{
+  "$comment": "Authoring-time candidate only. Not loaded by the Flutter app. Do not auto-merge into lib/knowledge_factory batches.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_candidate_case",
+  "status": "needs_review",
+  "doNotAutoMerge": true,
+  "runtimeImport": false,
+  "humanApprovalRequired": true,
+  "draftedBy": "Claude (AI draft, 2026-12-07)",
+  "experiment": {
+    "id": "washer-wont-spin-kf-prototype",
+    "applianceFamily": "washer",
+    "symptomId": "wont-spin",
+    "packageIdHint": "washer-core",
+    "lesson": "Standing water is a drain path, not a spin-motor teardown. Load and setting before parts."
+  },
+  "candidate": {
+    "id": "washer-ws-setting-and-suds",
+    "title": "Won't spin because of the spin setting or leftover suds",
+    "competingModeIds": [
+      "washer-spin-setting-off",
+      "washer-excess-suds",
+      "unbalanced-washer-load"
+    ],
+    "immediateCause": "Spin is turned off on the console, or heavy suds stop the drum from spinning up.",
+    "rootCause": "A No Spin, Drain Only or Rinse Hold option left on; or too much detergent, or non-HE detergent in an HE washer.",
+    "contributingFactors": [
+      "Delicate cycles with low spin",
+      "Measuring detergent by eye"
+    ],
+    "evidenceSupports": [
+      {
+        "templateId": "washer-spin-setting",
+        "answer": "Spin is off or set to the lowest",
+        "whySplits": "PROPOSED: setting story, no parts"
+      },
+      {
+        "templateId": "washer-suds-visible",
+        "answer": "Yes, lots of suds",
+        "whySplits": "PROPOSED: suds story"
+      }
+    ],
+    "evidenceExcludes": [
+      {
+        "templateId": "washer-spin-setting",
+        "answer": "Normal spin is selected",
+        "whySplits": "PROPOSED: rules out the setting"
+      },
+      {
+        "templateId": "washer-suds-visible",
+        "answer": "No suds",
+        "whySplits": "PROPOSED: rules out suds"
+      }
+    ],
+    "firstLineQuestions": [
+      {
+        "templateId": "washer-spin-setting",
+        "promptText": "Look at the console: is spin set to No Spin, Drain Only or Rinse Hold, or at its lowest speed?",
+        "answerChoices": [
+          "Spin is off or set to the lowest",
+          "Normal spin is selected",
+          "Not sure"
+        ],
+        "proposedNewTemplate": true
+      },
+      {
+        "templateId": "washer-suds-visible",
+        "promptText": "Through the door or lid, do you see lots of suds left in the drum?",
+        "answerChoices": [
+          "Yes, lots of suds",
+          "A little foam",
+          "No suds",
+          "Not sure"
+        ],
+        "proposedNewTemplate": true
+      }
+    ],
+    "commonMisdiagnoses": [
+      "Call a technician for a spin fault when No Spin was selected.",
+      "Treat a suds lock-out as a pump failure."
+    ],
+    "inspectAlignment": {
+      "lookForTemplateIds": [
+        "inspect-washer-spin-setting",
+        "inspect-washer-suds"
+      ],
+      "notes": "Both PROPOSED inspect steps are look-only and text-only, matching the two new chips. Camera never diagnoses."
+    },
+    "prevention": [
+      "Use HE detergent in an HE washer, measured to the line on the cap."
+    ],
+    "safetyNotes": "No beginner live-electrical how-to, no meter, no jumper or bypass. No gas DIY. No sealed-system or sealed tub/pump work.",
+    "allowResolvedWhenConfirmed": true,
+    "preferProfessionalWhenNotConfirmed": false,
+    "proposed": {
+      "newModes": [
+        {
+          "id": "washer-spin-setting-off",
+          "label": "Spin turned off or set very low",
+          "description": "A No Spin, Drain Only or Rinse Hold option, or the lowest spin speed, leaves clothes wet. Not a fault.",
+          "commonality": "common"
+        },
+        {
+          "id": "washer-excess-suds",
+          "label": "Too many suds to spin",
+          "description": "Too much detergent, or non-HE detergent in an HE washer, leaves suds that can stop the spin. Run a rinse and spin with no detergent.",
+          "commonality": "uncommon"
+        }
+      ],
+      "newTemplates": [
+        {
+          "id": "washer-spin-setting",
+          "promptText": "Look at the console: is spin set to No Spin, Drain Only or Rinse Hold, or at its lowest speed?",
+          "answerChoices": [
+            "Spin is off or set to the lowest",
+            "Normal spin is selected",
+            "Not sure"
+          ],
+          "supportByAnswer": {
+            "Spin is off or set to the lowest": [
+              "washer-spin-setting-off"
+            ]
+          },
+          "excludeByAnswer": {
+            "Normal spin is selected": [
+              "washer-spin-setting-off"
+            ]
+          }
+        },
+        {
+          "id": "washer-suds-visible",
+          "promptText": "Through the door or lid, do you see lots of suds left in the drum?",
+          "answerChoices": [
+            "Yes, lots of suds",
+            "A little foam",
+            "No suds",
+            "Not sure"
+          ],
+          "supportByAnswer": {
+            "Yes, lots of suds": [
+              "washer-excess-suds"
+            ]
+          },
+          "excludeByAnswer": {
+            "No suds": [
+              "washer-excess-suds"
+            ]
+          }
+        }
+      ],
+      "complaintEdit": "washer-complaint answer \"Won't spin\" also supports washer-spin-setting-off and washer-excess-suds.",
+      "newInspectSteps": [
+        {
+          "id": "inspect-washer-spin-setting",
+          "title": "Look at the spin setting",
+          "lookFor": "The spin option shows a normal speed, not No Spin, Drain Only or Rinse Hold.",
+          "evidenceTemplateId": "washer-spin-setting"
+        },
+        {
+          "id": "inspect-washer-suds",
+          "title": "Look for leftover suds",
+          "lookFor": "No thick suds sit in the drum or on the door glass after the cycle stops.",
+          "evidenceTemplateId": "washer-suds-visible"
+        }
+      ],
+      "guidanceText": "Suds: run a Rinse and Spin with no detergent, once or twice, then use the measured amount of HE detergent next time."
+    },
+    "reviewNote": "Two new beginner-safe modes. Both end in Fixed without a part."
+  },
+  "provenanceRef": "provenance/washer-ws-setting-and-suds.json",
+  "intakeRef": "intake/sources_2026-12.csv",
+  "metricsRef": "metrics/scores_2026-12.csv"
+}

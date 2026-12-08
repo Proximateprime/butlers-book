@@ -253,13 +253,15 @@ class KnowledgePackageRepository {
       id: 'dryer-core',
       category: 'dryer',
       // Release: docs/knowledge/PACKAGE_RELEASE_CHECKLIST.md (human still signs).
-      version: '1.4.2',
+      version: '1.4.3',
       displayName: 'Dryer Knowledge Package',
       schemaVersion: '1.0',
       createdAt: DateTime.utc(2026, 7, 24),
       source:
-          'Dryer Knowledge Package V1.4.2 — Batch 01+02 plus accessible '
-          'thermal reset path (41 modes) and easy-airflow inspect steps',
+          'Dryer Knowledge Package V1.4.3 — Batch 01+02 plus accessible '
+          'thermal reset path (41 modes) and easy-airflow inspect steps; '
+          'no-heat power-event, cooled-restart and electronic-timer evidence '
+          '(owner-approved 2026-12-07)',
       status: KnowledgePackageStatus.production,
       inspectSteps: dryerPackageInspectSteps,
       failureModes: const [
@@ -583,6 +585,7 @@ class KnowledgePackageRepository {
             'motor-overheat-protector-open',
             'thermal-fuse-open',
             'heating-element-failed',
+            'high-limit-thermostat-open',
           ],
           answerChoices: const [
             'Has a reset button / I reset it',
@@ -598,6 +601,7 @@ class KnowledgePackageRepository {
             'Started again after cooling 30+ minutes': [
               'accessible-thermal-reset',
               'motor-overheat-protector-open',
+              'high-limit-thermostat-open',
             ],
             'No visible reset, still fully cold after cooling': [
               'thermal-fuse-open',
@@ -614,6 +618,28 @@ class KnowledgePackageRepository {
             'No visible reset, still fully cold after cooling': [
               'accessible-thermal-reset',
               'motor-overheat-protector-open',
+            ],
+          },
+        ),
+        EvidenceTemplate(
+          id: 'power-event-before-no-heat',
+          promptText:
+              'Did the no-heat start right after a power outage, a storm, a '
+              'breaker trip, or the dryer being moved or reconnected?',
+          expectedEvidenceType: EvidenceType.structuredAnswer,
+          relatedFailureModeIds: const [
+            'missing-leg-240v-supply',
+            'electric-supply-connection-fault',
+          ],
+          answerChoices: const [
+            'Yes, right after one of those',
+            'No, nothing like that',
+            'Not sure',
+          ],
+          supportByAnswer: const {
+            'Yes, right after one of those': [
+              'missing-leg-240v-supply',
+              'electric-supply-connection-fault',
             ],
           },
         ),

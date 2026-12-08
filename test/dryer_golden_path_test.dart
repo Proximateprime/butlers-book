@@ -239,6 +239,9 @@ void main() {
 
       expect(find.byKey(const Key('safe-guidance-card')), findsOneWidget);
       expect(find.textContaining('lint filter'), findsWidgets);
+      // The step's part is shown on the dryer diagram.
+      expect(find.byKey(const Key('guidance-repair-visual')), findsOneWidget);
+      expect(find.byKey(const Key('repair-visual-parts')), findsOneWidget);
       expect(find.textContaining('Open the heater service panel'), findsNothing);
       expect(find.byKey(const Key('guidance-did-this')), findsOneWidget);
       expect(find.textContaining('is warmth restored'), findsNothing);

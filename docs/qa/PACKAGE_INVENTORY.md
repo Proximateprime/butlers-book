@@ -15,7 +15,7 @@ Release (human sign-off; validator does not publish): [`docs/knowledge/PACKAGE_R
 
 None of the four categories is **MISSING**.
 
-**How to see versions in the app:** Settings → About (**App 0.1.1+2**) and Settings → Package manager (`dryer-core 1.4.2`, `washer-core 0.2.3`, `fridge-core 1.0.1`, `dishwasher-core 0.2.3`). Click path: [`VERSIONS.md`](VERSIONS.md).
+**How to see versions in the app:** Settings → About (**App 0.1.1+2**) and Settings → Package manager (`dryer-core 1.4.3`, `washer-core 0.2.4`, `fridge-core 1.0.1`, `dishwasher-core 0.2.4`). Click path: [`VERSIONS.md`](VERSIONS.md).
 
 **How counts were taken**
 
@@ -37,9 +37,9 @@ Dryer also ships three dedicated easy-airflow interview templates (`lint-filter-
 
 | Appliance | Package | Version | Status | Symptoms | Failure modes | Easy-check gate | Inspect coverage | Guidance steps | Safety stops |
 |---|---|---|---|---:|---:|---|---|---:|---|
-| Dryer | `dryer-core` | 1.4.2 | **COMPLETE** | 8 | 41 | 3 airflow templates; gated on **13 / 41** modes. Also 28 unique first-line questions (52 authored rows). | **3** steps (lint filter → hood → hose) on **13 / 41** modes | built-in + imported | 1 hazard prompt + professional-only fuse/element/door/motor ids; 0 `stop` SafeChecks (7 observational checks, `low`/`caution`) |
-| Washer | `washer-core` | 0.2.3 | **PRIMARY** | 6 | 9 | 10 easy templates; gated on **9 / 9** modes | **8** steps (door, coin trap, standpipe, hose run, taps, screens, tap drip, power/lock) on **8 / 9** modes (spin is interview-only) | 41 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
-| Dishwasher | `dishwasher-core` | 0.2.3 | **PRIMARY** | 7 | 6 | 6 easy templates; gated on **6 / 6** modes | **6** steps (tub filter → door → high-loop/hose/knockout → supply/air-gap → spray arms → door-seal leak) on **6 / 6** modes | 28 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
+| Dryer | `dryer-core` | 1.4.3 | **COMPLETE** | 8 | 41 | 3 airflow templates; gated on **13 / 41** modes. Also 28 unique first-line questions (52 authored rows). | **3** steps (lint filter → hood → hose) on **13 / 41** modes | built-in + imported | 1 hazard prompt + professional-only fuse/element/door/motor ids; 0 `stop` SafeChecks (7 observational checks, `low`/`caution`) |
+| Washer | `washer-core` | 0.2.4 | **PRIMARY** | 6 | 12 | 10 easy templates; gated on **9 / 9** modes | **8** steps (door, coin trap, standpipe, hose run, taps, screens, tap drip, power/lock) on **8 / 9** modes (spin is interview-only) | 41 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
+| Dishwasher | `dishwasher-core` | 0.2.4 | **PRIMARY** | 7 | 9 | 6 easy templates; gated on **6 / 6** modes | **6** steps (tub filter → door → high-loop/hose/knockout → supply/air-gap → spray arms → door-seal leak) on **6 / 6** modes | 28 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
 | Fridge | `fridge-core` | 1.0.1 | **PRIMARY** | 8 | 9 | 9 easy templates; gated on **9 / 9** modes | **4** steps (temps → gasket → vents → coils) on **4 / 9** modes | 42 | 4 SafeChecks (3 `stop` + 1 beginner unplug) + 1 hazard prompt |
 
 Shared (not a package): `lib/helpers/safety_stop.dart` — evidence substring rules for gas, live electrical language, and fire/smoke. Catalog: `lib/helpers/knowledge_package_catalog.dart`. Close-path lookup: `lib/helpers/dryer_close_path.dart` (`closePathForFailureMode`). Seed: `lib/services/knowledge_package_repository.dart`.
@@ -48,7 +48,7 @@ Shared (not a package): `lib/helpers/safety_stop.dart` — evidence substring ru
 
 ## Dryer
 
-**COMPLETE** — production `dryer-core` **1.4.2**. Core seed plus Knowledge Factory Batch 01 (20 modes) and Batch 02 (20 modes), plus **accessible-thermal-reset** (user-reachable cutoff vs panel fuse). Merge yields **41** unique failure modes. Easy-airflow inspect overlays (lint filter → outside hood → visible hose) sit on the 13 heat / long-dry / overheat / resettable-cutoff modes. Brand overlays add access notes and commonality only; they do not add modes.
+**COMPLETE** — production `dryer-core` **1.4.3**. Core seed plus Knowledge Factory Batch 01 (20 modes) and Batch 02 (20 modes), plus **accessible-thermal-reset** (user-reachable cutoff vs panel fuse). Merge yields **41** unique failure modes. Easy-airflow inspect overlays (lint filter → outside hood → visible hose) sit on the 13 heat / long-dry / overheat / resettable-cutoff modes. Brand overlays add access notes and commonality only; they do not add modes.
 
 This package is the **quality-bar reference**: easy non-invasive checks before teardown, ranked failure modes with plain-language symptoms, guidance compatible with **I did this** / **I couldn’t**, explicit safety stops (no live electrical for beginners, no gas DIY, no sealed-system / refrigerant), common misdiagnoses on authored records, prevention lines, cost rows only for parts the close path replaces, and Show me where as a typical-location diagram (yours may vary).
 
@@ -85,7 +85,7 @@ This package is the **quality-bar reference**: easy non-invasive checks before t
 
 ## Washer
 
-**PRIMARY** — production `washer-core` **0.2.3**. Drain / fill / spin / leak / won’t-start / door-won’t-close. No sealed tub, live electrical, or gas guidance. Manual trust-bar paths: [`WASHER_PATHS.md`](WASHER_PATHS.md). Won’t-drain inspect: door latch then packed-vs-clear coin-trap look. Fill: taps then hose-end screens (screens skipped while a tap is closed). Leak: tap coupling and/or standpipe/hose run. Won’t-start: door and/or power-lock look (no meter). Changelog: [`docs/knowledge/washer/CHANGELOG.md`](../knowledge/washer/CHANGELOG.md).
+**PRIMARY** — production `washer-core` **0.2.4** (12 modes; won't-spin setting, suds, load look, technician hand-off added 2026-12-07). Drain / fill / spin / leak / won’t-start / door-won’t-close. No sealed tub, live electrical, or gas guidance. Manual trust-bar paths: [`WASHER_PATHS.md`](WASHER_PATHS.md). Won’t-drain inspect: door latch then packed-vs-clear coin-trap look. Fill: taps then hose-end screens (screens skipped while a tap is closed). Leak: tap coupling and/or standpipe/hose run. Won’t-start: door and/or power-lock look (no meter). Changelog: [`docs/knowledge/washer/CHANGELOG.md`](../knowledge/washer/CHANGELOG.md).
 
 ### Primary paths (DoD)
 
@@ -125,7 +125,7 @@ Show me where uses washer front/rear diagrams with **typical location — yours 
 
 ## Dishwasher
 
-**PRIMARY** — production `dishwasher-core` **0.2.3**. Standing water / drain / fill / poor clean / leak / start / door. No sealed pump, live electrical, gas, or refrigerant guidance. Drain inspect and easy checks: tub filter/sump first, then door latch, then hose / high-loop / air-gap / leftover disposal knockout (look only). Fill, poor clean, and leak also have text inspect. Manual: [`DW_PATHS.md`](DW_PATHS.md). Changelog: [`docs/knowledge/dishwasher/CHANGELOG.md`](../knowledge/dishwasher/CHANGELOG.md).
+**PRIMARY** — production `dishwasher-core` **0.2.4** (9 modes; won't-start power, lock, delay, technician hand-off added 2026-12-07). Standing water / drain / fill / poor clean / leak / start / door. No sealed pump, live electrical, gas, or refrigerant guidance. Drain inspect and easy checks: tub filter/sump first, then door latch, then hose / high-loop / air-gap / leftover disposal knockout (look only). Fill, poor clean, and leak also have text inspect. Manual: [`DW_PATHS.md`](DW_PATHS.md). Changelog: [`docs/knowledge/dishwasher/CHANGELOG.md`](../knowledge/dishwasher/CHANGELOG.md).
 
 ### Primary paths (DoD)
 

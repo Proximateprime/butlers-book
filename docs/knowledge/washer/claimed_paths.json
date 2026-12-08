@@ -1,6 +1,6 @@
 {
   "packageId": "washer-core",
-  "expectedVersion": "0.2.3",
+  "expectedVersion": "0.2.4",
   "regressionDocs": [
     "docs/qa/WASHER_PATHS.md",
     "docs/qa/REGRESSION_PHASE1.md",
@@ -23,7 +23,11 @@
     },
     {
       "symptomId": "wont-spin",
-      "modeIds": ["unbalanced-washer-load"]
+      "modeIds": [
+        "unbalanced-washer-load",
+        "washer-spin-setting-off",
+        "washer-excess-suds"
+      ]
     },
     {
       "symptomId": "leaks",
@@ -41,7 +45,9 @@
     },
     {
       "symptomId": "door-wont-close",
-      "modeIds": ["washer-door-not-latched"]
+      "modeIds": [
+        "washer-door-not-latched"
+      ]
     }
   ]
 }

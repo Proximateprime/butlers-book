@@ -139,6 +139,10 @@ const Map<String, ObservationPromptMeta> observationPromptMetaById = {
     families: {ObservationFamily.hazard, ObservationFamily.smell},
     effort: ObservationEffort.listenLook,
   ),
+  'power-event-before-no-heat': ObservationPromptMeta(
+    families: {ObservationFamily.heat},
+    effort: ObservationEffort.listenLook,
+  ),
   'breaker-tripped-check': ObservationPromptMeta(
     families: {ObservationFamily.start, ObservationFamily.heat},
     effort: ObservationEffort.externalCheck,

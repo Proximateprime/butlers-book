@@ -6,8 +6,8 @@ These are authoring-time fixtures. They do not call an LLM. They do not publish 
 
 | File | Package | Count |
 |---|---|---|
-| [`dryer_no_heat.md`](dryer_no_heat.md) / [`dryer_no_heat.json`](dryer_no_heat.json) | `dryer-core` **1.4.2** | 8 |
-| [`washer_wont_drain.md`](washer_wont_drain.md) / [`washer_wont_drain.json`](washer_wont_drain.json) | `washer-core` **0.2.3** | 6 |
+| [`dryer_no_heat.md`](dryer_no_heat.md) / [`dryer_no_heat.json`](dryer_no_heat.json) | `dryer-core` **1.4.3** | 8 |
+| [`washer_wont_drain.md`](washer_wont_drain.md) / [`washer_wont_drain.json`](washer_wont_drain.json) | `washer-core` **0.2.4** | 6 |
 
 JSON is what `flutter test test/qa_scenarios_test.dart` executes. Markdown is the human spec (same ids).
 

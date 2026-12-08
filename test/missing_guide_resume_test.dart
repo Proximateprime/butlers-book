@@ -95,7 +95,7 @@ void main() {
       expect(find.byKey(const Key('problem-starter-panel')), findsOneWidget);
       expect(
         deps.repairSessionRepository.getSession(sessionId)!.packageVersion,
-        '1.4.2',
+        '1.4.3',
       );
     },
   );

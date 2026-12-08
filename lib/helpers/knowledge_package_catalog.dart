@@ -23,7 +23,7 @@ abstract final class BundledKnowledgePackageCatalog {
   static const dryer = BundledKnowledgePackage(
     category: 'dryer',
     id: 'dryer-core',
-    version: '1.4.2',
+    version: '1.4.3',
     displayName: 'Dryer guide',
   );
 

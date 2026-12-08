@@ -39,8 +39,8 @@ void main() {
     final package =
         KnowledgePackageRepository().loadByCategory('dishwasher').single;
     expect(package.id, dishwasherPackageId);
-    expect(package.version, '0.2.3');
-    expect(package.failureModes, hasLength(6));
+    expect(package.version, '0.2.4');
+    expect(package.failureModes, hasLength(9));
     expect(
       package.failureModes.map((mode) => mode.id),
       containsAll([
@@ -50,6 +50,9 @@ void main() {
         dishwasherCloggedSprayArmsId,
         dishwasherClosedSupplyId,
         dishwasherDoorSealLeakId,
+        dishwasherNoPowerOrLockId,
+        dishwasherDelayOrStartSequenceId,
+        dishwasherControlOrDoorSwitchProId,
       ]),
     );
     expect(
@@ -74,7 +77,7 @@ void main() {
       dishwasherSteps +=
           closePathForFailureMode(mode.id)!.safeGuidanceSteps.length;
     }
-    expect(dishwasherSteps, 28);
+    expect(dishwasherSteps, 40);
   });
 
   test('dishwasher easy checks offer Already checked and keep Not sure', () {
@@ -120,7 +123,7 @@ void main() {
   test('dryer package depth is unchanged', () {
     final dryer = KnowledgePackageRepository().loadById('dryer-core')!;
     expect(dryer.failureModes, hasLength(41));
-    expect(dryer.version, '1.4.2');
+    expect(dryer.version, '1.4.3');
   });
 
   test('standing water supports the filter path, not start', () {
@@ -266,6 +269,9 @@ void main() {
       dishwasherCloggedSprayArmsId,
       dishwasherClosedSupplyId,
       dishwasherDoorSealLeakId,
+      dishwasherNoPowerOrLockId,
+      dishwasherDelayOrStartSequenceId,
+      dishwasherControlOrDoorSwitchProId,
     ]) {
       final path = closePathForFailureMode(id)!;
       final text = path.safeGuidanceSteps.join(' ').toLowerCase();
@@ -273,6 +279,74 @@ void main() {
       expect(text, isNot(contains('live voltage')));
       expect(text, isNot(contains('multimeter')));
     }
+  });
+
+  group("won't start with a firm door click", () {
+    final package = buildDishwasherMvpPackage();
+    Evidence complaint() => _dishwasherAnswer(
+          templateId: dishwasherComplaintTemplateId,
+          observation: 'What is the dishwasher doing?',
+          answer: "Won't start",
+        );
+    Evidence answer(String templateId, String value) => _dishwasherAnswer(
+          templateId: templateId,
+          observation: templateId,
+          answer: value,
+        );
+
+    test('easy checks go door click, then power or lock, then panel', () {
+      expect(dishwasherEasyCheckOrderForEvidence([complaint()]), [
+        'dishwasher-door-click',
+        'dishwasher-power-or-lock',
+        'dishwasher-panel-state',
+      ]);
+    });
+
+    test('switch off supports the power path and the latch is excluded', () {
+      final standings = evaluateFailureModeStandings(
+        package: package,
+        evidence: [
+          complaint(),
+          answer('dishwasher-door-click', 'Yes'),
+          answer('dishwasher-power-or-lock', 'No — unplugged, off, or locked'),
+        ],
+      );
+      expect(standings[dishwasherNoPowerOrLockId]!.isSupported, isTrue);
+      expect(standings[dishwasherDoorNotLatchedId]!.isSupported, isFalse);
+    });
+
+    test('a delay countdown supports the delay path, not power', () {
+      final standings = evaluateFailureModeStandings(
+        package: package,
+        evidence: [
+          complaint(),
+          answer('dishwasher-door-click', 'Yes'),
+          answer('dishwasher-power-or-lock', 'Yes — looks powered'),
+          answer(
+            'dishwasher-panel-state',
+            'Lights up, shows a delay or countdown',
+          ),
+        ],
+      );
+      expect(standings[dishwasherDelayOrStartSequenceId]!.isSupported, isTrue);
+      expect(standings[dishwasherNoPowerOrLockId]!.isSupported, isFalse);
+    });
+
+    test('the technician path never closes as fixed', () {
+      final path = closePathForFailureMode(dishwasherControlOrDoorSwitchProId)!;
+      expect(path.allowResolvedWhenConfirmed, isFalse);
+      expect(path.preferProfessionalWhenNotConfirmed, isTrue);
+      final text = path.safeGuidanceSteps.join(' ').toLowerCase();
+      expect(text, contains('do not bypass'));
+    });
+
+    test('power look is in the package and never opens panels', () {
+      final step = package.inspectSteps
+          .singleWhere((s) => s.id == 'inspect-dishwasher-power-lock');
+      expect(step.evidenceTemplateId, 'dishwasher-power-or-lock');
+      expect(step.noLiveElectrical, isTrue);
+      expect(step.safetyPreamble.toLowerCase(), contains('kick panel'));
+    });
   });
 
   test('add dishwasher starts a dishwasher-package session', () {

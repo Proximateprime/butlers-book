@@ -1,0 +1,61 @@
+{
+  "$comment": "Authoring provenance. Not session evidence. Not shipped to the device as a package.",
+  "schemaVersion": "prototype-0.1",
+  "kind": "knowledge_factory_provenance",
+  "runtimeImport": false,
+  "doNotAutoMerge": true,
+  "caseId": "washer-ws-load-and-water",
+  "experimentId": "washer-wont-spin-kf-prototype",
+  "claims": [
+    {
+      "claimId": "CLM-001",
+      "statement": "Most washers will not spin while water is still in the drum.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-WASHER-WS-LOAD-AND-WATER"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-002",
+      "statement": "An off-balance load makes many washers stop or slow the spin to protect the drum.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-WASHER-WS-LOAD-AND-WATER"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    },
+    {
+      "claimId": "CLM-003",
+      "statement": "A kinked or clogged drain hose leaves water in the drum just as a packed filter does.",
+      "claimType": "discriminator",
+      "sourceIds": [
+        "SRC-WASHER-WS-LOAD-AND-WATER"
+      ],
+      "sourceStatus": "not_yet_retrieved",
+      "confidenceAuthor": "high",
+      "safetyRelevant": false
+    }
+  ],
+  "review": {
+    "reviewer": "Mark (owner), in chat",
+    "reviewedAtIso": "2026-12-07",
+    "decision": "approve_for_manual_authoring",
+    "decisionNotes": "Owner approved the repair guides in chat on 2026-12-07 (\"go ahead\"). Authored into dryer-core 1.4.3 / washer-core 0.2.4 / dishwasher-core 0.2.4.",
+    "allowedDecisions": [
+      "not_reviewed",
+      "reject",
+      "revise",
+      "approve_for_manual_authoring"
+    ]
+  },
+  "prohibited": {
+    "runtimeWebFetch": true,
+    "autoMergeToProductionPackage": true,
+    "llmAsSoleAuthority": true
+  }
+}
